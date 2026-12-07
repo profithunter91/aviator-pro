@@ -4,62 +4,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aviator Pro</title>
 <style>
-body{background:#0b0b14;color:#fff;font-family:Arial;text-align:center;padding:20px}
-.box{background:#1a1a2e;padding:20px;border-radius:15px;max-width:420px;margin:auto}
-#multi{font-size:64px;font-weight:bold;color:#ffcc00;margin:20px 0}
-button{width:100%;padding:15px;margin:8px 0;border:none;border-radius:10px;font-size:18px;font-weight:bold}
-.bet{background:#22c55e;color:#fff}
-.cash{background:#e11d48;color:#fff}
-.dep{background:#f59e0b;color:#000}
-input{width:100%;padding:14px;border-radius:10px;border:none;font-size:16px;margin:10px 0}
-#plane{font-size:60px}
+body{background:#0b0b14;color:#fff;font-family:Arial;margin:0}
+.top{background:#111122;padding:12px;display:flex;justify-content:space-between}
+.logo{font-weight:bold;color:#ffcc00;font-size:20px}
+.box{background:#1a1a2e;padding:20px;border-radius:15px;max-width:420px;margin:20px auto}
+input,select{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:none;font-size:16px;box-sizing:border-box}
+button{width:100%;padding:14px;margin:6px 0;border:none;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer}
+.green{background:#22c55e;color:#fff}.red{background:#e11d48;color:#fff}.yellow{background:#ffcc00}.dark{background:#333;color:#fff}.purple{background:#7c3aed;color:#fff}
+#multi{font-size:60px;font-weight:bold;color:#ffcc00;text-align:center}
+.grid{display:flex;gap:10px}.grid button{flex:1}
+.hidden{display:none}
+.card{background:#222244;padding:12px;border-radius:10px;margin:8px 0;display:flex;justify-content:space-between}
+.admin-box{background:#fff;color:#000;padding:15px;border-radius:10px;margin:10px 0}
 </style>
 </head>
 <body>
-<div class="box">
-<h2>✈️ AVIATOR PRO</h2>
-<p>Balance: <b id="bal">0</b> KES | <a href="Pay.html" style="color:#ffcc00">Deposit</a></p>
-<div id="plane">✈️</div>
-<div id="multi">1.00x</div>
-<p id="status">Place your bet to start</p>
-<input id="betAmt" type="number" value="100" placeholder="Bet amount">
-<button class="bet" onclick="placeBet()">PLACE BET</button>
-<button class="cash" onclick="cashOut()">CASH OUT</button>
-<button class="dep" onclick="location.href='Pay.html'">DEPOSIT VIA M-PESA</button>
-<p id="msg"></p>
+<div class="top"><div class="logo">✈️ AVIATOR PRO</div><div><span id="topBal"></span> <button onclick="openAdmin()" style="width:auto;padding:6px 10px;background:#7c3aed;color:#fff;border:none;border-radius:8px">Admin</button></div></div>
+
+<div id="stepLang" class="box"><h2>Choose Language / Chagua Lugha</h2><select id="lang"><option value="en">English</option><option value="sw">Kiswahili</option><option value="fr">Français</option></select><button class="yellow" onclick="goCountry()">Continue →</button></div>
+<div id="stepCountry" class="box hidden"><h2>Choose Country</h2><select id="country"><option value="KE">🇰🇪 Kenya</option><option value="TZ">🇹🇿 Tanzania</option><option value="UG">🇺🇬 Uganda</option><option value="NG">🇳🇬 Nigeria</option></select><button class="yellow" onclick="goRegister()">Continue →</button></div>
+<div id="stepReg" class="box hidden"><h2>Register</h2><input id="regPhone" placeholder="Phone Number"><input id="regPass" type="password" placeholder="Password"><button class="green" onclick="doRegister()">REGISTER / LOGIN</button><p style="font-size:13px;color:#aaa">18+ Only</p></div>
+
+<div id="home" class="box hidden">
+<h3 id="welcome">Welcome</h3><p>Balance: <b id="bal">0</b> <span id="curr">KES</span></p>
+<div class="grid"><button class="green" onclick="location.href='Pay.html'">💰 DEPOSIT</button><button class="red" onclick="showWithdraw()">💸 WITHDRAW</button></div>
+<div id="withdrawBox" class="hidden"><input id="wdAmt" type="number" placeholder="Withdraw amount"><input id="wdPhone" placeholder="Phone to receive"><button class="yellow" onclick="doWithdraw()">Request Withdraw</button><p id="wdMsg"></p></div>
+<div style="display:flex;gap:8px"><button onclick="showTab('aviator')">✈️ Aviator</button><button onclick="showTab('live')">🔴 Live</button><button onclick="showTab('history')">📜 History</button></div>
+<div id="tabAviator"><div style="text-align:center;font-size:50px">✈️</div><div id="multi">1.00x</div><p id="status" style="text-align:center">Place bet to start</p><input id="betAmt" type="number" value="100"><button class="green" onclick="placeBet()">PLACE BET</button><button class="red" onclick="cashOut()">CASH OUT</button><p id="msg" style="text-align:center"></p></div>
+<div id="tabLive" class="hidden"><div class="card"><span>John K. 🇰🇪</span><b>2.45x Won 490</b></div><div class="card"><span>Anna M. 🇹🇿</span><b>1.80x Won 360</b></div></div>
+<div id="tabHistory" class="hidden"><p id="histList">No bets yet</p></div>
+<button class="dark" onclick="logout()">Logout</button>
 </div>
-<script>
-let bal = Number(localStorage.getItem('avi_bal')||0);
-let bet=0, mult=1, playing=false, crashed=false, timer=null;
-document.getElementById('bal').innerText=bal;
-function placeBet(){
-  if(playing) return;
-  bet=Number(document.getElementById('betAmt').value);
-  if(!bet||bet<=0){alert('Enter bet');return;}
-  if(bet>bal){alert('Low balance. Deposit first.');return;}
-  bal-=bet; localStorage.setItem('avi_bal',bal);
-  document.getElementById('bal').innerText=bal;
-  mult=1; playing=true; crashed=false;
-  document.getElementById('status').innerText='Flying... Cash out before crash!';
-  let crashPoint = 1 + Math.random()*5;
-  timer=setInterval(()=>{
-    mult+=0.05;
-    document.getElementById('multi').innerText=mult.toFixed(2)+'x';
-    if(mult>=crashPoint){
-      clearInterval(timer); playing=false; crashed=true;
-      document.getElementById('status').innerText='💥 CRASHED at '+mult.toFixed(2)+'x - You lost '+bet;
-      document.getElementById('msg').innerText='Bet lost. Try again.';
-    }
-  },100);
-}
-function cashOut(){
-  if(!playing) return;
-  clearInterval(timer); playing=false;
-  let win=Math.floor(bet*mult);
-  bal+=win; localStorage.setItem('avi_bal',bal);
-  document.getElementById('bal').innerText=bal;
-  document.getElementById('status').innerText='✅ Cashed out at '+mult.toFixed(2)+'x - Won '+win;
-}
-</script>
-</body>
-</html>
+
+<!-- ADMIN PANEL -->
+<div id="admin" class="box hidden">
+<h2>🔐 ADMIN PANEL</h2>
+<div id="adminLogin"><input id="adminPass" type="password" placeholder="Admin Password"><button class="purple" onclick="checkAdmin()">LOGIN ADMIN</button><p id="adminMsg"></p></div>
+<div id="adminDash" class="hidden">
+<p><b>Gateway:</b> <span id="gwStatus" style="color:green">● OptimaPay - CONNECTED ✅</span> <button onclick="checkGateway()" style="width:auto;padding:6px">Check Gateway</button></p>
+<div class="admin-box"><h3>👥 Users & Balances</h
