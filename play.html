@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Aviator Demo - FREE</title>
+<style>
+body{background:#0f0f1a;color:white;text-align:center;font-family:Arial;padding:20px}
+h1{color:#ffcc00}
+#game{background:#1a1a2e;border-radius:15px;padding:30px;margin:15px 0}
+#multi{font-size:60px;font-weight:bold;color:#00ff88}
+#plane{font-size:70px}
+button{padding:15px 25px;font-size:18px;border-radius:10px;border:none;margin:5px;font-weight:bold}
+#betBtn{background:#ffcc00}
+#cashBtn{background:#00ff88}
+#againBtn{background:white;display:none}
+input{padding:12px;font-size:18px;width:120px;text-align:center;border-radius:8px}
+</style>
+</head>
+<body>
+<h1>✈️ AVIATOR DEMO</h1>
+<p>Play FREE - No Real Money</p>
+<p>Balance: <b><span id="bal">1000</span> Coins</b></p>
+
+<div id="game">
+<div id="plane">✈️</div>
+<div id="multi">1.00x</div>
+<p id="msg">Place your bet to start!</p>
+</div>
+
+<p>Bet Amount: <input type="number" id="bet" value="100"></p>
+<br>
+<button id="betBtn" onclick="startGame()">PLACE BET & FLY</button>
+<button id="cashBtn" onclick="cashOut()" disabled>CASH OUT</button>
+<br>
+<button id="againBtn" onclick="reset()">PLAY AGAIN</button>
+
+<p style="margin-top:20px">
+<a href="https://wa.me/254135210151?text=Hi%20I%20want%20VIP%20Signals" style="background:#25D366;color:white;padding:15px 20px;border-radius:10px;text-decoration:none;font-weight:bold">💬 GET REAL VIP SIGNALS</a>
+</p>
+<p><a href="index.html" style="color:#ffcc00">← Back to Home</a></p>
+
+<script>
+let balance=1000, bet=0, mult=1.00, timer, crashed=false, playing=false, crashPoint=0;
+function startGame(){
+ bet=parseInt(document.getElementById('bet').value);
+ if(bet>balance){alert('Not enough coins!');return;}
+ if(bet<=0){alert('Enter bet');return;}
+ balance-=bet;
+ document.getElementById('bal').innerText=balance;
+ crashPoint=(Math.random()*8+1.2).toFixed(2);
+ mult=1.00; crashed=false; playing=true;
+ document.getElementById('betBtn').disabled=true;
+ document.getElementById('cashBtn').disabled=false;
+ document.getElementById('againBtn').style.display='none';
+ document.getElementById('msg').innerText='Flying... Cash out before it crashes!';
+ timer=setInterval(()=>{
+   mult+=0.05;
+   document.getElementById('multi').innerText=mult.toFixed(2)+'x';
+   if(mult>=crashPoint){
+     clearInterval(timer);
+     crashed=true; playing=false;
+     document.getElementById('multi').style.color='red';
+     document.getElementById('plane').innerText='💥';
+     document.getElementById('msg').innerText='CRASHED at '+crashPoint+'x - You lost '+bet+' coins';
+     document.getElementById('cashBtn').disabled=true;
+     document.getElementById('betBtn').disabled=false;
+     document.getElementById('againBtn').style.display='inline-block';
+   }
+ },100);
+}
+function cashOut(){
+ if(!playing) return;
+ clearInterval(timer); playing=false;
+ let win=Math.floor(bet*mult);
+ balance+=win;
+ document.getElementById('bal').innerText=balance;
+ document.getElementById('msg').innerText='You cashed out at '+mult.toFixed(2)+'x - You won '+win+' coins!';
+ document.getElementById('cashBtn').disabled=true;
+ document.getElementById('betBtn').disabled=false;
+ document.getElementById('againBtn').style.display='inline-block';
+}
+function reset(){
+ document.getElementById('multi').innerText='1.00x';
+ document.getElementById('multi').style.color='#00ff88';
+ document.getElementById('plane').innerText='✈️';
+ document.getElementById('msg').innerText='Place your bet to start!';
+ document.getElementById('againBtn').style.display='none';
+}
+</script>
+</body>
+</html>
