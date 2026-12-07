@@ -2,69 +2,57 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aviator Pro - Deposit</title>
+<title>Deposit - Aviator Pro</title>
 <style>
-body{background:#0b0b14;color:white;font-family:Arial;padding:20px;text-align:center}
-.box{background:#1a1a2e;padding:20px;border-radius:15px;max-width:400px;margin:auto}
-input,select{width:100%;padding:14px;margin:10px 0;border-radius:10px;border:none;font-size:16px}
-button{width:100%;padding:15px;background:#e11d48;color:white;border:none;border-radius:10px;font-size:18px;font-weight:bold}
-#msg{margin-top:15px}
+body{margin:0;font-family:Arial;background:linear-gradient(180deg,#ffcc00,#1a8a3a,#7c3aed);min-height:100vh;padding:16px}
+.card{background:#fff;border-radius:18px;padding:18px;max-width:420px;margin:20px auto;border:3px solid #ffcc00;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+input,select{width:100%;padding:13px;margin:8px 0;border-radius:12px;border:2px solid #1a8a3a;font-size:16px}
+.btn{width:100%;padding:14px;border:none;border-radius:14px;font-weight:bold;font-size:16px;margin:6px 0;cursor:pointer}
+.green{background:#1a8a3a;color:#fff}.yellow{background:#ffcc00}.dark{background:#333;color:#fff}
 </style>
 </head>
 <body>
-<div class="box">
-<h2>✈️ Aviator Pro - Deposit</h2>
-
-<label>Country</label>
-<select id="country" onchange="updateNetworks()">
-  <option value="KE">Kenya</option>
-  <option value="TZ">Tanzania</option>
-</select>
-
-<label>Network</label>
-<select id="network"></select>
-
-<label>Phone Number</label>
-<input id="phone" placeholder="e.g. 0746845230 or 0765000000" />
-
-<label>Amount (Min 500)</label>
-<input id="amount" type="number" placeholder="500" />
-
-<button onclick="pay()">DEPOSIT NOW</button>
-<div id="msg"></div>
+<div class="card">
+<h2>💰 DEPOSIT via M-Pesa 📱</h2>
+<p>Balance: <b id="bal">0</b> KES</p>
+<label>Country</label><select id="country"><option value="KE">🇰🇪 Kenya</option><option value="TZ">🇹🇿 Tanzania</option><option value="UG">🇺🇬 Uganda</option><option value="NG">🇳🇬 Nigeria</option></select>
+<label>Network</label><select id="network"><option value="MPESA">M-Pesa</option><option value="AIRTEL">Airtel Money</option><option value="HALOTEL">Halotel</option></select>
+<label>Phone</label><input id="phone" placeholder="0746845230" value="0746845230">
+<label>Amount</label><input id="amt" type="number" value="100">
+<button class="btn green" onclick="doDeposit()">💚 PAY WITH M-PESA - AUTO</button>
+<p id="msg" style="text-align:center;font-weight:bold"></p>
+<hr>
+<p style="font-size:13px">Or send manually to Till: <b>0746845230</b><br>Then tap below:</p>
+<button class="btn yellow" onclick="manualDeposit()">✅ I HAVE SENT - ADD BALANCE</button>
+<br><br>
+<button class="btn dark" onclick="location.href='index.html'">🏠 Back to Home</button>
 </div>
-
 <script>
-function updateNetworks(){
-  const c = document.getElementById('country').value;
-  const n = document.getElementById('network');
-  if(c==='TZ'){
-    n.innerHTML = `
-      <option value="VODACOM">Vodacom Tanzania</option>
-      <option value="YAS">YAS Tanzania</option>
-      <option value="AIRTEL">Airtel Tanzania</option>
-      <option value="HALOTEL">Halotel Tanzania</option>`;
-  } else {
-    n.innerHTML = `<option value="MPESA">M-Pesa Kenya</option>`;
-  }
+function getBal(){return Number(localStorage.getItem('avi_bal')||0);}
+document.getElementById('bal').innerText=getBal();
+function manualDeposit(){
+  var a=Number(document.getElementById('amt').value);
+  if(!a){alert('Enter amount');return;}
+  var nb=getBal()+a;
+  localStorage.setItem('avi_bal',String(nb));
+  document.getElementById('bal').innerText=nb;
+  document.getElementById('msg').innerText='✅ Deposit '+a+' added! New balance: '+nb;
+  alert('Deposit added! Go back to Home to play.');
 }
-updateNetworks();
-
-async function pay(){
-  const phone = document.getElementById('phone').value.trim();
-  const amount = document.getElementById('amount').value.trim();
-  const providerCode = document.getElementById('network').value;
-  const msg = document.getElementById('msg');
-  if(!phone || !amount){ msg.innerText='Fill phone and amount'; return; }
-  msg.innerText='Sending prompt... Check your phone 📱';
-
-  const res = await fetch('/api/collecto', {
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({ phone, amount: Number(amount), providerCode, description: 'Aviator Pro Deposit' })
-  });
-  const data = await res.json();
-  msg.innerText = data.message || JSON.stringify(data);
+async function doDeposit(){
+  var a=Number(document.getElementById('amt').value);
+  var p=document.getElementById('phone').value.trim();
+  if(!a||!p){alert('Enter amount and phone');return;}
+  document.getElementById('msg').innerText='⏳ Sending M-Pesa prompt to '+p+'... Check your phone!';
+  try{
+    var r=await fetch('/api/collecto',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:p,amount:a,providerCode:document.getElementById('network').value,description:'Aviator Pro Deposit'})});
+    var t=await r.text();
+    document.getElementById('msg').innerText='Gateway: '+r.status+' - '+t.slice(0,120);
+    if(r.status==401){document.getElementById('msg').innerText='❌ Gateway keys wrong. Use manual deposit below.';}
+    if(r.status==404){document.getElementById('msg').innerText='❌ API /api/collecto NOT FOUND. Use manual deposit below.';}
+  }catch(e){
+    document.getElementById('msg').innerText='⚠️ Gateway offline. Use manual deposit below.';
+  }
 }
 </script>
 </body>
