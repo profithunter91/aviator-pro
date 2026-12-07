@@ -2,36 +2,81 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aviator Pro - Betika Style</title>
+<title>Aviator Pro 🌈</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f2f2f2;color:#222}
-.top{background:#1a8a3a;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:900;font-size:22px}.logo span{color:#ffcc00}
-.top button{width:auto;padding:8px 14px;border:none;border-radius:6px;font-weight:bold}
-.login{background:#fff;color:#1a8a3a}.reg{background:#ffcc00}
-.sub{background:#0f5c25;color:#fff;display:flex;gap:6px;padding:8px;overflow:auto}
-.sub button{white-space:nowrap;padding:8px 12px;border:none;border-radius:20px;background:#fff;font-weight:bold}
-.sub button.active{background:#ffcc00}
-.card{background:#fff;margin:10px;border-radius:10px;padding:14px;box-shadow:0 1px 4px #ccc}
-.bal{font-size:18px;font-weight:bold}
-input,select{width:100%;padding:13px;margin:8px 0;border-radius:8px;border:1px solid #ccc;font-size:16px}
-.btn{width:100%;padding:14px;border:none;border-radius:8px;font-weight:bold;font-size:16px;margin:6px 0}
-.green{background:#1a8a3a;color:#fff}.yellow{background:#ffcc00}.red{background:#e11d48;color:#fff}.dark{background:#333;color:#fff}.purple{background:#7c3aed;color:#fff}
-#multi{font-size:58px;font-weight:900;color:#e11d48;text-align:center}
-.hidden{display:none}.row{display:flex;gap:8px}.row button{flex:1}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#111;color:#fff;display:flex;padding:10px}.bottom button{flex:1;background:none;border:none;color:#fff;font-size:12px}
-.admin-box{background:#eee;padding:12px;border-radius:8px;margin:8px 0;color:#000}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:linear-gradient(180deg,#ffcc00 0%,#ff9a00 20%,#1a8a3a 45%,#00c853 70%,#7c3aed 100%);min-height:100vh;color:#222;padding-bottom:80px}
+.top{background:linear-gradient(90deg,#e11d48,#ff6a00,#ffcc00,#1a8a3a,#7c3aed);color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:4px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.logo{font-weight:900;font-size:24px;text-shadow:2px 2px #000}.logo span{color:#ffcc00}
+.top button{padding:9px 15px;border:2px solid #fff;border-radius:20px;font-weight:bold;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+.login{background:#fff;color:#e11d48}.reg{background:#ffcc00;color:#000}
+.banner{background:#fff;margin:12px;border-radius:16px;padding:14px;text-align:center;border:3px dashed #ff6a00;font-size:18px;font-weight:bold;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.sub{background:#fff;display:flex;gap:6px;padding:10px;overflow:auto;border-radius:0 0 16px 16px;margin:0 12px}
+.sub button{white-space:nowrap;padding:9px 14px;border:none;border-radius:20px;font-weight:bold;cursor:pointer}
+.sub button:nth-child(1){background:#ffcc00}.sub button:nth-child(2){background:#a7f3d0}.sub button:nth-child(3){background:#fbcfe8}.sub button:nth-child(4){background:#bfdbfe}.sub button:nth-child(5){background:#fde68a}
+.card{background:#fff;margin:12px;border-radius:18px;padding:16px;border:3px solid #ffcc00;box-shadow:0 6px 14px rgba(0,0,0,.25);position:relative;overflow:hidden}
+.card:before{content:"✨ 🎉 ✨";position:absolute;top:6px;right:10px;font-size:14px}
+input,select{width:100%;padding:13px;margin:8px 0;border-radius:12px;border:2px solid #1a8a3a;font-size:16px;background:#fffde7}
+.btn{width:100%;padding:14px;border:2px solid #fff;border-radius:14px;font-weight:bold;font-size:16px;margin:6px 0;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.green{background:linear-gradient(90deg,#1a8a3a,#00c853);color:#fff}.yellow{background:linear-gradient(90deg,#ffcc00,#ff9a00);color:#000}.red{background:linear-gradient(90deg,#e11d48,#ff6a00);color:#fff}.purple{background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff}.blue{background:linear-gradient(90deg,#2563eb,#06b6d4);color:#fff}
+#multi{font-size:62px;font-weight:900;color:#e11d48;text-align:center;text-shadow:2px 2px #ffcc00}
+.hidden{display:none!important}.row{display:flex;gap:8px}.row button{flex:1}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(90deg,#1a8a3a,#ffcc00,#e11d48);display:flex;padding:10px;border-top:3px solid #fff;z-index:99}.bottom button{flex:1;background:#fff;border:2px solid #ffcc00;border-radius:12px;color:#000;font-size:12px;font-weight:bold;padding:8px;cursor:pointer;margin:0 3px}
+.admin-box{background:#fef9c3;padding:12px;border-radius:12px;margin:8px 0;border:2px dashed #7c3aed}
+.live{border-color:#f472b6}.hist{border-color:#60a5fa}
 </style>
 </head>
 <body>
-<div class="top"><div class="logo">AVIATOR<span> PRO</span></div><div><span id="topBal" style="font-weight:bold"></span> <button class="login" onclick="showLogin()">LOGIN</button> <button class="reg" onclick="showRegister()">REGISTER</button> <button onclick="openAdmin()" style="background:#7c3aed;color:#fff">ADMIN</button></div></div>
-<div class="sub"><button class="active">✈️ Aviator</button><button>⚽ Sports</button><button>🎰 Casino</button><button>🎲 Jackpot</button><button>🔴 Live</button></div>
-
+<div class="top"><div class="logo">✈️ AVIATOR<span> PRO 🌟</span></div><div><span id="topBal" style="font-weight:bold;background:#fff;color:#000;padding:4px 8px;border-radius:10px"></span> <button type="button" class="login" onclick="showLogin()">🔑 LOGIN</button> <button type="button" class="reg" onclick="showRegister()">📝 REGISTER</button> <button type="button" onclick="openAdmin()" style="background:#7c3aed;color:#fff">⚙️ ADMIN</button></div></div>
+<div class="banner">🎁 WELCOME BONUS 100% 🎁 | 💰 Deposit via M-Pesa | 🚀 Win Big Today! 🚀</div>
+<div class="sub"><button>✈️ Aviator</button><button>⚽ Sports</button><button>🎰 Casino</button><button>🎲 Jackpot</button><button>🔴 Live</button><button>🎁 Bonuses</button></div>
 <div id="homePage">
-<div class="card"><div style="display:flex;justify-content:space-between"><b>✈️ AVIATOR - CRASH GAME</b><span style="color:green">● LIVE</span></div><div id="multi">1.00x</div><p id="status" style="text-align:center">Login to play - Place bet before crash!</p><input id="betAmt" type="number" value="100" placeholder="Bet amount"><div class="row"><button class="btn green" onclick="placeBet()">PLACE BET</button><button class="btn red" onclick="cashOut()">CASH OUT</button></div><p id="msg" style="text-align:center"></p><p>Balance: <b id="bal">0</b> <span id="curr">KES</span></p><div class="row"><button class="btn green" onclick="location.href='Pay.html'">💰 DEPOSIT</button><button class="btn yellow" onclick="showWithdraw()">💸 WITHDRAW</button></div><div id="withdrawBox" class="hidden"><input id="wdAmt" type="number" placeholder="Amount"><input id="wdPhone" placeholder="Phone to receive"><button class="btn dark" onclick="doWithdraw()">Request Withdraw</button><p id="wdMsg"></p></div></div>
-<div class="card"><b>🔴 Live Bets</b><p>John K. 🇰🇪 - 2.45x Won 490<br>Anna M. 🇹🇿 - 1.80x Won 360<br>Peter O. 🇰🇪 - 💥 Crashed 3.10x</p></div>
-<div class="card"><b>📜 My History</b><p id="histList">No bets yet</p></div>
-<div class="card"><b>How to Play</b><p>1. Register with Phone + Password<br>2. Deposit via M-Pesa<br>3. Bet & Cash Out before plane crashes!</p></div>
+<div class="card"><div style="display:flex;justify-content:space-between"><b>✈️ AVIATOR - CRASH GAME 🔥</b><span style="color:green">● LIVE 🟢</span></div><div id="multi">1.00x 🚀</div><p id="status" style="text-align:center">🎮 Login to play - Place bet before crash! 💥</p><input id="betAmt" type="number" value="100"><div class="row"><button type="button" class="btn green" onclick="placeBet()">💵 PLACE BET</button><button type="button" class="btn red" onclick="cashOut()">💸 CASH OUT</button></div><p id="msg" style="text-align:center"></p><p>💰 Balance: <b id="bal">0</b> <span id="curr">KES</span> 🌟</p><div class="row"><button type="button" class="btn green" onclick="goPay()">💰 DEPOSIT</button><button type="button" class="btn yellow" onclick="showWithdraw()">💸 WITHDRAW</button></div><div id="withdrawBox" class="hidden"><input id="wdAmt" type="number" placeholder="Amount"><input id="wdPhone" placeholder="Phone to receive"><button type="button" class="btn purple" onclick="doWithdraw()">Request Withdraw</button><p id="wdMsg"></p></div></div>
+<div class="card live"><b>🔴 Live Bets 🎲</b><p>🏆 John K. 🇰🇪 - 2.45x Won 490 🎉<br>🏆 Anna M. 🇹🇿 - 1.80x Won 360 🎉<br>💥 Peter O. 🇰🇪 - Crashed 3.10x 😢</p></div>
+<div class="card hist"><b>📜 My History 📊</b><p id="histList">No bets yet - Start winning! 🍀</p></div>
+<div class="card" style="border-color:#ec4899"><b>🎮 How to Play 🎯</b><p>1️⃣ Register with Phone + Password<br>2️⃣ Deposit via M-Pesa 📱<br>3️⃣ Bet & Cash Out before plane crashes! ✈️💥</p></div>
 </div>
-
-<div id="authPage" class="card hidden" style="max-width:420px;margin:
+<div id="authPage" class="card hidden" style="max-width:420px;margin:20px auto;border-color:#7c3aed">
+<h2 id="authTitle">📝 Register 🌈</h2>
+<label>🌍 Choose Language</label><select id="lang"><option value="en">🇬🇧 English</option><option value="sw">🇰🇪 Kiswahili</option><option value="fr">🇫🇷 Français</option></select>
+<label>🌍 Choose Country</label><select id="country"><option value="KE">🇰🇪 Kenya - KES</option><option value="TZ">🇹🇿 Tanzania - TZS</option><option value="UG">🇺🇬 Uganda - UGX</option><option value="NG">🇳🇬 Nigeria - NGN</option></select>
+<input id="regPhone" placeholder="📱 Phone e.g. 0746845230"><input id="regPass" type="password" placeholder="🔒 Password">
+<button type="button" class="btn green" onclick="doRegister()">✅ REGISTER / LOGIN</button>
+<button type="button" class="btn blue" onclick="closeAuth()">🏠 Back to Home</button>
+</div>
+<div id="admin" class="card hidden" style="max-width:480px;margin:20px auto;border-color:#7c3aed">
+<h2>🔐 ADMIN PANEL 👑</h2>
+<div id="adminLogin"><input id="adminPass" type="password" placeholder="🔑 Admin Password"><button type="button" class="btn purple" onclick="checkAdmin()">LOGIN ADMIN</button><p id="adminMsg"></p></div>
+<div id="adminDash" class="hidden"><p><b>🌐 Gateway:</b> <span id="gwStatus">● OptimaPay - CONNECTED ✅</span> <button type="button" onclick="checkGateway()">Check Gateway</button></p>
+<div class="admin-box"><h3>👥 Users & Balances 💰</h3><div id="userList"></div><p>Total: <b id="totalUsers">0</b> | Total Bal: <b id="totalBal">0</b></p></div>
+<div class="admin-box"><h3>💰 Deposits 📥</h3><div id="depList">No deposits yet</div><button type="button" onclick="addDeposit()">+ Add Manual Deposit</button></div>
+<div class="admin-box"><h3>🔮 Predictor 🎯</h3><p>Next Crash: <b id="pred" style="font-size:26px;color:#7c3aed">--</b></p><button type="button" onclick="predict()">Generate Prediction</button></div>
+<button type="button" class="btn blue" onclick="closeAdmin()">Close Admin</button></div>
+</div>
+<div class="bottom"><button type="button" onclick="closeAll()">🏠 Home</button><button type="button" onclick="showRegister()">📝 Register</button><button type="button" onclick="goPay()">💰 Deposit</button><button type="button" onclick="openAdmin()">⚙️ Admin</button></div>
+<script>
+function safeGet(k,d){try{var v=localStorage.getItem(k);return v===null?d:v;}catch(e){return d;}}
+function safeJSON(k){try{return JSON.parse(safeGet(k,'[]'))||[];}catch(e){try{localStorage.removeItem(k);}catch(_){}return [];}}
+var bal=Number(safeGet('avi_bal','0'))||0;var bet=0;var mult=1;var playing=false;var timer=null;var hist=[];var users=safeJSON('avi_users');
+function el(id){return document.getElementById(id);}
+function updateBal(){try{el('bal').innerText=bal;el('topBal').innerText=bal>0?'💰 Bal: '+bal:'';}catch(e){}}
+updateBal();
+function closeAll(){el('authPage').classList.add('hidden');el('admin').classList.add('hidden');el('homePage').classList.remove('hidden');}
+function showRegister(){el('authTitle').innerText='📝 Register 🌈';el('homePage').classList.add('hidden');el('admin').classList.add('hidden');el('authPage').classList.remove('hidden');}
+function showLogin(){showRegister();el('authTitle').innerText='🔑 Login';}
+function closeAuth(){closeAll();}
+function doRegister(){var p=el('regPhone').value.trim();var pw=el('regPass').value.trim();var c=el('country').value;if(!p||!pw){alert('Enter phone and password');return;}try{localStorage.setItem('avi_user',p);localStorage.setItem('avi_country',c);}catch(e){}el('curr').innerText=c=='KE'?'KES':c=='TZ'?'TZS':c=='UG'?'UGX':'NGN';var found=false;for(var i=0;i<users.length;i++){if(users[i].phone==p)found=true;}if(!found){users.push({phone:p,bal:bal});try{localStorage.setItem('avi_users',JSON.stringify(users));}catch(e){}}alert('Welcome '+p+'! Now Deposit to play.');closeAll();updateBal();}
+function showWithdraw(){el('withdrawBox').classList.toggle('hidden');}
+function doWithdraw(){el('wdMsg').innerText='Withdraw '+el('wdAmt').value+' requested. You will receive via M-Pesa.';}
+function goPay(){window.location.href='Pay.html';}
+function placeBet(){if(!safeGet('avi_user','')){alert('Please Register / Login first');showRegister();return;}if(playing)return;bet=Number(el('betAmt').value);if(!bet||bet>bal){alert('Low balance. Deposit first.');return;}bal-=bet;try{localStorage.setItem('avi_bal',String(bal));}catch(e){}updateBal();mult=1;playing=true;el('status').innerText='Flying... Cash out before crash! ✈️';var crash=1+Math.random()*5;timer=setInterval(function(){mult+=0.05;el('multi').innerText=mult.toFixed(2)+'x 🚀';if(mult>=crash){clearInterval(timer);playing=false;el('status').innerText='💥 CRASHED at '+mult.toFixed(2)+'x';hist.push('Lost '+bet);el('histList').innerText=hist.join(' | ');}},100);}
+function cashOut(){if(!playing)return;clearInterval(timer);playing=false;var win=Math.floor(bet*mult);bal+=win;try{localStorage.setItem('avi_bal',String(bal));}catch(e){}updateBal();el('status').innerText='✅ Won '+win+' at '+mult.toFixed(2)+'x 🎉';hist.push('Won '+win);el('histList').innerText=hist.join(' | ');}
+function openAdmin(){el('homePage').classList.add('hidden');el('authPage').classList.add('hidden');el('admin').classList.remove('hidden');}
+function closeAdmin(){closeAll();}
+function checkAdmin(){if(el('adminPass').value=='1234#'){el('adminLogin').classList.add('hidden');el('adminDash').classList.remove('hidden');loadAdmin();}else{el('adminMsg').innerText='Wrong password!';}}
+function loadAdmin(){users=safeJSON('avi_users');el('userList').innerHTML=users.length?users.map(function(u){return '<div>'+u.phone+' - Bal: '+u.bal+'</div>';}).join(''):'No users yet';el('totalUsers').innerText=users.length;var t=0;for(var i=0;i<users.length;i++)t+=Number(users[i].bal||0);el('totalBal').innerText=t;}
+function addDeposit(){var ph=prompt('User phone:');var amt=prompt('Amount:');if(ph&&amt){el('depList').innerHTML+='<div>'+ph+' +'+amt+'</div>';alert('Deposit added');}}
+function predict(){el('pred').innerText=(1+Math.random()*6).toFixed(2)+'x';}
+async function checkGateway(){el('gwStatus').innerText='Checking...';try{var r=await fetch('/api/collecto',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:'0746845230',amount:1,providerCode:'MPESA'})});el('gwStatus').innerText=r.status==401?'● WRONG KEYS ❌':'● RESPONDING ✅ Status '+r.status;}catch(e){el('gwStatus').innerText='● Offline ❌';}}
+</script>
+</body>
+</html>
