@@ -2,44 +2,36 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aviator Pro</title>
+<title>Aviator Pro - Betika Style</title>
 <style>
-body{background:#0b0b14;color:#fff;font-family:Arial;margin:0}
-.top{background:#111122;padding:12px;display:flex;justify-content:space-between}
-.logo{font-weight:bold;color:#ffcc00;font-size:20px}
-.box{background:#1a1a2e;padding:20px;border-radius:15px;max-width:420px;margin:20px auto}
-input,select{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:none;font-size:16px;box-sizing:border-box}
-button{width:100%;padding:14px;margin:6px 0;border:none;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer}
-.green{background:#22c55e;color:#fff}.red{background:#e11d48;color:#fff}.yellow{background:#ffcc00}.dark{background:#333;color:#fff}.purple{background:#7c3aed;color:#fff}
-#multi{font-size:60px;font-weight:bold;color:#ffcc00;text-align:center}
-.grid{display:flex;gap:10px}.grid button{flex:1}
-.hidden{display:none}
-.card{background:#222244;padding:12px;border-radius:10px;margin:8px 0;display:flex;justify-content:space-between}
-.admin-box{background:#fff;color:#000;padding:15px;border-radius:10px;margin:10px 0}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f2f2f2;color:#222}
+.top{background:#1a8a3a;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;font-size:22px}.logo span{color:#ffcc00}
+.top button{width:auto;padding:8px 14px;border:none;border-radius:6px;font-weight:bold}
+.login{background:#fff;color:#1a8a3a}.reg{background:#ffcc00}
+.sub{background:#0f5c25;color:#fff;display:flex;gap:6px;padding:8px;overflow:auto}
+.sub button{white-space:nowrap;padding:8px 12px;border:none;border-radius:20px;background:#fff;font-weight:bold}
+.sub button.active{background:#ffcc00}
+.card{background:#fff;margin:10px;border-radius:10px;padding:14px;box-shadow:0 1px 4px #ccc}
+.bal{font-size:18px;font-weight:bold}
+input,select{width:100%;padding:13px;margin:8px 0;border-radius:8px;border:1px solid #ccc;font-size:16px}
+.btn{width:100%;padding:14px;border:none;border-radius:8px;font-weight:bold;font-size:16px;margin:6px 0}
+.green{background:#1a8a3a;color:#fff}.yellow{background:#ffcc00}.red{background:#e11d48;color:#fff}.dark{background:#333;color:#fff}.purple{background:#7c3aed;color:#fff}
+#multi{font-size:58px;font-weight:900;color:#e11d48;text-align:center}
+.hidden{display:none}.row{display:flex;gap:8px}.row button{flex:1}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#111;color:#fff;display:flex;padding:10px}.bottom button{flex:1;background:none;border:none;color:#fff;font-size:12px}
+.admin-box{background:#eee;padding:12px;border-radius:8px;margin:8px 0;color:#000}
 </style>
 </head>
 <body>
-<div class="top"><div class="logo">✈️ AVIATOR PRO</div><div><span id="topBal"></span> <button onclick="openAdmin()" style="width:auto;padding:6px 10px;background:#7c3aed;color:#fff;border:none;border-radius:8px">Admin</button></div></div>
+<div class="top"><div class="logo">AVIATOR<span> PRO</span></div><div><span id="topBal" style="font-weight:bold"></span> <button class="login" onclick="showLogin()">LOGIN</button> <button class="reg" onclick="showRegister()">REGISTER</button> <button onclick="openAdmin()" style="background:#7c3aed;color:#fff">ADMIN</button></div></div>
+<div class="sub"><button class="active">✈️ Aviator</button><button>⚽ Sports</button><button>🎰 Casino</button><button>🎲 Jackpot</button><button>🔴 Live</button></div>
 
-<div id="stepLang" class="box"><h2>Choose Language / Chagua Lugha</h2><select id="lang"><option value="en">English</option><option value="sw">Kiswahili</option><option value="fr">Français</option></select><button class="yellow" onclick="goCountry()">Continue →</button></div>
-<div id="stepCountry" class="box hidden"><h2>Choose Country</h2><select id="country"><option value="KE">🇰🇪 Kenya</option><option value="TZ">🇹🇿 Tanzania</option><option value="UG">🇺🇬 Uganda</option><option value="NG">🇳🇬 Nigeria</option></select><button class="yellow" onclick="goRegister()">Continue →</button></div>
-<div id="stepReg" class="box hidden"><h2>Register</h2><input id="regPhone" placeholder="Phone Number"><input id="regPass" type="password" placeholder="Password"><button class="green" onclick="doRegister()">REGISTER / LOGIN</button><p style="font-size:13px;color:#aaa">18+ Only</p></div>
-
-<div id="home" class="box hidden">
-<h3 id="welcome">Welcome</h3><p>Balance: <b id="bal">0</b> <span id="curr">KES</span></p>
-<div class="grid"><button class="green" onclick="location.href='Pay.html'">💰 DEPOSIT</button><button class="red" onclick="showWithdraw()">💸 WITHDRAW</button></div>
-<div id="withdrawBox" class="hidden"><input id="wdAmt" type="number" placeholder="Withdraw amount"><input id="wdPhone" placeholder="Phone to receive"><button class="yellow" onclick="doWithdraw()">Request Withdraw</button><p id="wdMsg"></p></div>
-<div style="display:flex;gap:8px"><button onclick="showTab('aviator')">✈️ Aviator</button><button onclick="showTab('live')">🔴 Live</button><button onclick="showTab('history')">📜 History</button></div>
-<div id="tabAviator"><div style="text-align:center;font-size:50px">✈️</div><div id="multi">1.00x</div><p id="status" style="text-align:center">Place bet to start</p><input id="betAmt" type="number" value="100"><button class="green" onclick="placeBet()">PLACE BET</button><button class="red" onclick="cashOut()">CASH OUT</button><p id="msg" style="text-align:center"></p></div>
-<div id="tabLive" class="hidden"><div class="card"><span>John K. 🇰🇪</span><b>2.45x Won 490</b></div><div class="card"><span>Anna M. 🇹🇿</span><b>1.80x Won 360</b></div></div>
-<div id="tabHistory" class="hidden"><p id="histList">No bets yet</p></div>
-<button class="dark" onclick="logout()">Logout</button>
+<div id="homePage">
+<div class="card"><div style="display:flex;justify-content:space-between"><b>✈️ AVIATOR - CRASH GAME</b><span style="color:green">● LIVE</span></div><div id="multi">1.00x</div><p id="status" style="text-align:center">Login to play - Place bet before crash!</p><input id="betAmt" type="number" value="100" placeholder="Bet amount"><div class="row"><button class="btn green" onclick="placeBet()">PLACE BET</button><button class="btn red" onclick="cashOut()">CASH OUT</button></div><p id="msg" style="text-align:center"></p><p>Balance: <b id="bal">0</b> <span id="curr">KES</span></p><div class="row"><button class="btn green" onclick="location.href='Pay.html'">💰 DEPOSIT</button><button class="btn yellow" onclick="showWithdraw()">💸 WITHDRAW</button></div><div id="withdrawBox" class="hidden"><input id="wdAmt" type="number" placeholder="Amount"><input id="wdPhone" placeholder="Phone to receive"><button class="btn dark" onclick="doWithdraw()">Request Withdraw</button><p id="wdMsg"></p></div></div>
+<div class="card"><b>🔴 Live Bets</b><p>John K. 🇰🇪 - 2.45x Won 490<br>Anna M. 🇹🇿 - 1.80x Won 360<br>Peter O. 🇰🇪 - 💥 Crashed 3.10x</p></div>
+<div class="card"><b>📜 My History</b><p id="histList">No bets yet</p></div>
+<div class="card"><b>How to Play</b><p>1. Register with Phone + Password<br>2. Deposit via M-Pesa<br>3. Bet & Cash Out before plane crashes!</p></div>
 </div>
 
-<!-- ADMIN PANEL -->
-<div id="admin" class="box hidden">
-<h2>🔐 ADMIN PANEL</h2>
-<div id="adminLogin"><input id="adminPass" type="password" placeholder="Admin Password"><button class="purple" onclick="checkAdmin()">LOGIN ADMIN</button><p id="adminMsg"></p></div>
-<div id="adminDash" class="hidden">
-<p><b>Gateway:</b> <span id="gwStatus" style="color:green">● OptimaPay - CONNECTED ✅</span> <button onclick="checkGateway()" style="width:auto;padding:6px">Check Gateway</button></p>
-<div class="admin-box"><h3>👥 Users & Balances</h
+<div id="authPage" class="card hidden" style="max-width:420px;margin:
