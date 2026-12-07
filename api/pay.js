@@ -1,32 +1,34 @@
 export default async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  if (req.method === "OPTIONS") return res.status(200).end();
-  try {
-    let body = req.body || {};
-    if (typeof body === "string") { try { body = JSON.parse(body); } catch(e) {} }
-    let { phone, amount, plan } = body;
-    phone = String(phone || "").replace(/\s/g, "");
-    if (phone.startsWith("+")) phone = phone.slice(1);
-    if (phone.startsWith("0")) phone = "254" + phone.slice(1);
-    amount = Number(amount);
-    const response = await fetch("https://pay.lipwa.app/api/payments", {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${process.env.LIPIA_API_KEY}`,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        phone: phone,
-        phone_number: phone,
-        amount: amount,
-        reference: (plan || "plan") + "-" + Date.now()
-      })
-    });
-    const text = await response.text();
-    let data = {};
-    try { data = JSON.parse(text); } catch(e) { data = { rawText: text }; }
-    return res.json({ success: true, status: response.status, paymentId: data.id || data.payment_id, raw: data });
-  } catch (e) {
-    return res.json({ success: false, error: String(e) });
+  if (req.method !== "POST") {
+    return res.status(405).json({ error: "Method not allowed" });
   }
+
+  const { phone } = req.body;
+
+  let clean = String(phone || "").replace(/\s+/g, "");
+  if (clean.startsWith("0")) clean = "+254" + clean.slice(1);
+  if (clean.startsWith("254")) clean = "+" + clean;
+  if (!clean.startsWith("+254")) {
+    return res.status(400).json({ error: "Use format 0746845230" });
+  }
+
+  const payload = {
+    amount: 10,
+    callback_url: "https://aviator-pro-henna.vercel.app/api/callback",
+    channel_id: "CH_5DD0B06B",
+    phone_number: clean,
+    api_ref: "AVIATOR-" + Date.now()
+  };
+
+  const response = await fetch("https://pay.lipwa.app/api/payments", {
+    method: "POST",
+    headers: {
+      "Authorization": "Bearer " + process.env.LIPIA_API_KEY,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(payload)
+  });
+
+  const text = await response.text();
+  return res.status(response.status).json({ raw: text });
 }
