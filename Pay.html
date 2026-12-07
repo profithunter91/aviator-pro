@@ -2,40 +2,69 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pay - Aviator Pro</title>
+<title>Aviator Pro - Deposit</title>
 <style>
-body{background:#0b0b15;color:white;font-family:sans-serif;text-align:center;padding:20px}
-.box{background:#1a1a2e;padding:20px;border-radius:15px;max-width:350px;margin:auto}
-input{width:90%;padding:12px;margin:10px 0;border-radius:10px;border:none;font-size:16px}
-button{width:95%;padding:14px;background:#00c853;color:white;border:none;border-radius:10px;font-size:18px;font-weight:bold}
-#msg{margin-top:15px;color:#ffcc00}
+body{background:#0b0b14;color:white;font-family:Arial;padding:20px;text-align:center}
+.box{background:#1a1a2e;padding:20px;border-radius:15px;max-width:400px;margin:auto}
+input,select{width:100%;padding:14px;margin:10px 0;border-radius:10px;border:none;font-size:16px}
+button{width:100%;padding:15px;background:#e11d48;color:white;border:none;border-radius:10px;font-size:18px;font-weight:bold}
+#msg{margin-top:15px}
 </style>
 </head>
 <body>
-<h2>✈️ AVIATOR PRO</h2>
-<p>Deposit via M-Pesa</p>
 <div class="box">
-<input id="phone" placeholder="Phone e.g 0712345678" type="tel">
-<input id="amount" placeholder="Amount e.g 10" type="number">
-<button onclick="pay()">PAY NOW</button>
-<p id="msg"></p>
+<h2>✈️ Aviator Pro - Deposit</h2>
+
+<label>Country</label>
+<select id="country" onchange="updateNetworks()">
+  <option value="KE">Kenya</option>
+  <option value="TZ">Tanzania</option>
+</select>
+
+<label>Network</label>
+<select id="network"></select>
+
+<label>Phone Number</label>
+<input id="phone" placeholder="e.g. 0746845230 or 0765000000" />
+
+<label>Amount (Min 500)</label>
+<input id="amount" type="number" placeholder="500" />
+
+<button onclick="pay()">DEPOSIT NOW</button>
+<div id="msg"></div>
 </div>
+
 <script>
+function updateNetworks(){
+  const c = document.getElementById('country').value;
+  const n = document.getElementById('network');
+  if(c==='TZ'){
+    n.innerHTML = `
+      <option value="VODACOM">Vodacom Tanzania</option>
+      <option value="YAS">YAS Tanzania</option>
+      <option value="AIRTEL">Airtel Tanzania</option>
+      <option value="HALOTEL">Halotel Tanzania</option>`;
+  } else {
+    n.innerHTML = `<option value="MPESA">M-Pesa Kenya</option>`;
+  }
+}
+updateNetworks();
+
 async function pay(){
-  let phone=document.getElementById('phone').value;
-  let amount=document.getElementById('amount').value;
-  let msg=document.getElementById('msg');
-  if(!phone || !amount){msg.innerText="Enter phone and amount";return;}
-  msg.innerText="Sending STK Push... check your phone...";
-  try{
-    let res=await fetch("https://aviator-pro-henna.vercel.app/api/pay",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({phone:phone, amount:Number(amount)})
-    });
-    let data=await res.text();
-    msg.innerText="Response: "+data;
-  }catch(e){msg.innerText="Error: "+e.message;}
+  const phone = document.getElementById('phone').value.trim();
+  const amount = document.getElementById('amount').value.trim();
+  const providerCode = document.getElementById('network').value;
+  const msg = document.getElementById('msg');
+  if(!phone || !amount){ msg.innerText='Fill phone and amount'; return; }
+  msg.innerText='Sending prompt... Check your phone 📱';
+
+  const res = await fetch('/api/collecto', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ phone, amount: Number(amount), providerCode, description: 'Aviator Pro Deposit' })
+  });
+  const data = await res.json();
+  msg.innerText = data.message || JSON.stringify(data);
 }
 </script>
 </body>
