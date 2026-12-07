@@ -2,33 +2,64 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aviator Pro Kenya</title>
+<title>Aviator Pro</title>
 <style>
-body{font-family:Arial;margin:0;background:#0d1117;color:white;text-align:center}
-.top{background:#e11d48;padding:30px 15px}
-.box{background:#1c2333;margin:15px;padding:20px;border-radius:15px;text-align:left}
-.btn{display:block;background:#25D366;color:white;padding:16px;margin:15px;border-radius:10px;text-decoration:none;font-weight:bold}
+body{background:#0b0b14;color:#fff;font-family:Arial;text-align:center;padding:20px}
+.box{background:#1a1a2e;padding:20px;border-radius:15px;max-width:420px;margin:auto}
+#multi{font-size:64px;font-weight:bold;color:#ffcc00;margin:20px 0}
+button{width:100%;padding:15px;margin:8px 0;border:none;border-radius:10px;font-size:18px;font-weight:bold}
+.bet{background:#22c55e;color:#fff}
+.cash{background:#e11d48;color:#fff}
+.dep{background:#f59e0b;color:#000}
+input{width:100%;padding:14px;border-radius:10px;border:none;font-size:16px;margin:10px 0}
+#plane{font-size:60px}
 </style>
 </head>
 <body>
-<div class="top">
-<h1>✈️ AVIATOR PRO KENYA</h1>
-<p>Learn How To Play • Tips • Signals</p>
-</div>
 <div class="box">
-<h2>What is Aviator?</h2>
-<p>Plane takes off, multiplier goes up. Cash out before it flies away!</p>
-<p>Cash out at 2.00x = Ksh 100 becomes Ksh 200</p>
+<h2>✈️ AVIATOR PRO</h2>
+<p>Balance: <b id="bal">0</b> KES | <a href="Pay.html" style="color:#ffcc00">Deposit</a></p>
+<div id="plane">✈️</div>
+<div id="multi">1.00x</div>
+<p id="status">Place your bet to start</p>
+<input id="betAmt" type="number" value="100" placeholder="Bet amount">
+<button class="bet" onclick="placeBet()">PLACE BET</button>
+<button class="cash" onclick="cashOut()">CASH OUT</button>
+<button class="dep" onclick="location.href='Pay.html'">DEPOSIT VIA M-PESA</button>
+<p id="msg"></p>
 </div>
-<div class="box">
-<h2>How To Play</h2>
-<p>1. Place bet<br>2. Watch plane<br>3. Cash out early<br>4. Start small Ksh 10-50</p>
-</div>
-<div class="box">
-<h2>Golden Rules</h2>
-<p>• Cash out at 1.5x - 2x<br>• Never chase losses<br>• Set daily limit</p>
-</div>
-<a class="btn" href="https://wa.me/254135210151?text=Hi%20I%20want%20Aviator%20Signals">JOIN WHATSAPP GROUP</a>
-<p><small>18+ Only. Play Responsibly. Info only, no bets here.</small></p>
+<script>
+let bal = Number(localStorage.getItem('avi_bal')||0);
+let bet=0, mult=1, playing=false, crashed=false, timer=null;
+document.getElementById('bal').innerText=bal;
+function placeBet(){
+  if(playing) return;
+  bet=Number(document.getElementById('betAmt').value);
+  if(!bet||bet<=0){alert('Enter bet');return;}
+  if(bet>bal){alert('Low balance. Deposit first.');return;}
+  bal-=bet; localStorage.setItem('avi_bal',bal);
+  document.getElementById('bal').innerText=bal;
+  mult=1; playing=true; crashed=false;
+  document.getElementById('status').innerText='Flying... Cash out before crash!';
+  let crashPoint = 1 + Math.random()*5;
+  timer=setInterval(()=>{
+    mult+=0.05;
+    document.getElementById('multi').innerText=mult.toFixed(2)+'x';
+    if(mult>=crashPoint){
+      clearInterval(timer); playing=false; crashed=true;
+      document.getElementById('status').innerText='💥 CRASHED at '+mult.toFixed(2)+'x - You lost '+bet;
+      document.getElementById('msg').innerText='Bet lost. Try again.';
+    }
+  },100);
+}
+function cashOut(){
+  if(!playing) return;
+  clearInterval(timer); playing=false;
+  let win=Math.floor(bet*mult);
+  bal+=win; localStorage.setItem('avi_bal',bal);
+  document.getElementById('bal').innerText=bal;
+  document.getElementById('status').innerText='✅ Cashed out at '+mult.toFixed(2)+'x - Won '+win;
+}
+</script>
 </body>
 </html>
