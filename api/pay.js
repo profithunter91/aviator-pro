@@ -9,7 +9,7 @@ export default async function handler(req, res) {
     if (phone.startsWith("+")) phone = phone.slice(1);
     if (phone.startsWith("0")) phone = "254" + phone.slice(1);
     amount = Number(amount);
-    const response = await fetch("https://api.lipia.app/api/payments", {
+    const response = await fetch("https://pay.lipwa.app/api/payments", {
       method: "POST",
       headers: {
         "Authorization": `Bearer ${process.env.LIPIA_API_KEY}`,
