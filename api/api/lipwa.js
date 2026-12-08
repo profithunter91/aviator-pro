@@ -6,19 +6,21 @@ export default async function handler(req, res) {
 
     let clean = String(phone).replace(/\D/g, '');
     if (clean.startsWith('0')) clean = '254' + clean.slice(1);
+    clean = '+' + clean;
 
     const apiKey = process.env.LIPWA_API_KEY;
-    const shortcode = process.env.LIPWA_SHORTCODE;
-    if (!apiKey) return res.status(500).json({ error: 'Lipwa API key not set in Vercel' });
+    const channelId = process.env.LIPWA_CHANNEL_ID;
+    if (!apiKey) return res.status(500).json({ error: 'Lipwa API key not set' });
+    if (!channelId) return res.status(500).json({ error: 'Lipwa Channel ID not set' });
 
-    const r = await fetch('https://api.lipwa.co.ke/api/v1/payments/stk-push', {
+    const r = await fetch('https://pay.lipwa.app/api/payments', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
       body: JSON.stringify({
-        phone_number: clean,
         amount: Number(amount),
-        shortcode: shortcode || '',
-        external_reference: 'AVIATOR-' + Date.now(),
+        phone_number: clean,
+        channel_id: channelId,
+        api_ref: 'AVIATOR-' + Date.now(),
         callback_url: 'https://aviator-pro-henna.vercel.app/api/lipwa-callback'
       })
     });
