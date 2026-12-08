@@ -1,163 +1,140 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Flew Away</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TipsTZ - TZ Predictions</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#03091b;color:#fff;font-family:Arial,sans-serif}
-.app{max-width:850px;margin:auto;padding:15px}
-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:15px 0}
-.logo{font-size:34px;font-weight:900;font-style:italic}
-.logo span{color:#ffd51e}
-.balance{background:#07152e;border:1px solid #214a91;border-radius:20px;padding:12px}
-.balance small{display:block;color:#9baecb}
-.balance strong{color:#ffe12d;font-size:20px}
-nav{display:flex;justify-content:space-around;flex-wrap:wrap;background:#081735;border-radius:20px;padding:10px;margin-bottom:15px}
-nav button{background:transparent;color:white;border:0;padding:10px;font-weight:bold}
-.hero{position:relative;overflow:hidden;min-height:300px;border:2px solid #a333ff;border-radius:25px;padding:22px;background:radial-gradient(circle at 70% 45%,#163c95,#07194a 45%,#03091d);margin-bottom:15px}
-.live{display:inline-block;background:#a20b25;border:1px solid #ff4562;border-radius:20px;padding:8px 14px;font-weight:bold}
-.hero h1{font-size:clamp(45px,10vw,85px);line-height:.9;margin-top:50px}
-.hero h1 span{color:#ffc51b}
-.rocket{position:absolute;right:8%;top:60px;font-size:clamp(80px,18vw,145px);transform:rotate(-18deg)}
-.meter{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:25px}
-.meter div{background:#050d24;border:1px solid #843cff;border-radius:20px;padding:12px}
-.mult{border-color:#20e94b!important}
-.mult strong{display:block;color:#20ef4b;font-size:28px}
-.panel{background:linear-gradient(135deg,#081936,#050d20);border:1px solid #164b9c;border-radius:22px;padding:16px;margin-bottom:15px}
-.head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:20px;font-weight:bold}
-.quick button,.step{background:#172d75;color:white;border:1px solid #3969ff;border-radius:12px;padding:10px;cursor:pointer}
-.betrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
-.amount{display:flex;align-items:center;gap:8px;background:#07112a;border:1px solid #244b9b;border-radius:18px;padding:8px}
-.amount input{width:100%;min-width:0;background:transparent;color:white;border:0;text-align:center;font-size:25px;font-weight:bold}
-.bet{border:0;border-radius:20px;background:linear-gradient(#3aff42,#00b82d);color:white;font-size:25px;font-weight:900;padding:18px;cursor:pointer}
-.settings{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-select{background:#07112a;color:#ffe32b;border:1px solid #4654bd;border-radius:12px;padding:12px}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.action{border:0;border-radius:22px;padding:20px;font-size:23px;font-weight:900;color:white;cursor:pointer}
-.deposit{background:linear-gradient(#26fa4a,#00b62e)}
-.withdraw{background:linear-gradient(#ffb000,#ff7200)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
-.stats b{display:block;color:#ffe12d;font-size:20px;margin-top:8px}
-footer{text-align:center;color:#8093b5;font-size:13px;padding:15px}
-@media(max-width:560px){.betrow,.actions{grid-template-columns:1fr}.hero{min-height:270px}.rocket{right:5%}}
+body{background:#0b0f1a;color:#fff;font-family:Arial;margin:0}
+.top{background:#111a2e;padding:14px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:bold;font-size:22px;color:#ffcc00}
+.box{background:#1a2338;padding:20px;border-radius:16px;max-width:430px;margin:18px auto}
+input,select{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:none;font-size:16px;box-sizing:border-box}
+button{width:100%;padding:14px;margin:6px 0;border:none;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer}
+.green{background:#22c55e;color:#fff}.yellow{background:#ffcc00}.dark{background:#333;color:#fff}.blue{background:#2563eb;color:#fff}
+.hidden{display:none}
+.card{background:#222e4a;padding:13px;border-radius:12px;margin:9px 0;display:flex;justify-content:space-between;align-items:center}
+.small{font-size:12px;color:#aaa;text-align:center;line-height:1.5}
+.tier{border:2px solid #ffcc00}
+.badge{background:#ffcc00;color:#000;padding:3px 8px;border-radius:20px;font-size:12px;font-weight:bold}
 </style>
 </head>
-
 <body>
-<div class="app">
+<div class="top"><div class="logo">⚽ TipsTZ</div><div id="topUser"></div></div>
 
-<header>
-<div class="logo">✈️ Flew <span>Away</span></div>
-<div class="balance"><small>Wallet balance</small><strong id="balance">KES 0.00</strong></div>
-</header>
-
-<nav>
-<button>⌂ Home</button>
-<button onclick="alert('Demo My Bets')">My Bets</button>
-<button onclick="alert('Demo leaderboard')">🏆 Leaderboard</button>
-<button onclick="alert('Demo help')">Help</button>
-</nav>
-
-<section class="hero">
-<div class="live">⚡ LIVE GAME ●</div>
-<div class="rocket">🚀</div>
-<h1>Flew <span>Away</span></h1>
-<div class="meter">
-<div>⏱ Next round: <span id="timer">6.8</span>s</div>
-<div class="mult">Multiplier<strong id="mult">1.00x</strong></div>
-</div>
-</section>
-
-<section class="panel">
-<div class="head">
-<span>🪙 Bet Amount</span>
-<div class="quick">
-<button onclick="setAmount(100)">100</button>
-<button onclick="setAmount(200)">200</button>
-<button onclick="setAmount(500)">500</button>
-</div>
+<!-- REGISTER -->
+<div id="stepReg" class="box">
+<h2>Karibu TipsTZ 🇹🇿</h2>
+<p class="small">Tanzania Betting Predictions | 18+ Only</p>
+<input id="regName" placeholder="Jina lako">
+<input id="regPhone" placeholder="Namba ya simu e.g. 075xxxxxxx">
+<input id="regPass" type="password" placeholder="Password">
+<button class="yellow" onclick="doRegister()">REGISTER / LOGIN</button>
+<p class="small">By registering you agree you are 18+. Predictions are not guaranteed. Bet responsibly.</p>
 </div>
 
-<div class="betrow">
-<div class="amount">
-<button class="step" onclick="changeAmount(-50)">−</button>
-<input id="amount" type="number" min="1" value="400">
-<button class="step" onclick="changeAmount(50)">+</button>
-</div>
-<button class="bet" onclick="placeBet()">🚀 BET <span id="betLabel">400</span> KES</button>
-</div>
-</section>
-
-<section class="panel settings">
-<label><input type="checkbox" checked> Auto Cashout</label>
-<label>Cashout at:
-<select id="cashout">
-<option>1.50x</option>
-<option selected>2.00x</option>
-<option>3.00x</option>
-<option>5.00x</option>
-<option>10.00x</option>
+<!-- CHOOSE SITE -->
+<div id="stepSite" class="box hidden">
+<h2>Chagua Betting Site Yako</h2>
+<select id="site">
+<option>Betika Tanzania</option>
+<option>SportPesa TZ</option>
+<option>Betway TZ</option>
+<option>1xBet TZ</option>
+<option>Meridianbet TZ</option>
+<option>Gal Sport Betting TZ</option>
 </select>
-</label>
-</section>
+<button class="yellow" onclick="goTiers()">Continue →</button>
+</div>
 
-<section class="actions">
-<button class="action deposit" onclick="alert('Demo only. Configure a payment provider.')">💰 DEPOSIT</button>
-<button class="action withdraw" onclick="alert('Demo only. Configure a secure payout provider.')">🏆 WITHDRAW</button>
-</section>
+<!-- TIERS -->
+<div id="stepTiers" class="box hidden">
+<h2>Chagua VIP Plan</h2>
+<p class="small">Site: <b id="showSite"></b> | User: <b id="showUser"></b></p>
 
-<section class="panel stats">
-<div>Your Bets<b id="bets">0</b></div>
-<div>Bonus<b>—</b></div>
-<div>Support<b>24/7</b></div>
-</section>
+<div class="card tier"><div><b>20 - 50 Odds</b><br><span class="small">Daily VIP Tips</span></div><b>25,000 Tsh</b></div>
+<button class="green" onclick="chooseTier('20 - 50 Odds','25000')">Pay 25,000 Tsh</button>
 
-<footer>Flew Away • Demo interface • No real-money transactions connected</footer>
+<div class="card tier"><div><b>55 - 85 Odds</b><br><span class="small">Daily VIP Tips</span></div><b>50,000 Tsh</b></div>
+<button class="green" onclick="chooseTier('55 - 85 Odds','50000')">Pay 50,000 Tsh</button>
+
+<div class="card tier"><div><b>101 - 150 Odds</b><br><span class="small">Daily VIP Tips</span></div><b>65,000 Tsh</b></div>
+<button class="green" onclick="chooseTier('101 - 150 Odds','65000')">Pay 65,000 Tsh</button>
+
+<div class="card tier"><div><b>200 - 300 Odds</b><br><span class="small">Daily VIP Tips + Support</span></div><b>150,000 Tsh</b></div>
+<button class="green" onclick="chooseTier('200 - 300 Odds','150000')">Pay 150,000 Tsh</button>
+
+<p class="small">Malipo ni ya Siku 1. Baada ya kulipa unaona VIP predictions za leo. Hakuna uhakika wa ushindi.</p>
+</div>
+
+<!-- PAY -->
+<div id="stepPay" class="box hidden">
+<h2>Lipa - <span id="payTier"></span></h2>
+<p>Kiasi: <b id="payAmt"></b> Tsh</p>
+<p class="small">Utalipia kupitia Pesapal / Flutterwave / AzamPay. Weka link yako halisi ya gateway hapa chini baada ya ku-register biashara yako.</p>
+<input id="payPhone" placeholder="Namba ya kulipia e.g. 075xxxxxxx">
+<button class="blue" onclick="goPayGateway()">PAY NOW VIA GATEWAY →</button>
+<button class="dark" onclick="backTiers()">← Back to Plans</button>
+<p id="payMsg" class="small"></p>
+<p class="small">Demo: Kwa sasa tumia gateway ya ukweli. Usitume pesa kwa namba ya mtu binafsi.</p>
+</div>
+
+<!-- VIP HOME -->
+<div id="stepVip" class="box hidden">
+<h2>🔥 VIP Predictions <span class="badge" id="vipTier"></span></h2>
+<p class="small">Site: <b id="vipSite"></b> | Valid: Today Only</p>
+<div class="card"><span>⚽ Young Africans vs Simba<br><span class="small">Over 1.5 Goals</span></span><b>1.35</b></div>
+<div class="card"><span>⚽ Azam vs Coastal Union<br><span class="small">Home Win</span></span><b>1.62</b></div>
+<div class="card"><span>⚽ Man City vs Arsenal<br><span class="small">BTTS Yes</span></span><b>1.75</b></div>
+<div class="card"><span>⚽ Real Madrid vs Barcelona<br><span class="small">Over 2.5 Goals</span></span><b>1.85</b></div>
+<p class="small">Hizi ni predictions tu, si uhakika. Usiweke pesa usiyoweza kupoteza. 18+ | Bet Responsibly | Helpline: 0800-xxx-xxx</p>
+<button class="dark" onclick="logout()">Logout</button>
 </div>
 
 <script>
-let bets=0;
-const amount=document.getElementById("amount");
-
-function setAmount(value){
-amount.value=value;
-updateLabel();
+let user='', site='', tier='', amt='';
+function doRegister(){
+ let n=document.getElementById('regName').value.trim();
+ let p=document.getElementById('regPhone').value.trim();
+ let pw=document.getElementById('regPass').value.trim();
+ if(!n||!p||!pw){alert('Jaza jina, simu na password');return;}
+ user=n; localStorage.setItem('tipstz_user',n); localStorage.setItem('tipstz_phone',p);
+ document.getElementById('stepReg').classList.add('hidden');
+ document.getElementById('stepSite').classList.remove('hidden');
+ document.getElementById('topUser').innerText='Hi, '+n;
 }
-
-function changeAmount(value){
-amount.value=Math.max(1,(Number(amount.value)||1)+value);
-updateLabel();
+function goTiers(){
+ site=document.getElementById('site').value;
+ localStorage.setItem('tipstz_site',site);
+ document.getElementById('stepSite').classList.add('hidden');
+ document.getElementById('stepTiers').classList.remove('hidden');
+ document.getElementById('showSite').innerText=site;
+ document.getElementById('showUser').innerText=user;
 }
-
-function updateLabel(){
-document.getElementById("betLabel").textContent=
-(Number(amount.value)||0).toLocaleString();
+function chooseTier(t,a){
+ tier=t; amt=a;
+ document.getElementById('stepTiers').classList.add('hidden');
+ document.getElementById('stepPay').classList.remove('hidden');
+ document.getElementById('payTier').innerText=t;
+ document.getElementById('payAmt').innerText=a;
 }
-
-amount.addEventListener("input",updateLabel);
-
-function placeBet(){
-const value=Number(amount.value);
-if(!value||value<1){
-alert("Enter a valid amount");
-return;
+function backTiers(){
+ document.getElementById('stepPay').classList.add('hidden');
+ document.getElementById('stepTiers').classList.remove('hidden');
 }
-bets++;
-document.getElementById("bets").textContent=bets;
-alert("Demo interface only. A backend is required for real betting.");
+function goPayGateway(){
+ let ph=document.getElementById('payPhone').value.trim();
+ if(!ph){alert('Weka namba ya kulipia');return;}
+ document.getElementById('payMsg').innerText='Connect your real Pesapal / Flutterwave / AzamPay link here. Replace this button link with your gateway checkout URL in GitHub.';
+ // BAADA YA KULIPA KWA GATEWAY YA UKWELI, ndipo unafungua VIP:
+ // Kwa sasa hatufungui VIP bila malipo ya ukweli.
 }
-
-let timer=6.8;
-setInterval(()=>{
-timer-=0.1;
-if(timer<=0)timer=6.8;
-document.getElementById("timer").textContent=timer.toFixed(1);
-},100);
-
-updateLabel();
+function logout(){localStorage.clear();location.reload();}
+if(localStorage.getItem('tipstz_user')){
+ user=localStorage.getItem('tipstz_user');
+ document.getElementById('topUser').innerText='Hi, '+user;
+ document.getElementById('stepReg').classList.add('hidden');
+ document.getElementById('stepSite').classList.remove('hidden');
+}
 </script>
 </body>
 </html>
