@@ -21,7 +21,6 @@ button{width:100%;padding:14px;margin:6px 0;border:none;border-radius:10px;font-
 <body>
 <div class="top"><div class="logo">⚽ TipsTZ</div><div id="topUser"></div></div>
 
-<!-- REGISTER -->
 <div id="stepReg" class="box">
 <h2>Karibu TipsTZ 🇹🇿</h2>
 <p class="small">Tanzania Betting Predictions | 18+ Only</p>
@@ -32,7 +31,6 @@ button{width:100%;padding:14px;margin:6px 0;border:none;border-radius:10px;font-
 <p class="small">By registering you agree you are 18+. Predictions are not guaranteed. Bet responsibly.</p>
 </div>
 
-<!-- CHOOSE SITE -->
 <div id="stepSite" class="box hidden">
 <h2>Chagua Betting Site Yako</h2>
 <select id="site">
@@ -46,39 +44,37 @@ button{width:100%;padding:14px;margin:6px 0;border:none;border-radius:10px;font-
 <button class="yellow" onclick="goTiers()">Continue →</button>
 </div>
 
-<!-- TIERS -->
 <div id="stepTiers" class="box hidden">
 <h2>Chagua VIP Plan</h2>
 <p class="small">Site: <b id="showSite"></b> | User: <b id="showUser"></b></p>
-
 <div class="card tier"><div><b>20 - 50 Odds</b><br><span class="small">Daily VIP Tips</span></div><b>25,000 Tsh</b></div>
 <button class="green" onclick="chooseTier('20 - 50 Odds','25000')">Pay 25,000 Tsh</button>
-
 <div class="card tier"><div><b>55 - 85 Odds</b><br><span class="small">Daily VIP Tips</span></div><b>50,000 Tsh</b></div>
 <button class="green" onclick="chooseTier('55 - 85 Odds','50000')">Pay 50,000 Tsh</button>
-
 <div class="card tier"><div><b>101 - 150 Odds</b><br><span class="small">Daily VIP Tips</span></div><b>65,000 Tsh</b></div>
 <button class="green" onclick="chooseTier('101 - 150 Odds','65000')">Pay 65,000 Tsh</button>
-
 <div class="card tier"><div><b>200 - 300 Odds</b><br><span class="small">Daily VIP Tips + Support</span></div><b>150,000 Tsh</b></div>
 <button class="green" onclick="chooseTier('200 - 300 Odds','150000')">Pay 150,000 Tsh</button>
-
 <p class="small">Malipo ni ya Siku 1. Baada ya kulipa unaona VIP predictions za leo. Hakuna uhakika wa ushindi.</p>
 </div>
 
-<!-- PAY -->
 <div id="stepPay" class="box hidden">
 <h2>Lipa - <span id="payTier"></span></h2>
 <p>Kiasi: <b id="payAmt"></b> Tsh</p>
-<p class="small">Utalipia kupitia Pesapal / Flutterwave / AzamPay. Weka link yako halisi ya gateway hapa chini baada ya ku-register biashara yako.</p>
-<input id="payPhone" placeholder="Namba ya kulipia e.g. 075xxxxxxx">
-<button class="blue" onclick="goPayGateway()">PAY NOW VIA GATEWAY →</button>
+<p class="small">Chagua Network yako ya TZ, kisha utapata STK Push kwa simu yako.</p>
+<select id="payNetwork">
+<option value="VODACOM">Vodacom Tanzania</option>
+<option value="YAS">YAS (Tigo Pesa)</option>
+<option value="AIRTEL">Airtel Tanzania</option>
+<option value="HALOTEL">Halotel</option>
+</select>
+<input id="payPhone" placeholder="Namba ya TZ e.g. 075xxxxxxx">
+<button class="blue" onclick="payOptima()">PAY NOW VIA OPTIMAPAY →</button>
 <button class="dark" onclick="backTiers()">← Back to Plans</button>
 <p id="payMsg" class="small"></p>
-<p class="small">Demo: Kwa sasa tumia gateway ya ukweli. Usitume pesa kwa namba ya mtu binafsi.</p>
+<p class="small">Baada ya kulipa, tuma screenshot ya muamala WhatsApp ili tufungue VIP yako.</p>
 </div>
 
-<!-- VIP HOME -->
 <div id="stepVip" class="box hidden">
 <h2>🔥 VIP Predictions <span class="badge" id="vipTier"></span></h2>
 <p class="small">Site: <b id="vipSite"></b> | Valid: Today Only</p>
@@ -86,7 +82,7 @@ button{width:100%;padding:14px;margin:6px 0;border:none;border-radius:10px;font-
 <div class="card"><span>⚽ Azam vs Coastal Union<br><span class="small">Home Win</span></span><b>1.62</b></div>
 <div class="card"><span>⚽ Man City vs Arsenal<br><span class="small">BTTS Yes</span></span><b>1.75</b></div>
 <div class="card"><span>⚽ Real Madrid vs Barcelona<br><span class="small">Over 2.5 Goals</span></span><b>1.85</b></div>
-<p class="small">Hizi ni predictions tu, si uhakika. Usiweke pesa usiyoweza kupoteza. 18+ | Bet Responsibly | Helpline: 0800-xxx-xxx</p>
+<p class="small">Hizi ni predictions tu, si uhakika. Usiweke pesa usiyoweza kupoteza. 18+ | Bet Responsibly</p>
 <button class="dark" onclick="logout()">Logout</button>
 </div>
 
@@ -121,12 +117,17 @@ function backTiers(){
  document.getElementById('stepPay').classList.add('hidden');
  document.getElementById('stepTiers').classList.remove('hidden');
 }
-function goPayGateway(){
- let ph=document.getElementById('payPhone').value.trim();
- if(!ph){alert('Weka namba ya kulipia');return;}
- document.getElementById('payMsg').innerText='Connect your real Pesapal / Flutterwave / AzamPay link here. Replace this button link with your gateway checkout URL in GitHub.';
- // BAADA YA KULIPA KWA GATEWAY YA UKWELI, ndipo unafungua VIP:
- // Kwa sasa hatufungui VIP bila malipo ya ukweli.
+async function payOptima(){
+ let phone=document.getElementById('payPhone').value.trim();
+ let providerCode=document.getElementById('payNetwork').value;
+ let amount=document.getElementById('payAmt').innerText;
+ if(!phone){alert('Weka namba ya TZ');return;}
+ document.getElementById('payMsg').innerText='Tumekutumia STK Push... Angalia simu yako, weka PIN';
+ try{
+  let res=await fetch('/api/collect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone,amount,providerCode})});
+  let data=await res.json();
+  document.getElementById('payMsg').innerText='OptimaPay: '+JSON.stringify(data);
+ }catch(e){document.getElementById('payMsg').innerText='Kuna tatizo, jaribu tena';}
 }
 function logout(){localStorage.clear();location.reload();}
 if(localStorage.getItem('tipstz_user')){
