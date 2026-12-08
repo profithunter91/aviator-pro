@@ -5,112 +5,68 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aviator Pro</title>
 <style>
-*{box-sizing:border-box} body{margin:0;background:#0b0b12;color:#fff;font-family:Arial}
-.top{display:flex;justify-content:space-between;padding:12px;background:#111}
-.logo{color:#ff3b3b;font-weight:bold;font-size:20px}
-.balance{background:#222;padding:8px 14px;border-radius:20px;color:#00ff88;font-weight:bold}
-.game{height:280px;background:#141422;position:relative;overflow:hidden;text-align:center}
-#plane{font-size:55px;position:absolute;left:20px;bottom:40px;transition:all 0.1s}
-#mult{font-size:48px;font-weight:bold;padding-top:70px;color:#00ff88}
-#status{color:#aaa;margin-top:5px}
-.controls{padding:15px}
-.betbox{background:#1a1a28;padding:12px;border-radius:12px}
-input{width:100%;padding:12px;font-size:18px;border-radius:8px;border:none;margin:8px 0}
-button{width:100%;padding:14px;font-size:18px;border:none;border-radius:10px;font-weight:bold;cursor:pointer}
-#betBtn{background:#00c853;color:#fff}
-#cashBtn{background:#ff9800;color:#fff;display:none}
-.history{display:flex;gap:6px;overflow-x:auto;padding:10px}
-.history span{background:#222;padding:6px 10px;border-radius:20px;font-size:13px;color:#00ff88}
-.feed{background:#111;border-top:2px solid #00ff88;padding:10px;padding-bottom:15px}
-.feed h3{margin:0 0 8px;color:#00ff88;font-size:14px}
-.feed-item{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #222;font-size:14px}
-.win{color:#00ff88;font-weight:bold}
-.pay{display:block;text-align:center;background:#ff3b3b;color:#fff;padding:12px;border-radius:10px;margin:12px;text-decoration:none;font-weight:bold}
+*{box-sizing:border-box} body{margin:0;background:#0d0d15;color:#fff;font-family:Arial}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#000}
+.logo{color:#e11d2e;font-weight:900;font-size:19px}
+.bal{color:#00ff88;font-weight:bold;font-size:14px}
+.hist{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:#0d0d15}
+.hist span{background:#1c1c28;padding:5px 10px;border-radius:15px;font-size:12px;color:#00c853;font-weight:bold}
+.game{height:210px;background:#171725;position:relative;overflow:hidden;border-radius:12px;margin:8px 10px}
+#mult{font-size:52px;font-weight:900;text-align:center;padding-top:55px;color:#fff}
+#status{text-align:center;color:#bbb;font-size:13px}
+#plane{font-size:42px;position:absolute;left:10px;bottom:20px;transform:rotate(15deg)}
+#curve{position:absolute;bottom:0;left:0;width:100%;height:100%;pointer-events:none}
+.bets{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 10px}
+.betbox{background:#1c1c28;padding:10px;border-radius:12px;text-align:center}
+.betbox input{width:100%;padding:10px;border-radius:8px;border:none;text-align:center;font-size:16px;font-weight:bold}
+.betbox button{width:100%;padding:12px;border:none;border-radius:20px;font-weight:900;margin-top:8px;font-size:15px}
+.betBtn{background:#00c853;color:#fff}
+.cashBtn{background:#ff8f00;color:#fff}
+.pay{display:block;text-align:center;background:#e11d2e;color:#fff;padding:12px;border-radius:25px;margin:12px 10px;text-decoration:none;font-weight:900}
+.tabs{display:flex;gap:10px;padding:0 10px}
+.tab{flex:1;text-align:center;padding:8px;background:#1c1c28;border-radius:20px;font-size:13px}
+.tab.active{background:#e11d2e}
+.feed{margin:10px;background:#14141f;border-radius:12px;overflow:hidden}
+.feed-head{padding:10px;font-weight:bold;font-size:13px;color:#00ff88;border-bottom:1px solid #222}
+.row{display:flex;justify-content:space-between;padding:9px 10px;font-size:13px;border-bottom:1px solid #1e1e2e}
+.row b{color:#00ff88}
 </style>
 </head>
 <body>
-
-<div class="top"><div class="logo">✈️ AVIATOR PRO</div><div class="balance">BAL: KES <span id="bal">500</span></div></div>
-
+<div class="top"><div class="logo">✈️ AVIATOR</div><div class="bal">KES <span id="bal">500.00</span></div></div>
+<div class="hist" id="history"></div>
 <div class="game">
-<div id="mult">1.00x</div>
-<div id="status">Place bet to start</div>
+<svg id="curve" viewBox="0 0 400 200" preserveAspectRatio="none"><path id="path" d="M0,180 L0,180" stroke="#ff2d55" stroke-width="3" fill="none"/></svg>
+<div id="mult">WAITING...</div>
+<div id="status">Waiting for next round</div>
 <div id="plane">✈️</div>
 </div>
 
-<div class="history" id="history"></div>
-
-<div class="controls">
+<div class="bets">
 <div class="betbox">
-<label>Bet Amount (KES)</label>
-<input type="number" id="betAmt" value="100">
-<button id="betBtn" onclick="placeBet()">PLACE BET</button>
-<button id="cashBtn" onclick="cashOut()">CASH OUT</button>
+<div style="display:flex;justify-content:space-between"><button onclick="chg(-1)" style="width:30px;padding:5px">-</button><span>BET 1</span><button onclick="chg(1)" style="width:30px;padding:5px">+</button></div>
+<input id="betAmt" value="100">
+<button class="betBtn" id="betBtn" onclick="placeBet()">BET<br><span style="font-size:12px">KES 100</span></button>
+<button class="cashBtn" id="cashBtn" onclick="cashOut()" style="display:none">CASH OUT</button>
+</div>
+<div class="betbox">
+<div>BET 2</div>
+<input value="100" disabled style="opacity:0.5">
+<button class="betBtn" style="opacity:0.5">BET<br><span style="font-size:12px">KES 100</span></button>
 </div>
 </div>
 
-<a class="pay" href="Pay.html">💳 DEPOSIT / TOP UP</a>
+<a class="pay" href="Pay.html">💳 DEPOSIT</a>
+
+<div class="tabs"><div class="tab active">All Bets</div><div class="tab">My Bets</div><div class="tab">Top</div></div>
 
 <div class="feed">
-<h3>🔴 LIVE • People Playing Now</h3>
+<div class="feed-head">● LIVE • 1,248 PLAYING</div>
 <div id="feed-list"></div>
 </div>
 
 <script>
-let bal=500, bet=0, mult=1, playing=false, crashed=false, timer=null;
-let hist=[];
-
-function placeBet(){
-  bet=parseInt(document.getElementById('betAmt').value);
-  if(!bet||bet<10){alert('Min 10');return}
-  if(bet>bal){alert('Low balance, Deposit');return}
-  bal-=bet; document.getElementById('bal').innerText=bal;
-  document.getElementById('betBtn').style.display='none';
-  document.getElementById('cashBtn').style.display='block';
-  document.getElementById('status').innerText='Flying... Cash out before crash!';
-  playing=true; crashed=false; mult=1;
-  let crashAt=(Math.random()*8+1.2).toFixed(2);
-  window.crashAt=parseFloat(crashAt);
-  timer=setInterval(()=>{
-    mult+=0.05;
-    document.getElementById('mult').innerText=mult.toFixed(2)+'x';
-    document.getElementById('plane').style.left=(20+mult*12)+'px';
-    document.getElementById('plane').style.bottom=(40+mult*8)+'px';
-    if(mult>=window.crashAt){
-      clearInterval(timer);
-      crashed=true; playing=false;
-      document.getElementById('mult').innerText='CRASHED @ '+window.crashAt+'x';
-      document.getElementById('mult').style.color='red';
-      document.getElementById('status').innerText='You lost KES '+bet;
-      document.getElementById('betBtn').style.display='block';
-      document.getElementById('cashBtn').style.display='none';
-      hist.unshift(window.crashAt+'x');
-      showHist();
-      setTimeout(resetPlane,2000);
-    }
-  },100);
-}
-function cashOut(){
-  if(!playing||crashed) return;
-  clearInterval(timer); playing=false;
-  let win=Math.floor(bet*mult);
-  bal+=win; document.getElementById('bal').innerText=bal;
-  document.getElementById('status').innerText='You cashed out KES '+win+' @ '+mult.toFixed(2)+'x 🎉';
-  document.getElementById('mult').style.color='#00ff88';
-  document.getElementById('betBtn').style.display='block';
-  document.getElementById('cashBtn').style.display='none';
-  hist.unshift(mult.toFixed(2)+'x');
-  showHist(); setTimeout(resetPlane,2000);
-}
-function resetPlane(){
-  document.getElementById('mult').innerText='1.00x';
-  document.getElementById('mult').style.color='#00ff88';
-  document.getElementById('plane').style.left='20px';
-  document.getElementById('plane').style.bottom='40px';
-}
-function showHist(){
-  document.getElementById('history').innerHTML=hist.slice(0,10).map(h=>'<span>'+h+'</span>').join('');
-}
-
-// LIVE FEED - People playing / cashing out
-const names=["Kevin","Brian","Mercy","Otis","Faith","Dennis","Sharon","Collins","Joy","Mike","Ann","Peter","Grace","Felix","Naomi","Eric","C
+let bal=500, bet=0, mult=1, playing=false, crashed=false, timer=null, hist=["2.45x","1.20x","8.91x","3.10x","1.05x","5.67x"];
+function showHist(){document.getElementById('history').innerHTML=hist.map(h=>'<span>'+h+'</span>').join('')}
+showHist();
+function chg(d){let i
