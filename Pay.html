@@ -1,13 +1,26 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deposit</title><style>body{margin:0;background:linear-gradient(#0a2a33,#071419);font-family:Arial;padding:16px}.box{background:#fff;border-radius:16px;padding:20px;max-width:420px;margin:auto;box-shadow:0 10px 30px #000}.box h2{text-align:center;margin:0 0 10px}.box label{display:block;margin:12px 0 6px;font-weight:bold}.box input,.box select{width:100%;padding:13px;border-radius:10px;border:2px solid #ddd;box-sizing:border-box;font-size:16px}.box button{width:100%;padding:15px;border:none;border-radius:12px;font-weight:900;font-size:16px;margin-top:14px}.pay{background:linear-gradient(#3ddc5a,#0a8a2a);color:#fff}.back{background:#222;color:#fff}</style></head><body>
-<div class="box"><h2>💰 DEPOSIT via M-Pesa</h2><p id="balLine" style="text-align:center;background:#f0f0f0;padding:10px;border-radius:10px">Balance: <b>0.00 KES</b></p><p id="loginMsg" style="display:none;text-align:center;color:red;font-weight:bold">⚠️ Login kwanza ili u-deposit</p>
-<label>Country</label><select><option>🇰🇪 Kenya</option></select>
-<label>Network</label><select><option>M-Pesa</option></select>
-<label>Phone</label><input id="phone" placeholder="e.g 0712345678">
-<label>Amount</label><input id="amt" type="number" placeholder="e.g 100">
-<button class="pay" onclick="doPay()">💚 PAY WITH M-PESA - AUTO</button><p style="text-align:center;font-size:13px;color:#666">Utapokea STK Push kwa simu yako. Weka PIN ili kumaliza.</p><button class="back" onclick="location.href='index.html'">🏠 Back to Home</button><p id="msg" style="text-align:center;color:green"></p></div>
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{background:#0f0f0f;color:#fff;font-family:Arial;text-align:center;padding:20px}input,select{width:90%;padding:12px;margin:8px;border-radius:8px;border:none}button{background:#ffcc00;padding:14px;width:90%;border:none;border-radius:8px;font-weight:bold}</style></head>
+<body>
+<h2>DEPOSIT</h2>
+<label>Country</label><br><select id="country"><option value="TZ">Tanzania</option><option value="KE">Kenya</option></select><br>
+<label>Network</label><br><select id="network"><option value="AIRTEL_TZ">Airtel Tanzania</option><option value="MPESA_TZ">M-Pesa Tanzania</option><option value="MPESA_KE">M-Pesa Kenya</option><option value="AIRTEL_KE">Airtel Kenya</option></select><br>
+<input id="phone" placeholder="e.g. 0686169589" type="tel"><br>
+<input id="amount" placeholder="e.g. 100" type="number"><br>
+<button onclick="doPay()">PAY</button>
+<p id="msg"></p>
 <script>
-var u=localStorage.getItem('user');
-var b=0;
-if(u){b=parseFloat(localStorage.getItem('bal_'+u)||0);document.getElementById('balLine').innerHTML='Balance: <b>'+b.toFixed(2)+' KES</b><br><small>'+u+'</small>';var p=document.getElementById('phone');if(p)p.value=u}else{document.getElementById('balLine').innerHTML='Balance: <b>0.00 KES</b><br><small>Not logged in</small>';document.getElementById('loginMsg').style.display='block'}
-function doPay(){var ph=document.getElementById('phone').value;var a=parseFloat(document.getElementById('amt').value);if(!u){alert('Login kwanza kwa Home page, halafu u-deposit');location.href='index.html';return}if(!ph||ph.length<9){alert('Weka namba sahihi');return}if(!a||a<10){alert('Min deposit ni KES 10');return}document.getElementById('msg').innerText='⏳ Tumatuma STK Push kwa '+ph+'... Subiri kidogo...';setTimeout(function(){document.getElementById('msg').innerText='✅ STK Push imetumwa! Weka M-Pesa PIN yako kwa simu kumaliza.'},2000)}
+async function doPay(){
+  let phone=document.getElementById('phone').value.trim();
+  let amount=document.getElementById('amount').value.trim();
+  let providerCode=document.getElementById('network').value;
+  let clean=phone.replace(/\D/g,'');
+  if(clean.startsWith('0')) clean='255'+clean.slice(1);
+  document.getElementById('msg').innerText='Tafadhali subiri...';
+  try{
+    const r=await fetch('/api/collect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:clean,amount:Number(amount),providerCode})});
+    const j=await r.json();
+    document.getElementById('msg').innerText='OptimaPay: '+JSON.stringify(j);
+  }catch(e){document.getElementById('msg').innerText='Error: '+e.message}
+}
 </script></body></html>
