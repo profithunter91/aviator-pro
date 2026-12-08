@@ -3,7 +3,7 @@ export default async function handler(req, res) {
   const { phone, amount, providerCode } = req.body;
   if (!phone || !amount || !providerCode) return res.status(400).json({ error: 'Missing phone/amount/provider' });
   try {
-    const r = await fetch(`${process.env.OPTIMA_BASE_URL}/collecto/initiate`, {
+    const r = await fetch(`${process.env.OPTIMA_BASE_URL || 'https://global.optimapaybridge.co.ke/api/v2'}/collecto/initiate`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -12,9 +12,9 @@ export default async function handler(req, res) {
       },
       body: JSON.stringify({ phone, amount: Number(amount), providerCode }),
     });
-    const data = await r.json();
-    return res.status(r.status).json(data);
+    const text = await r.text();
+    return res.status(r.status).json({ optima_status: r.status, optima_raw: text });
   } catch (e) {
-    return res.status(500).json({ error: 'Gateway error' });
+    return res.status(500).json({ error: 'Fetch failed: ' + e.message });
   }
 }
