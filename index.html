@@ -1,35 +1,24 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aviator</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#1a1a22;color:#fff;font-family:Arial}
-.top{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#1a1a22}
-.back{font-size:16px}.bal{color:#28d45a;font-weight:900;font-size:18px}.bal span{color:#aaa;font-weight:400;font-size:14px}
-.game{margin:8px 12px;background:#000;border-radius:14px;height:200px;position:relative;overflow:hidden;background:radial-gradient(circle at center,#222 0%,#000 70%)}
-#mult{font-size:64px;font-weight:900;text-align:center;padding-top:50px;color:#ff1e2d}
-#mult.green{color:#fff}#plane{position:absolute;left:15px;bottom:15px;font-size:38px;transition:all .1s}
-#timer{text-align:center;color:#aaa;font-size:13px;margin-top:5px}
-.betbox{background:#24242e;border-radius:14px;margin:8px 12px;padding:10px}
-.tabs2{display:flex;background:#1a1a22;border-radius:20px;padding:3px;margin-bottom:10px}
-.tabs2 div{flex:1;text-align:center;padding:6px;border-radius:20px;font-size:13px;color:#aaa}.tabs2 .on{background:#333;color:#fff}
-.row{display:flex;gap:10px}
-.amtbox{flex:1}
-.amt{display:flex;align-items:center;background:#1a1a22;border-radius:10px;padding:6px;justify-content:space-between}
-.amt button{background:#333;border:none;color:#fff;width:28px;height:28px;border-radius:50%;font-size:18px}
-.amt input{background:transparent;border:none;color:#fff;text-align:center;font-size:18px;font-weight:900;width:70px;outline:none}
-.quicks{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
-.quicks button{background:#1a1a22;border:none;color:#aaa;padding:8px;border-radius:8px}
-.betBtn{flex:1;background:#2ebd4a;border:none;border-radius:12px;color:#fff;font-weight:900;font-size:20px;line-height:1.2}
-.betBtn small{font-size:15px;font-weight:400}
-.cashBtn{background:#ff8f00!important}
-.tabs{display:flex;background:#24242e;border-radius:20px;padding:3px;margin:10px 12px}
-.tabs div{flex:1;text-align:center;padding:8px;border-radius:20px;font-size:13px;color:#aaa}.tabs .on{background:#3a3a45;color:#fff}
-.feed{background:#24242e;margin:0 12px 12px;border-radius:14px;padding:10px}
-.feed-top{display:flex;justify-content:space-between;align-items:center}
-.progress{height:6px;background:#1a1a22;border-radius:10px;margin:8px 0;overflow:hidden}.progress i{display:block;height:100%;background:#2ebd4a;width:90%}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th{color:#888;font-weight:400;text-align:left;padding:6px 2px}
-td{padding:8px
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Aviator</title><style>*{box-sizing:border-box}body{margin:0;background:#1a1a22;color:#fff;font-family:Arial}.top{display:flex;justify-content:space-between;padding:10px 12px}.bal{color:#28d45a;font-weight:900;font-size:18px}.game{margin:8px 12px;background:#000;border-radius:14px;height:200px;position:relative;overflow:hidden}#mult{font-size:60px;font-weight:900;text-align:center;padding-top:50px;color:#ff1e2d}#timer{text-align:center;color:#aaa;font-size:13px}#plane{position:absolute;left:15px;bottom:15px;font-size:38px}.betbox{background:#24242e;border-radius:14px;margin:8px 12px;padding:10px}.row{display:flex;gap:10px}.amtbox{flex:1}.amt{display:flex;align-items:center;background:#1a1a22;border-radius:10px;padding:6px;justify-content:space-between}.amt button{background:#333;border:none;color:#fff;width:28px;height:28px;border-radius:50%}.amt input{background:transparent;border:none;color:#fff;text-align:center;font-size:18px;font-weight:900;width:70px;outline:none}.quicks{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.quicks button{background:#1a1a22;border:none;color:#aaa;padding:8px;border-radius:8px}.betBtn{flex:1;background:#2ebd4a;border:none;border-radius:12px;color:#fff;font-weight:900;font-size:20px}.tabs{display:flex;background:#24242e;border-radius:20px;padding:3px;margin:10px 12px}.tabs div{flex:1;text-align:center;padding:8px;border-radius:20px;font-size:13px;color:#aaa}.tabs .on{background:#3a3a45;color:#fff}.feed{background:#24242e;margin:0 12px 12px;border-radius:14px;padding:10px}table{width:100%;border-collapse:collapse;font-size:13px}th{color:#888;text-align:left;padding:6px 2px}td{padding:8px 2px;border-top:1px solid #333}.pay{display:block;text-align:center;background:#e11d2e;color:#fff;padding:12px;border-radius:25px;margin:0 12px 12px;text-decoration:none;font-weight:900}</style></head><body>
+<div class="top"><div>← Go Back</div><div class="bal"><span id="bal">50,000.00</span> KES</div></div>
+<div class="game"><div id="mult">1.00x</div><div id="timer">Waiting...</div><div id="plane">✈️</div></div>
+<div class="betbox"><div class="row"><div class="amtbox"><div class="amt"><button onclick="chg(-10)">−</button><input id="betAmt" value="10.00"><button onclick="chg(10)">+</button></div><div class="quicks"><button onclick="setBet(100)">100</button><button onclick="setBet(200)">200</button><button onclick="setBet(500)">500</button><button onclick="setBet(10000)">10,000</button></div></div><button class="betBtn" id="betBtn" onclick="placeBet()">Bet<br><small id="betLabel">10.00 KES</small></button></div></div>
+<div class="betbox"><div class="row"><div class="amtbox"><div class="amt"><button onclick="chg2(-10)">−</button><input id="betAmt2" value="10.00"><button onclick="chg2(10)">+</button></div><div class="quicks"><button onclick="setBet2(100)">100</button><button onclick="setBet2(200)">200</button><button onclick="setBet2(500)">500</button><button onclick="setBet2(10000)">10,000</button></div></div><button class="betBtn" id="betBtn2" onclick="placeBet2()">Bet<br><small id="betLabel2">10.00 KES</small></button></div></div>
+<a class="pay" href="Pay.html">💳 DEPOSIT</a>
+<div class="tabs"><div class="on">All Bets</div><div>Previous</div><div>Top</div></div>
+<div class="feed"><div><b>🟢 LIVE • All Bets</b> <span id="totalWin" style="float:right">0.00</span></div><table><tr><th>Player</th><th>Bet KES</th><th>X</th><th>Win KES</th></tr><tbody id="feed-list"></tbody></table></div>
+<script>
+let bal=50000,bet=0,bet2=0,mult=1,crashAt=2,timer=null,roundState='waiting',myBetActive=false;
+function fmt(n){return n.toLocaleString('en-US',{minimumFractionDigits:2})}
+function chg(d){let i=document.getElementById('betAmt');let v=parseFloat(i.value)+d;if(v<10)v=10;i.value=v.toFixed(2);document.getElementById('betLabel').innerText=v.toFixed(2)+' KES'}
+function setBet(v){document.getElementById('betAmt').value=v.toFixed(2);document.getElementById('betLabel').innerText=v.toFixed(2)+' KES'}
+function chg2(d){let i=document.getElementById('betAmt2');let v=parseFloat(i.value)+d;if(v<10)v=10;i.value=v.toFixed(2);document.getElementById('betLabel2').innerText=v.toFixed(2)+' KES'}
+function setBet2(v){document.getElementById('betAmt2').value=v.toFixed(2);document.getElementById('betLabel2').innerText=v.toFixed(2)+' KES'}
+function placeBet(){if(roundState!=='waiting'){alert('Wait next round');return}bet=parseFloat(document.getElementById('betAmt').value);if(bet>bal){alert('Low balance');return}bal-=bet;document.getElementById('bal').innerText=fmt(bal);let b=document.getElementById('betBtn');b.innerText='Waiting...';b.style.background='#555';myBetActive=true}
+function placeBet2(){if(roundState!=='waiting'){alert('Wait next round');return}bet2=parseFloat(document.getElementById('betAmt2').value);if(bet2>bal){alert('Low balance');return}bal-=bet2;document.getElementById('bal').innerText=fmt(bal);let b=document.getElementById('betBtn2');b.innerText='Waiting...';b.style.background='#555'}
+function cashOut(){if(roundState!=='flying'||!myBetActive)return;let win=Math.floor(bet*mult);bal+=win;document.getElementById('bal').innerText=fmt(bal);document.getElementById('timer').innerText='You won KES '+fmt(win);myBetActive=false;bet=0;let b=document.getElementById('betBtn');b.innerHTML='Bet<br><small>'+document.getElementById('betAmt').value+' KES</small>';b.style.background='#2ebd4a'}
+function startRound(){roundState='waiting';mult=1;document.getElementById('mult').innerText='WAITING';document.getElementById('mult').style.color='#fff';document.getElementById('timer').innerText='Next round in 3...';document.getElementById('plane').style.left='15px';document.getElementById('plane').style.bottom='15px';setTimeout(()=>{roundState='flying';crashAt=Math.random()*8+1.3;if(myBetActive){let b=document.getElementById('betBtn');b.innerText='CASH OUT';b.style.background='#ff8f00';b.onclick=cashOut}timer=setInterval(()=>{mult+=0.06;document.getElementById('mult').innerText=mult.toFixed(2)+'x';document.getElementById('mult').style.color=mult>5?'#ff1e2d':'#fff';document.getElementById('timer').innerText='Flying... Cash out!';document.getElementById('plane').style.left=(15+mult*8)+'px';document.getElementById('plane').style.bottom=(15+mult*6)+'px';if(mult>=crashAt){clearInterval(timer);roundState='crashed';document.getElementById('mult').innerText='FLEW AWAY @ '+crashAt.toFixed(2)+'x';document.getElementById('mult').style.color='#ff1e2d';document.getElementById('timer').innerText='Round over';if(myBetActive){myBetActive=false;let b=document.getElementById('betBtn');b.innerHTML='Bet<br><small>'+document.getElementById('betAmt').value+' KES</small>';b.style.background='#2ebd4a';b.onclick=placeBet}if(bet2>0){bet2=0;let b2=document.getElementById('betBtn2');b2.innerHTML='Bet<br><small>'+document.getElementById('betAmt2').value+' KES</small>';b2.style.background='#2ebd4a'}setTimeout(startRound,3000)}},80)},3000)}
+startRound();
+const list=document.getElementById('feed-list');
+function addFeed(){let b=(Math.random()*9000+500).toFixed(2);let m=(Math.random()*5+1.1).toFixed(2);let win=(parseFloat(b)*parseFloat(m)).toFixed(2);let isCash=Math.random()>0.3;let tr=document.createElement('tr');if(isCash) tr.innerHTML='<td>🦁 d***'+Math.floor(Math.random()*9+1)+'</td><td>'+parseFloat(b).toLocaleString('en-US',{minimumFractionDigits:2})+'</td><td style="color:#b06bff;font-weight:bold">'+m+'x</td><td>'+parseFloat(win).toLocaleString('en-US',{minimumFractionDigits:2})+'</td>';else tr.innerHTML='<td>🦁 d***'+Math.floor(Math.random()*9+1)+'</td><td>'+parseFloat(b).toLocaleString('en-US',{minimumFractionDigits:2})+'</td><td style="color:#888">-</td><td style="color:#888">-</td>';list.prepend(tr);if(list.children.length>10)list.lastChild.remove();document.getElementById('totalWin').innerText=Math.floor(Math.random()*50000).toLocaleString()}
+for(let i=0;i<8;i++)addFeed();setInterval(addFeed,2200);
+</script></body></html>
