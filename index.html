@@ -2,140 +2,169 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TipsTZ - TZ Predictions</title>
+<title>Aviator Pro - Kenya</title>
 <style>
-body{background:#0b0f1a;color:#fff;font-family:Arial;margin:0}
-.top{background:#111a2e;padding:14px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:bold;font-size:22px;color:#ffcc00}
-.box{background:#1a2338;padding:20px;border-radius:16px;max-width:430px;margin:18px auto}
-input,select{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:none;font-size:16px;box-sizing:border-box}
-button{width:100%;padding:14px;margin:6px 0;border:none;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer}
-.green{background:#22c55e;color:#fff}.yellow{background:#ffcc00}.dark{background:#333;color:#fff}.blue{background:#2563eb;color:#fff}
-.hidden{display:none}
-.card{background:#222e4a;padding:13px;border-radius:12px;margin:9px 0;display:flex;justify-content:space-between;align-items:center}
-.small{font-size:12px;color:#aaa;text-align:center;line-height:1.5}
-.tier{border:2px solid #ffcc00}
-.badge{background:#ffcc00;color:#000;padding:3px 8px;border-radius:20px;font-size:12px;font-weight:bold}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial}
+body{background:#121212;color:#fff;padding-bottom:20px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:#1a1a1a}
+.logo{color:#ff2b2b;font-weight:900;font-size:22px}
+.top-right{display:flex;align-items:center;gap:8px}
+.bal{color:#22ff66;font-weight:bold;font-size:17px}
+.bal span{color:#fff;font-weight:normal}
+.icon{font-size:20px}
+.dw{display:flex;gap:8px;padding:10px 12px}
+.dw button{flex:1;padding:12px;border:none;border-radius:10px;font-weight:bold;font-size:15px;cursor:pointer}
+.dep{background:#22c55e;color:#fff}
+.wit{background:#f59e0b;color:#000}
+.banner{display:flex;align-items:center;gap:10px;background:#1e1e1e;margin:0 12px;padding:10px;border-radius:14px}
+.live{color:#22ff66;border:1px solid #22ff66;padding:4px 8px;border-radius:20px;font-size:12px}
+.banner b{font-size:14px;line-height:1.2}
+.arrow{background:#ffcc00;color:#000;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;margin-left:auto}
+.hist{display:flex;gap:14px;overflow-x:auto;padding:12px;white-space:nowrap}
+.hist span{color:#a855f7;font-weight:bold}
+.game{background:#000;margin:0 12px;border-radius:18px;height:230px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.game-inner{text-align:center}
+#mult{font-size:64px;font-weight:900}
+#status{color:#aaa;font-size:13px;margin-top:6px}
+.plane{font-size:40px}
+.betbox{background:#1e1e1e;margin:12px;border-radius:16px;padding:12px}
+.tabs{display:flex;background:#2a2a2a;border-radius:20px;padding:3px;width:220px;margin:0 auto}
+.tabs button{flex:1;border:none;padding:7px;border-radius:20px;background:transparent;color:#aaa;cursor:pointer}
+.tabs button.on{background:#444;color:#fff}
+.row{display:flex;gap:10px;margin-top:12px}
+.amt{flex:1}
+.amt-top{display:flex;align-items:center;justify-content:center;background:#121212;border-radius:10px;padding:8px}
+.amt-top button{background:#2a2a2a;color:#fff;border:none;width:30px;height:30px;border-radius:50%;font-size:18px}
+.amt-top input{background:transparent;border:none;color:#fff;text-align:center;width:80px;font-size:20px;font-weight:bold;outline:none}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.quick button{background:#2a2a2a;color:#aaa;border:none;padding:8px;border-radius:8px}
+.betbtn{flex:1;background:#22c55e;color:#fff;border:none;border-radius:12px;font-weight:bold;font-size:20px;cursor:pointer;line-height:1.3}
+.betbtn.cash{background:#f59e0b;color:#000}
+.betbtn:disabled{opacity:.5}
+.bottom-tabs{display:flex;background:#1e1e1e;margin:0 12px;border-radius:20px;padding:4px}
+.bottom-tabs button{flex:1;background:transparent;border:none;color:#aaa;padding:9px;border-radius:20px}
+.bottom-tabs button.on{background:#333;color:#fff}
+.bets{margin:12px;padding:0 4px;font-size:13px;color:#aaa}
+.bets div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #222}
+.ke{font-size:11px;color:#22ff66;text-align:center;padding:2px}
 </style>
 </head>
 <body>
-<div class="top"><div class="logo">⚽ TipsTZ</div><div id="topUser"></div></div>
 
-<div id="stepReg" class="box">
-<h2>Karibu TipsTZ 🇹🇿</h2>
-<p class="small">Tanzania Betting Predictions | 18+ Only</p>
-<input id="regName" placeholder="Jina lako">
-<input id="regPhone" placeholder="Namba ya simu e.g. 075xxxxxxx">
-<input id="regPass" type="password" placeholder="Password">
-<button class="yellow" onclick="doRegister()">REGISTER / LOGIN</button>
-<p class="small">By registering you agree you are 18+. Predictions are not guaranteed. Bet responsibly.</p>
+<div class="top">
+  <div class="logo">✈️</div>
+  <div class="top-right">
+    <div class="bal"><span id="balance">0.00</span> KES</div>
+    <div class="icon">☰</div>
+    <div class="icon">💬</div>
+  </div>
 </div>
 
-<div id="stepSite" class="box hidden">
-<h2>Chagua Betting Site Yako</h2>
-<select id="site">
-<option>Betika Tanzania</option>
-<option>SportPesa TZ</option>
-<option>Betway TZ</option>
-<option>1xBet TZ</option>
-<option>Meridianbet TZ</option>
-<option>Gal Sport Betting TZ</option>
-</select>
-<button class="yellow" onclick="goTiers()">Continue →</button>
+<div class="ke">KENYA ONLY 🇰🇪 - M-Pesa Kenya</div>
+
+<div class="dw">
+  <button class="dep" onclick="location.href='Pay.html'">+ Deposit</button>
+  <button class="wit" onclick="location.href='withdraw.html'">Withdraw</button>
 </div>
 
-<div id="stepTiers" class="box hidden">
-<h2>Chagua VIP Plan</h2>
-<p class="small">Site: <b id="showSite"></b> | User: <b id="showUser"></b></p>
-<div class="card tier"><div><b>20 - 50 Odds</b><br><span class="small">Daily VIP Tips</span></div><b>25,000 Tsh</b></div>
-<button class="green" onclick="chooseTier('20 - 50 Odds','25000')">Pay 25,000 Tsh</button>
-<div class="card tier"><div><b>55 - 85 Odds</b><br><span class="small">Daily VIP Tips</span></div><b>50,000 Tsh</b></div>
-<button class="green" onclick="chooseTier('55 - 85 Odds','50000')">Pay 50,000 Tsh</button>
-<div class="card tier"><div><b>101 - 150 Odds</b><br><span class="small">Daily VIP Tips</span></div><b>65,000 Tsh</b></div>
-<button class="green" onclick="chooseTier('101 - 150 Odds','65000')">Pay 65,000 Tsh</button>
-<div class="card tier"><div><b>200 - 300 Odds</b><br><span class="small">Daily VIP Tips + Support</span></div><b>150,000 Tsh</b></div>
-<button class="green" onclick="chooseTier('200 - 300 Odds','150000')">Pay 150,000 Tsh</button>
-<p class="small">Malipo ni ya Siku 1. Baada ya kulipa unaona VIP predictions za leo. Hakuna uhakika wa ushindi.</p>
+<div class="banner">
+  <div class="live">▶ LIVE</div>
+  <b>MAMBA WA KRISI 1 MILLI DAILY<br>CROWN</b>
+  <div class="arrow">→</div>
 </div>
 
-<div id="stepPay" class="box hidden">
-<h2>Lipa - <span id="payTier"></span></h2>
-<p>Kiasi: <b id="payAmt"></b> Tsh</p>
-<p class="small">Chagua Network yako ya TZ, kisha utapata STK Push kwa simu yako.</p>
-<select id="payNetwork">
-<option value="VODACOM">Vodacom Tanzania</option>
-<option value="YAS">YAS (Tigo Pesa)</option>
-<option value="AIRTEL">Airtel Tanzania</option>
-<option value="HALOTEL">Halotel</option>
-</select>
-<input id="payPhone" placeholder="Namba ya TZ e.g. 075xxxxxxx">
-<button class="blue" onclick="payOptima()">PAY NOW VIA OPTIMAPAY →</button>
-<button class="dark" onclick="backTiers()">← Back to Plans</button>
-<p id="payMsg" class="small"></p>
-<p class="small">Baada ya kulipa, tuma screenshot ya muamala WhatsApp ili tufungue VIP yako.</p>
+<div class="hist" id="history"><span>5.86x</span><span>1.79x</span><span>3.45x</span><span>1.83x</span><span>2.01x</span><span>5.39x</span><span>2.83x</span></div>
+
+<div class="game">
+  <div class="game-inner">
+    <div class="plane" id="plane">✈️</div>
+    <div id="mult">1.00x</div>
+    <div id="status">Waiting for next round...</div>
+  </div>
 </div>
 
-<div id="stepVip" class="box hidden">
-<h2>🔥 VIP Predictions <span class="badge" id="vipTier"></span></h2>
-<p class="small">Site: <b id="vipSite"></b> | Valid: Today Only</p>
-<div class="card"><span>⚽ Young Africans vs Simba<br><span class="small">Over 1.5 Goals</span></span><b>1.35</b></div>
-<div class="card"><span>⚽ Azam vs Coastal Union<br><span class="small">Home Win</span></span><b>1.62</b></div>
-<div class="card"><span>⚽ Man City vs Arsenal<br><span class="small">BTTS Yes</span></span><b>1.75</b></div>
-<div class="card"><span>⚽ Real Madrid vs Barcelona<br><span class="small">Over 2.5 Goals</span></span><b>1.85</b></div>
-<p class="small">Hizi ni predictions tu, si uhakika. Usiweke pesa usiyoweza kupoteza. 18+ | Bet Responsibly</p>
-<button class="dark" onclick="logout()">Logout</button>
+<div class="betbox">
+  <div class="tabs"><button class="on">Bet</button><button>Auto</button></div>
+  <div class="row">
+    <div class="amt">
+      <div class="amt-top"><button onclick="chg(1,-10)">-</button><input id="amt1" value="10.00"><button onclick="chg(1,10)">+</button></div>
+      <div class="quick"><button onclick="setAmt(1,100)">100</button><button onclick="setAmt(1,250)">250</button><button onclick="setAmt(1,1000)">1,000</button><button onclick="setAmt(1,25000)">25,000</button></div>
+    </div>
+    <button class="betbtn" id="btn1" onclick="placeBet(1)">Bet<br><span id="btnAmt1">10.00 KES</span></button>
+  </div>
 </div>
+
+<div class="betbox">
+  <div class="tabs"><button class="on">Bet</button><button>Auto</button></div>
+  <div class="row">
+    <div class="amt">
+      <div class="amt-top"><button onclick="chg(2,-10)">-</button><input id="amt2" value="10.00"><button onclick="chg(2,10)">+</button></div>
+      <div class="quick"><button onclick="setAmt(2,100)">100</button><button onclick="setAmt(2,250)">250</button><button onclick="setAmt(2,1000)">1,000</button><button onclick="setAmt(2,25000)">25,000</button></div>
+    </div>
+    <button class="betbtn" id="btn2" onclick="placeBet(2)">Bet<br><span id="btnAmt2">10.00 KES</span></button>
+  </div>
+</div>
+
+<div class="bottom-tabs"><button class="on">All Bets</button><button>Previous</button><button>Top</button></div>
+<div class="bets" id="betsList"><div><span>No bets yet</span><span>-</span></div></div>
 
 <script>
-let user='', site='', tier='', amt='';
-function doRegister(){
- let n=document.getElementById('regName').value.trim();
- let p=document.getElementById('regPhone').value.trim();
- let pw=document.getElementById('regPass').value.trim();
- if(!n||!p||!pw){alert('Jaza jina, simu na password');return;}
- user=n; localStorage.setItem('tipstz_user',n); localStorage.setItem('tipstz_phone',p);
- document.getElementById('stepReg').classList.add('hidden');
- document.getElementById('stepSite').classList.remove('hidden');
- document.getElementById('topUser').innerText='Hi, '+n;
+let balance = parseFloat(localStorage.getItem('bal') || '0');
+let mult = 1.00, flying = false, crashPoint = 2.00, timer = null;
+let bet1 = null, bet2 = null;
+function renderBal(){ document.getElementById('balance').innerText = balance.toFixed(2); localStorage.setItem('bal', balance); }
+renderBal();
+function chg(n,d){ let el=document.getElementById('amt'+n); let v=Math.max(10, parseFloat(el.value||10)+d); el.value=v.toFixed(2); document.getElementById('btnAmt'+n).innerText=v.toFixed(2)+' KES'; }
+function setAmt(n,v){ document.getElementById('amt'+n).value=v.toFixed(2); document.getElementById('btnAmt'+n).innerText=v.toFixed(2)+' KES'; }
+function placeBet(n){
+  let amt = parseFloat(document.getElementById('amt'+n).value);
+  if(amt > balance){ alert('Balance haitoshi! Deposit kwanza.'); location.href='Pay.html'; return; }
+  if(flying){ alert('Round imeshaanza, subiri next'); return; }
+  balance -= amt; renderBal();
+  if(n==1){ bet1=amt; document.getElementById('btn1').innerText='Cash Out'; document.getElementById('btn1').classList.add('cash'); }
+  else{ bet2=amt; document.getElementById('btn2').innerText='Cash Out'; document.getElementById('btn2').classList.add('cash'); }
+  document.getElementById('btn'+n).onclick = ()=>cashOut(n);
 }
-function goTiers(){
- site=document.getElementById('site').value;
- localStorage.setItem('tipstz_site',site);
- document.getElementById('stepSite').classList.add('hidden');
- document.getElementById('stepTiers').classList.remove('hidden');
- document.getElementById('showSite').innerText=site;
- document.getElementById('showUser').innerText=user;
+function cashOut(n){
+  let amt = n==1?bet1:bet2;
+  if(!amt || !flying) return;
+  let win = amt * mult;
+  balance += win; renderBal();
+  addBet('You', amt, mult, win);
+  if(n==1){ bet1=null; resetBtn(1); } else { bet2=null; resetBtn(2); }
 }
-function chooseTier(t,a){
- tier=t; amt=a;
- document.getElementById('stepTiers').classList.add('hidden');
- document.getElementById('stepPay').classList.remove('hidden');
- document.getElementById('payTier').innerText=t;
- document.getElementById('payAmt').innerText=a;
+function resetBtn(n){
+  let b=document.getElementById('btn'+n);
+  b.classList.remove('cash');
+  b.innerHTML='Bet<br><span id="btnAmt'+n+'">'+document.getElementById('amt'+n).value+' KES</span>';
+  b.onclick=()=>placeBet(n);
 }
-function backTiers(){
- document.getElementById('stepPay').classList.add('hidden');
- document.getElementById('stepTiers').classList.remove('hidden');
+function addBet(name, amt, m, win){
+  let l=document.getElementById('betsList');
+  if(l.innerText.includes('No bets')) l.innerHTML='';
+  l.innerHTML = `<div><span>${name} - ${amt.toFixed(2)} KES</span><span>@${m.toFixed(2)}x = ${win.toFixed(2)}</span></div>` + l.innerHTML;
 }
-async function payOptima(){
- let phone=document.getElementById('payPhone').value.trim();
- let providerCode=document.getElementById('payNetwork').value;
- let amount=document.getElementById('payAmt').innerText;
- if(!phone){alert('Weka namba ya TZ');return;}
- document.getElementById('payMsg').innerText='Tumekutumia STK Push... Angalia simu yako, weka PIN';
- try{
-  let res=await fetch('/api/collect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone,amount,providerCode})});
-  let data=await res.json();
-  document.getElementById('payMsg').innerText='OptimaPay: '+JSON.stringify(data);
- }catch(e){document.getElementById('payMsg').innerText='Kuna tatizo, jaribu tena';}
+function startRound(){
+  mult=1.00; flying=true;
+  crashPoint = Math.max(1.05, (Math.random()*8+1).toFixed(2));
+  document.getElementById('status').innerText='Flying...';
+  timer=setInterval(()=>{
+    mult += 0.01 + mult*0.008;
+    document.getElementById('mult').innerText=mult.toFixed(2)+'x';
+    document.getElementById('mult').style.color = mult>2?'#22ff66':'#fff';
+    if(mult>=crashPoint){
+      clearInterval(timer); flying=false;
+      document.getElementById('status').innerText='Flew Away @ '+crashPoint+'x';
+      document.getElementById('mult').style.color='#ff2b2b';
+      let h=document.getElementById('history');
+      h.innerHTML=`<span>${crashPoint}x</span>`+h.innerHTML;
+      if(bet1){ addBet('You',bet1,crashPoint,0); bet1=null; resetBtn(1); }
+      if(bet2){ addBet('You',bet2,crashPoint,0); bet2=null; resetBtn(2); }
+      setTimeout(()=>{ document.getElementById('mult').innerText='1.00x'; document.getElementById('mult').style.color='#fff'; startRound(); },3000);
+    }
+  },60);
 }
-function logout(){localStorage.clear();location.reload();}
-if(localStorage.getItem('tipstz_user')){
- user=localStorage.getItem('tipstz_user');
- document.getElementById('topUser').innerText='Hi, '+user;
- document.getElementById('stepReg').classList.add('hidden');
- document.getElementById('stepSite').classList.remove('hidden');
-}
+setTimeout(startRound,1000);
 </script>
 </body>
 </html>
