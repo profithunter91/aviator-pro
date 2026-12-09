@@ -1,27 +1,28 @@
-// ===== SHARED ROUNDS - DISPLAY YA ZAMANI INABAKI =====
+// ===== AVIATOR KE - BUTTONS FIX + SHARED ROUNDS =====
 let multiplier = 1.00;
 let isFlying = false;
 let hasCashedOut = false;
 let crashPoint = 0;
-let betAmount = 500;
+let betAmount = 10;
+let betAmount2 = 10;
 let balance = 1000;
 let currentRoundId = 0;
+let myBetPlaced = false;
+let myBet2Placed = false;
 
-const WAIT_TIME = 5000; // 5 sec kupumzika
-const CRASH_SHOW_TIME = 3000; // 3 sec ikae kwa crash
+const WAIT_TIME = 5000;
+const CRASH_SHOW_TIME = 3000;
 const MAX_FLY_TIME = 12000;
 const CYCLE = WAIT_TIME + MAX_FLY_TIME + CRASH_SHOW_TIME;
 
 const multiplierEl = document.getElementById('multiplier');
-const betInput = document.getElementById('bet-amount');
-const betBtn = document.getElementById('bet-btn');
-const cashoutBtn = document.getElementById('cashout-btn');
-const balanceEl = document.getElementById('balance');
 const statusEl = document.getElementById('status');
+const betInput = document.getElementById('bet-amount');
+const betInput2 = document.getElementById('bet-amount2');
+const betBtn = document.getElementById('bet-btn');
+const betBtn2 = document.getElementById('bet-btn2');
 
-function getRoundId() {
-  return Math.floor(Date.now() / CYCLE);
-}
+function getRoundId() { return Math.floor(Date.now() / CYCLE); }
 
 function generateCrashPointForRound(roundId) {
   let x = roundId;
@@ -46,16 +47,19 @@ function syncLoop() {
     crashPoint = generateCrashPointForRound(roundId);
     hasCashedOut = false;
     isFlying = false;
+    myBetPlaced = false;
+    myBet2Placed = false;
   }
 
-  // WAITING - 5 sec
+  // WAITING
   if (timeInRound < WAIT_TIME) {
     isFlying = false;
     multiplier = 1.00;
     if (multiplierEl) multiplierEl.textContent = '1.00x';
     if (statusEl) statusEl.textContent = 'Next Round in ' + Math.ceil((WAIT_TIME - timeInRound)/1000) + 's...';
-    if (betBtn) { betBtn.disabled = false; betBtn.textContent = 'BET'; }
-    if (cashoutBtn) cashoutBtn.disabled = true;
+    // Rudisha buttons kuwa Bet
+    if (betBtn && !myBetPlaced) { betBtn.disabled = false; betBtn.innerHTML = 'Bet<br><small>' + (betInput ? betInput.value : '10.00') + ' KES</small>'; betBtn.style.background = '#00c853'; }
+    if (betBtn2 && !myBet2Placed) { betBtn2.disabled = false; betBtn2.innerHTML = 'Bet<br><small>' + (betInput2 ? betInput2.value : '10.00') + ' KES</small>'; betBtn2.style.background = '#00c853'; }
     return;
   }
 
@@ -69,37 +73,76 @@ function syncLoop() {
     multiplier = Math.round(multiplier * 100) / 100;
     if (multiplierEl) multiplierEl.textContent = multiplier.toFixed(2) + 'x';
     if (statusEl) statusEl.textContent = 'Flying...';
-    if (betBtn) { betBtn.disabled = true; betBtn.textContent = 'Inaruka...'; }
+
+    // Kama umeweka bet, button inakuwa CASHOUT
+    if (myBetPlaced && betBtn) {
+      betBtn.disabled = false;
+      betBtn.innerHTML = 'Cashout<br><small>' + Math.floor(betAmount * multiplier) + ' KES</small>';
+      betBtn.style.background = '#ff9800';
+    }
+    if (myBet2Placed && betBtn2) {
+      betBtn2.disabled = false;
+      betBtn2.innerHTML = 'Cashout<br><small>' + Math.floor(betAmount2 * multiplier) + ' KES</small>';
+      betBtn2.style.background = '#ff9800';
+    }
     return;
   }
 
-  // CRASHED - ikae hapo 3 sec, isiruke 1.00x
+  // CRASHED - ikae hapo
   isFlying = false;
   multiplier = crashPoint;
   if (multiplierEl) multiplierEl.textContent = crashPoint.toFixed(2) + 'x';
   if (statusEl) statusEl.textContent = 'CRASHED @ ' + crashPoint.toFixed(2) + 'x';
-  if (cashoutBtn) cashoutBtn.disabled = true;
-  if (betBtn) { betBtn.disabled = true; betBtn.textContent = 'Subiri...'; }
+  if (betBtn) { betBtn.disabled = true; betBtn.innerHTML = 'Crashed'; betBtn.style.background = '#555'; }
+  if (betBtn2) { betBtn2.disabled = true; betBtn2.innerHTML = 'Crashed'; betBtn2.style.background = '#555'; }
+  // Kama hukucashout, umepoteza
+  if (myBetPlaced || myBet2Placed) {
+    myBetPlaced = false;
+    myBet2Placed = false;
+  }
 }
 
-function startBet() {
-  betAmount = parseFloat(betInput.value) || 0;
-  if (betAmount < 500) { alert('Min Stake 500'); return; }
+// BET 1 - Bonyeza mara 1 = Bet, mara 2 wakati inaruka = Cashout
+function handleBet1() {
+  if (isFlying && myBetPlaced) {
+    // CASHOUT
+    const win = Math.floor(betAmount * multiplier);
+    balance += win;
+    alert('Cashout ' + multiplier.toFixed(2) + 'x - Ushindi ' + win + ' KES');
+    myBetPlaced = false;
+    betBtn.innerHTML = 'Bet<br><small>' + betAmount + ' KES</small>';
+    betBtn.style.background = '#00c853';
+    return;
+  }
+  betAmount = parseFloat(betInput.value) || 10;
+  if (betAmount < 10) { alert('Min ni 10'); return; }
   if (betAmount > balance) { alert('Balance haitoshi'); return; }
   balance -= betAmount;
-  if (balanceEl) balanceEl.textContent = balance;
-  if (cashoutBtn) cashoutBtn.disabled = false;
+  myBetPlaced = true;
+  betBtn.innerHTML = 'Waiting...<br><small>' + betAmount + ' KES</small>';
+  betBtn.style.background = '#ff9800';
+  betBtn.disabled = false;
 }
 
-function cashout() {
-  if (!isFlying || hasCashedOut) return;
-  hasCashedOut = true;
-  const win = Math.floor(betAmount * multiplier);
-  balance += win;
-  if (balanceEl) balanceEl.textContent = balance;
-  if (statusEl) statusEl.textContent = 'Cashout ' + multiplier.toFixed(2) + 'x - Ushindi ' + win;
+function handleBet2() {
+  if (isFlying && myBet2Placed) {
+    const win = Math.floor(betAmount2 * multiplier);
+    balance += win;
+    alert('Cashout ' + multiplier.toFixed(2) + 'x - Ushindi ' + win + ' KES');
+    myBet2Placed = false;
+    betBtn2.innerHTML = 'Bet<br><small>' + betAmount2 + ' KES</small>';
+    betBtn2.style.background = '#00c853';
+    return;
+  }
+  betAmount2 = parseFloat(betInput2.value) || 10;
+  if (betAmount2 < 10) { alert('Min ni 10'); return; }
+  if (betAmount2 > balance) { alert('Balance haitoshi'); return; }
+  balance -= betAmount2;
+  myBet2Placed = true;
+  betBtn2.innerHTML = 'Waiting...<br><small>' + betAmount2 + ' KES</small>';
+  betBtn2.style.background = '#ff9800';
 }
 
-if (betBtn) betBtn.addEventListener('click', startBet);
-if (cashoutBtn) cashoutBtn.addEventListener('click', cashout);
+if (betBtn) betBtn.addEventListener('click', handleBet1);
+if (betBtn2) betBtn2.addEventListener('click', handleBet2);
 setInterval(syncLoop, 50);
