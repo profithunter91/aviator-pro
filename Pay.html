@@ -1,40 +1,19 @@
-<!DOCTYPE html><html><head><meta name=viewport content="width=device-width,initial-scale=1"><title>Deposit</title><style>*{box-sizing:border-box;margin:0;padding:0;font-family:Arial}body{background:#121212;color:#fff;padding:16px}.top{background:#fc0;color:#000;text-align:center;padding:16px;font-size:20px;font-weight:900;border-radius:12px}.box{background:#1e1e1e;padding:18px;border-radius:16px;margin-top:14px}.box label{font-size:13px;color:#aaa}.box input{width:100%;padding:14px;margin:8px 0 14px;border-radius:10px;border:0;font-size:16px}.qk{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px}.qk button{background:#333;color:#fff;border:0;padding:12px;border-radius:10px;font-weight:700}.qk button.on{background:#fc0;color:#000}.dep{width:100%;padding:15px;background:#22c55e;color:#fff;border:0;border-radius:12px;font-size:18px;font-weight:900}.back{width:100%;padding:12px;background:#333;color:#fff;border:0;border-radius:10px;margin-top:10px}.info{background:#222;padding:12px;border-radius:10px;font-size:13px;color:#aaa;margin-top:14px;line-height:1.6}.info b{color:#fc0}#msg{text-align:center;margin-top:12px;font-weight:700;display:none}.load{width:40px;height:40px;border:4px solid #333;border-top:4px solid #fc0;border-radius:50%;animation:sp 1s linear infinite;margin:14px auto;display:none}@keyframes sp{to{transform:rotate(360deg)}}</style></head><body>
-<div class=top>Deposit via OptimaPay</div>
-<div class=box>
-<label>Phone Number (M-Pesa)</label>
-<input id=ph placeholder="0712345678">
-<label>Amount (KES) - Minimum 500</label>
-<input id=am placeholder="500" type=number value="500">
-<div class=qk><button onclick="QA(500,this)">500</button><button onclick="QA(1000,this)">1,000</button><button onclick="QA(2000,this)">2,000</button><button onclick="QA(5000,this)">5,000</button><button onclick="QA(10000,this)">10,000</button><button onclick="QA(20000,this)">20,000</button></div>
-<button class=dep id=db onclick="DP()">Deposit via M-Pesa</button>
-<div class=load id=ld></div>
-<div id=msg></div>
-<button class=back onclick="location.href='index.html'">← Back to Game</button>
-</div>
-<div class=info><b>How to Deposit:</b><br>1. Weka namba na amount (min 500)<br>2. Bonyeza Deposit<br>3. Utapata <b>STK Push ya kweli</b> kwa simu - weka PIN<br>4. Ukilipa, balance inaongezeka ✅<br><br><b>Hakuna tena kuingiza Code manually.</b></div>
-<script>
-let U=JSON.parse(localStorage.getItem('user')||'null');
-if(U&&U.phone)document.getElementById('ph').value=U.phone;
-function QA(v,b){document.getElementById('am').value=v;document.querySelectorAll('.qk button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
-async function DP(){
-let p=document.getElementById('ph').value.trim(),a=+document.getElementById('am').value;
-if(!p||p.length<10){alert('Weka namba sahihi ya M-Pesa');return}
-if(!a||a<500){alert('Minimum deposit ni 500 KES kwa OptimaPay');return}
-document.getElementById('db').innerText='Sending STK Push...';
-document.getElementById('ld').style.display='block';
-try{
-let r=await fetch('/api/collect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:p,amount:a})});
-let d=await r.json();
-document.getElementById('ld').style.display='none';
-document.getElementById('db').innerText='Deposit via M-Pesa';
-if(!r.ok){document.getElementById('msg').style.display='block';document.getElementById('msg').style.color='#f22';document.getElementById('msg').innerText='❌ '+(d.error||d.message||'Imeshindikana. Jaribu tena.');return}
-document.getElementById('msg').style.display='block';document.getElementById('msg').style.color='#2f6';
-document.getElementById('msg').innerText='✅ STK Push imetumwa kwa '+p+' - Weka PIN yako kulipa '+a+' KES. Subiri kidogo, balance itaongezeka ukishalipa.';
-}catch(e){
-document.getElementById('ld').style.display='none';
-document.getElementById('db').innerText='Deposit via M-Pesa';
-document.getElementById('msg').style.display='block';document.getElementById('msg').style.color='#f22';
-document.getElementById('msg').innerText='❌ Network error. Jaribu tena.';
+try {
+  const res = await fetch('/api/collect', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ phone: phone, amount: Number(amount) })
+  });
+  const text = await res.text();
+  let data = {};
+  try { data = JSON.parse(text); } catch { data = { raw: text }; }
+  console.log('COLLECT:', res.status, data);
+  if (!res.ok) {
+    // Onyesha error ya kweli kutoka Optima, sio ya jumla
+    throw new Error(data.error || data.message || data.optima?.message || ('Optima error ' + res.status + ': ' + text.slice(0,200)));
+  }
+  // STK imetumwa
+  showSuccess('STK Push imetumwa! Angalia simu yako, weka PIN.');
+} catch(e) {
+  showError(e.message);
 }
-}
-</script></body></html>
