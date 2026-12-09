@@ -5,7 +5,7 @@ export default function handler(req, res) {
       minDeposit: 400,
       minStake: 500,
       maxStake: 100000,
-      siteName: "Aviator Pro"
+      siteName: "Aviator KE"
     }
   });
 }
