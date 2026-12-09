@@ -1,19 +1,85 @@
-try {
-  const res = await fetch('/api/collect', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ phone: phone, amount: Number(amount) })
-  });
-  const text = await res.text();
-  let data = {};
-  try { data = JSON.parse(text); } catch { data = { raw: text }; }
-  console.log('COLLECT:', res.status, data);
-  if (!res.ok) {
-    // Onyesha error ya kweli kutoka Optima, sio ya jumla
-    throw new Error(data.error || data.message || data.optima?.message || ('Optima error ' + res.status + ': ' + text.slice(0,200)));
-  }
-  // STK imetumwa
-  showSuccess('STK Push imetumwa! Angalia simu yako, weka PIN.');
-} catch(e) {
-  showError(e.message);
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OptimaPay - Deposit</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0a12;color:#fff;font-family:Arial,sans-serif;padding:20px}
+.card{max-width:420px;margin:30px auto;background:#15151f;border-radius:16px;padding:24px;border:1px solid #2a2a3a}
+h1{text-align:center;font-size:22px;margin-bottom:6px}
+.sub{text-align:center;color:#aaa;font-size:13px;margin-bottom:20px}
+label{font-size:13px;color:#aaa;display:block;margin:14px 0 6px}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #333;background:#0f0f18;color:#fff;font-size:16px;outline:none}
+input:focus{border-color:#00c853}
+.amounts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+.amounts button{padding:11px;border-radius:10px;border:1px solid #333;background:#1e1e2e;color:#fff;font-size:15px;cursor:pointer}
+.amounts button.active{background:#00c853;border-color:#00c853;color:#000;font-weight:bold}
+.pay{width:100%;padding:14px;margin-top:20px;border:none;border-radius:12px;background:#00c853;color:#000;font-size:17px;font-weight:bold;cursor:pointer}
+.pay:disabled{opacity:.5}
+.msg{margin-top:14px;padding:12px;border-radius:10px;font-size:14px;display:none;text-align:center}
+.msg.err{display:block;background:#3a1515;color:#ff8a8a}
+.msg.ok{display:block;background:#123a22;color:#7dffab}
+.back{display:block;text-align:center;margin-top:16px;color:#aaa;font-size:13px;text-decoration:none}
+.balance{text-align:center;font-size:14px;color:#aaa;margin-bottom:4px}
+.balance b{color:#00e676;font-size:22px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>💰 OptimaPay</h1>
+<p class="sub">Deposit via M-Pesa STK Push</p>
+<p class="balance">Balance: <b id="bal">KSh 0</b></p>
+<label>Phone Number (M-Pesa)</label>
+<input id="phone" type="tel" placeholder="0712345678" value="">
+<label>Amount (Min 500)</label>
+<input id="amount" type="number" placeholder="500" value="500">
+<div class="amounts">
+<button onclick="setAmt(500,this)" class="active">500</button>
+<button onclick="setAmt(1000,this)">1000</button>
+<button onclick="setAmt(5000,this)">5000</button>
+</div>
+<button class="pay" id="payBtn" onclick="doDeposit()">Deposit Now</button>
+<div class="msg" id="msg"></div>
+<a class="back" href="/">← Back to Aviator</a>
+</div>
+<script>
+let bal = Number(localStorage.getItem('aviator_balance')||0);
+document.getElementById('bal').textContent = 'KSh ' + bal.toLocaleString();
+function setAmt(v,el){
+  document.getElementById('amount').value = v;
+  document.querySelectorAll('.amounts button').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
 }
+function showMsg(t,ok){
+  const m=document.getElementById('msg');
+  m.textContent=t; m.className='msg '+(ok?'ok':'err');
+}
+async function doDeposit(){
+  const phone=document.getElementById('phone').value.trim();
+  const amount=Number(document.getElementById('amount').value);
+  const btn=document.getElementById('payBtn');
+  if(!phone){ showMsg('Weka namba ya simu',false); return; }
+  if(!amount||amount<500){ showMsg('Minimum ni 500 KES',false); return; }
+  btn.disabled=true; btn.textContent='Sending STK...';
+  showMsg('Inatuma STK Push... angalia simu yako',true);
+  try{
+    const res=await fetch('/api/collect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:phone,amount:amount})});
+    const text=await res.text();
+    let data={};
+    try{ data=JSON.parse(text); }catch{ data={raw:text}; }
+    console.log('COLLECT:',res.status,data);
+    if(!res.ok){
+      throw new Error(data.error||data.message||data.optima?.message||('Optima error '+res.status+': '+text.slice(0,200)));
+    }
+    showMsg('✅ STK Push imetumwa! Weka PIN kwenye simu yako.',true);
+  }catch(e){
+    showMsg('❌ '+e.message,false);
+  }finally{
+    btn.disabled=false; btn.textContent='Deposit Now';
+  }
+}
+</script>
+</body>
+</html>
