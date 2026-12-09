@@ -9,23 +9,27 @@ export default async function handler(req, res) {
     let { phone, amount } = req.body || {};
     if (!phone || !amount) return res.status(400).json({ error: 'Phone na amount zinahitajika' });
 
-    // Normalise phone: 071... -> 25471...
     phone = String(phone).replace(/\s+/g, '');
     if (phone.startsWith('0')) phone = '254' + phone.slice(1);
     if (phone.startsWith('+')) phone = phone.slice(1);
     amount = Math.round(Number(amount));
-    if (amount < 1) return res.status(400).json({ error: 'Amount lazima iwe > 0' });
 
-    const token = process.env.PAYHERO_BASIC_TOKEN;
+    const username = process.env.PAYHERO_USERNAME;
+    const password = process.env.PAYHERO_PASSWORD;
     const channelId = process.env.PAYHERO_CHANNEL_ID;
-    if (!token || !channelId) return res.status(500).json({ error: 'PayHero credentials hazijawekwa Vercel. Weka PAYHERO_BASIC_TOKEN na PAYHERO_CHANNEL_ID' });
 
+    if (!username || !password || !channelId) {
+      return res.status(500).json({ error: 'Weka PAYHERO_USERNAME, PAYHERO_PASSWORD na PAYHERO_CHANNEL_ID kwenye Vercel' });
+    }
+
+    // Code inatengeneza Basic Token yenyewe - hutakiwi ku-encode
+    const basicToken = Buffer.from(username + ':' + password).toString('base64');
     const external_reference = 'AVI-' + Date.now();
 
     const phRes = await fetch('https://backend.payhero.co.ke/api/v2/payments', {
       method: 'POST',
       headers: {
-        'Authorization': 'Basic ' + token,
+        'Authorization': 'Basic ' + basicToken,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
@@ -50,7 +54,6 @@ export default async function handler(req, res) {
     return res.status(200).json({ success: true, message: 'STK Push imetumwa', reference: external_reference, payhero: data });
 
   } catch (e) {
-    console.error('COLLECT ERROR:', e);
     return res.status(500).json({ error: e.message });
   }
 }
