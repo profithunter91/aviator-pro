@@ -1,91 +1,58 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Play Aviator Demo - FREE</title>
-<style>
-body{background:#0f0f1a;color:white;text-align:center;font-family:Arial;padding:20px}
-h1{color:#ffcc00}
-#game{background:#1a1a2e;border-radius:15px;padding:30px;margin:15px 0}
-#multi{font-size:60px;font-weight:bold;color:#00ff88}
-#plane{font-size:70px}
-button{padding:15px 25px;font-size:18px;border-radius:10px;border:none;margin:5px;font-weight:bold}
-#betBtn{background:#ffcc00}
-#cashBtn{background:#00ff88}
-#againBtn{background:white;display:none}
-input{padding:12px;font-size:18px;width:120px;text-align:center;border-radius:8px}
-</style>
-</head>
-<body>
-<h1>✈️ AVIATOR DEMO</h1>
-<p>Play FREE - No Real Money</p>
-<p>Balance: <b><span id="bal">1000</span> Coins</b></p>
-
-<div id="game">
-<div id="plane">✈️</div>
-<div id="multi">1.00x</div>
-<p id="msg">Place your bet to start!</p>
+<!DOCTYPE html><html><head><meta name=viewport content="width=device-width,initial-scale=1"><title>Deposit</title><style>*{box-sizing:border-box;margin:0;padding:0;font-family:Arial}body{background:#121212;color:#fff;padding:16px}.top{background:#fc0;color:#000;text-align:center;padding:16px;font-size:20px;font-weight:900;border-radius:12px}.box{background:#1e1e1e;padding:18px;border-radius:16px;margin-top:14px}.box label{font-size:13px;color:#aaa}.box input{width:100%;padding:14px;margin:8px 0 14px;border-radius:10px;border:0;font-size:16px}.qk{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px}.qk button{background:#333;color:#fff;border:0;padding:12px;border-radius:10px;font-weight:700}.qk button.on{background:#fc0;color:#000}.dep{width:100%;padding:15px;background:#22c55e;color:#fff;border:0;border-radius:12px;font-size:18px;font-weight:900}.back{width:100%;padding:12px;background:#333;color:#fff;border:0;border-radius:10px;margin-top:10px}.info{background:#222;padding:12px;border-radius:10px;font-size:13px;color:#aaa;margin-top:14px;line-height:1.6}.info b{color:#fc0}#msg{text-align:center;margin-top:12px;color:#2f6;font-weight:700;display:none}.load{width:40px;height:40px;border:4px solid #333;border-top:4px solid #fc0;border-radius:50%;animation:sp 1s linear infinite;margin:14px auto;display:none}@keyframes sp{to{transform:rotate(360deg)}}.codeBox{display:none}.codeBox input{text-align:center;letter-spacing:4px;font-weight:900}</style></head><body>
+<div class=top>Deposit</div>
+<div class=box>
+<label>Phone Number (M-Pesa)</label>
+<input id=ph placeholder="0712345678" value="">
+<label>Amount (KES)</label>
+<input id=am placeholder="100" type=number value="100">
+<div class=qk><button onclick="QA(100,this)">100</button><button onclick="QA(200,this)">200</button><button onclick="QA(500,this)">500</button><button onclick="QA(1000,this)">1,000</button><button onclick="QA(2000,this)">2,000</button><button onclick="QA(5000,this)">5,000</button></div>
+<button class=dep id=db onclick="DP()">Deposit via M-Pesa</button>
+<div class=load id=ld></div>
+<div id=msg></div>
+<div class=codeBox id=cb>
+<label>Ingiza M-Pesa Code (e.g. QK...)</label>
+<input id=code placeholder="QK7X..." maxlength=10>
+<button class=dep onclick="CF()" style="background:#fc0;color:#000">Confirm Deposit</button>
 </div>
-
-<p>Bet Amount: <input type="number" id="bet" value="100"></p>
-<br>
-<button id="betBtn" onclick="startGame()">PLACE BET & FLY</button>
-<button id="cashBtn" onclick="cashOut()" disabled>CASH OUT</button>
-<br>
-<button id="againBtn" onclick="reset()">PLAY AGAIN</button>
-
-<p style="margin-top:20px">
-<a href="https://wa.me/254135210151?text=Hi%20I%20want%20VIP%20Signals" style="background:#25D366;color:white;padding:15px 20px;border-radius:10px;text-decoration:none;font-weight:bold">💬 GET REAL VIP SIGNALS</a>
-</p>
-<p><a href="index.html" style="color:#ffcc00">← Back to Home</a></p>
-
+<button class=back onclick="location.href='index.html'">← Back to Game</button>
+</div>
+<div class=info><b>How to Deposit:</b><br>1. Weka namba na amount<br>2. Bonyeza Deposit<br>3. Utapata STK Push kwa simu / Tumia Till yetu<br><b>Till: 123456 - Aviator KE</b><br>4. Ingiza M-Pesa Code hapo juu<br>5. Balance inaongezeka mara moja ✅</div>
 <script>
-let balance=1000, bet=0, mult=1.00, timer, crashed=false, playing=false, crashPoint=0;
-function startGame(){
- bet=parseInt(document.getElementById('bet').value);
- if(bet>balance){alert('Not enough coins!');return;}
- if(bet<=0){alert('Enter bet');return;}
- balance-=bet;
- document.getElementById('bal').innerText=balance;
- crashPoint=(Math.random()*8+1.2).toFixed(2);
- mult=1.00; crashed=false; playing=true;
- document.getElementById('betBtn').disabled=true;
- document.getElementById('cashBtn').disabled=false;
- document.getElementById('againBtn').style.display='none';
- document.getElementById('msg').innerText='Flying... Cash out before it crashes!';
- timer=setInterval(()=>{
-   mult+=0.05;
-   document.getElementById('multi').innerText=mult.toFixed(2)+'x';
-   if(mult>=crashPoint){
-     clearInterval(timer);
-     crashed=true; playing=false;
-     document.getElementById('multi').style.color='red';
-     document.getElementById('plane').innerText='💥';
-     document.getElementById('msg').innerText='CRASHED at '+crashPoint+'x - You lost '+bet+' coins';
-     document.getElementById('cashBtn').disabled=true;
-     document.getElementById('betBtn').disabled=false;
-     document.getElementById('againBtn').style.display='inline-block';
-   }
- },100);
+let U=JSON.parse(localStorage.getItem('user')||'null');
+if(U&&U.phone)document.getElementById('ph').value=U.phone;
+function QA(v,b){document.getElementById('am').value=v;document.querySelectorAll('.qk button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
+function DP(){
+let p=document.getElementById('ph').value.trim(),a=+document.getElementById('am').value;
+if(!p||p.length<10){alert('Weka namba sahihi ya M-Pesa');return}
+if(!a||a<10){alert('Minimum deposit ni 10 KES');return}
+localStorage.setItem('pendingDep',JSON.stringify({phone:p,amount:a}));
+document.getElementById('db').innerText='Sending STK Push...';
+document.getElementById('ld').style.display='block';
+setTimeout(()=>{
+document.getElementById('ld').style.display='none';
+document.getElementById('db').innerText='Deposit via M-Pesa';
+document.getElementById('msg').style.display='block';
+document.getElementById('msg').innerText='STK Push imetumwa kwa '+p+' - Lipa '+a+' KES, kisha ingiza Code hapa chini';
+document.getElementById('cb').style.display='block';
+document.getElementById('code').focus();
+},2500);
 }
-function cashOut(){
- if(!playing) return;
- clearInterval(timer); playing=false;
- let win=Math.floor(bet*mult);
- balance+=win;
- document.getElementById('bal').innerText=balance;
- document.getElementById('msg').innerText='You cashed out at '+mult.toFixed(2)+'x - You won '+win+' coins!';
- document.getElementById('cashBtn').disabled=true;
- document.getElementById('betBtn').disabled=false;
- document.getElementById('againBtn').style.display='inline-block';
+function CF(){
+let c=document.getElementById('code').value.trim().toUpperCase();
+if(c.length<6){alert('Weka M-Pesa Code sahihi');return}
+let pd=JSON.parse(localStorage.getItem('pendingDep')||'{}');
+let a=pd.amount||+document.getElementById('am').value;
+let p=pd.phone||document.getElementById('ph').value.trim();
+let B=+localStorage.getItem('bal')||0;
+B+=a;localStorage.setItem('bal',B);
+let ds=JSON.parse(localStorage.getItem('deposits')||'[]');
+ds.unshift({phone:p,amount:a,code:c,date:new Date().toLocaleString()});
+localStorage.setItem('deposits',JSON.stringify(ds));
+let us=JSON.parse(localStorage.getItem('users')||'[]');
+let f=us.find(x=>x.phone==p);
+if(f){f.balance=(f.balance||0)+a;localStorage.setItem('users',JSON.stringify(us));}
+localStorage.removeItem('pendingDep');
+alert('✅ Deposit ya '+a+' KES imefanikiwa! Balance mpya: '+B.toFixed(2)+' KES');
+location.href='index.html';
 }
-function reset(){
- document.getElementById('multi').innerText='1.00x';
- document.getElementById('multi').style.color='#00ff88';
- document.getElementById('plane').innerText='✈️';
- document.getElementById('msg').innerText='Place your bet to start!';
- document.getElementById('againBtn').style.display='none';
-}
-</script>
-</body>
-</html>
+</script></body></html>
