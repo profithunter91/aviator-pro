@@ -5,163 +5,123 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Aviator KE</title>
 <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
-  body { background: #0a0a1a; color: #fff; min-height: 100vh; }
+    * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+  body { background:#0f0f0f; color:#fff; min-height:100vh; padding-bottom:20px; }
 
   /* HEADER */
-  header {
-    background: #111132;
-    padding: 12px 15px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky; top: 0; z-index: 100;
-  }
-  .logo { font-size: 20px; font-weight: bold; color: #ffcc00; }
-  .logo span { color: #fff; font-size: 13px; }
-  .header-right { display: flex; gap: 8px; align-items: center; }
-  .balance-box { background: #1a1a3a; padding: 7px 12px; border-radius: 20px; font-weight: bold; font-size: 14px; }
-  .balance-box b { color: #00ff88; }
-  .btn-login { background: transparent; border: 1px solid #fff; color: #fff; padding: 8px 14px; border-radius: 20px; font-weight: bold; cursor: pointer; }
-  .btn-signup { background: #00c853; border: none; color: #fff; padding: 8px 16px; border-radius: 20px; font-weight: bold; cursor: pointer; }
+  header { background:#0f0f0f; padding:14px 15px; display:flex; justify-content:space-between; align-items:center; }
+  .header-left { display:flex; align-items:center; gap:10px; }
+  .header-left span { font-size:28px; }
+  .header-left b { font-size:18px; }
+  .header-right { display:flex; gap:6px; align-items:center; }
+  .btn-login { background:transparent; border:1px solid #fff; color:#fff; padding:6px 10px; font-size:14px; cursor:pointer; }
+  .btn-signup { background:#ffcc00; border:none; color:#000; padding:6px 10px; font-size:14px; font-weight:bold; cursor:pointer; }
+  .menu { font-size:24px; cursor:pointer; }
 
-  /* GAME AREA */
-  .game-container { padding: 15px; max-width: 500px; margin: 0 auto; }
+  /* HISTORY - Zile namba za juu purple */
+  .history { display:flex; gap:16px; overflow-x:auto; padding:10px 15px; white-space:nowrap; scrollbar-width:none; }
+  .history::-webkit-scrollbar { display:none; }
+  .history span { color:#b65cff; font-size:20px; font-weight:500; }
 
-  .game-box {
-    background: linear-gradient(180deg, #1a1a3a, #0a0a1a);
-    border-radius: 15px;
-    height: 280px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
-    border: 1px solid #2a2a5a;
-  }
+  /* GAME BOX - Kama kwenye screenshot */
+  .game-box { background:#000; margin:5px 15px 15px; border-radius:20px; height:270px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  #multiplier { font-size:68px; font-weight:900; color:#00e676; }
+  #status { color:#aaa; font-size:16px; margin-top:10px; }
+  /* NDEGE IMETOLEWA - HAKUNA KITU HAPA */
 
-  /* NDEGE HAIPO HAPA - IMETOLEWA */
-  #multiplier {
-    font-size: 62px;
-    font-weight: 900;
-    color: #fff;
-    letter-spacing: 1px;
-  }
-  #status {
-    margin-top: 10px;
-    font-size: 16px;
-    color: #aaa;
-  }
-  .flying-dot {
-    width: 10px; height: 10px; background: #00ff88; border-radius: 50%;
-    display: inline-block; margin-right: 6px;
-    animation: blink 0.8s infinite;
-  }
-  @keyframes blink { 0%{opacity:1} 50%{opacity:0.2} 100%{opacity:1} }
+  /* BET PANEL */
+  .bet-panel { background:#1a1a1a; margin:0 15px 12px; border-radius:15px; padding:12px; display:flex; gap:10px; }
+  .bet-left { flex:1; }
+  .bet-amount-row { background:#0f0f0f; border-radius:10px; display:flex; align-items:center; justify-content:space-between; padding:10px; }
+  .bet-amount-row button { background:#2a2a2a; border:none; color:#fff; width:35px; height:35px; border-radius:50%; font-size:18px; cursor:pointer; }
+  .bet-amount-row input { background:transparent; border:none; color:#fff; text-align:center; font-size:22px; width:80px; outline:none; font-weight:bold; }
+  .quick { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+  .quick button { background:#2a2a2a; border:none; color:#aaa; padding:10px; border-radius:8px; font-size:15px; cursor:pointer; }
+  .bet-btn { background:#00c853; border:none; color:#fff; border-radius:12px; flex:1; font-size:18px; font-weight:bold; cursor:pointer; line-height:1.3; }
+  .bet-btn small { font-size:18px; }
+  .bet-btn:disabled { background:#555; }
 
-  /* HISTORY */
-  .history { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0; }
-  .history span { background: #1a1a3a; padding: 5px 10px; border-radius: 15px; font-size: 12px; color: #ffcc00; }
-
-  /* BET AREA */
-  .bet-box { background: #111132; border-radius: 15px; padding: 15px; }
-  .bet-row { display: flex; gap: 10px; margin-bottom: 12px; }
-  .bet-input-group { flex: 1; }
-  .bet-input-group label { font-size: 12px; color: #aaa; display: block; margin-bottom: 5px; }
-  .bet-input-group input {
-    width: 100%; background: #0a0a1a; border: 1px solid #333;
-    color: #fff; padding: 12px; border-radius: 10px; font-size: 16px; font-weight: bold; outline: none;
-  }
-  .quick-btns { display: flex; gap: 6px; margin-top: 8px; }
-  .quick-btns button { flex: 1; background: #1e1e4a; border: none; color: #fff; padding: 8px; border-radius: 8px; cursor: pointer; font-size: 12px; }
-
-  .btn-bet {
-    width: 100%; background: #00c853; border: none; color: #fff;
-    padding: 15px; border-radius: 12px; font-size: 18px; font-weight: 900; cursor: pointer; margin-top: 5px;
-  }
-  .btn-bet:disabled { background: #555; }
-  .btn-cashout {
-    width: 100%; background: #ff9800; border: none; color: #fff;
-    padding: 15px; border-radius: 12px; font-size: 18px; font-weight: 900; cursor: pointer; margin-top: 8px;
-  }
-  .btn-cashout:disabled { background: #333; color: #777; }
-
-  .info { text-align: center; font-size: 12px; color: #888; margin-top: 12px; }
-  .info b { color: #fff; }
-
-  /* DEPOSIT MODAL */
-  .deposit-box { background: #111132; border-radius: 15px; padding: 15px; margin-top: 12px; text-align: center; }
-  .deposit-box input { width: 100%; background: #0a0a1a; border: 1px solid #333; color: #fff; padding: 12px; border-radius: 10px; margin: 10px 0; font-size: 16px; }
-  .deposit-box button { background: #00c853; border: none; color: #fff; padding: 12px 25px; border-radius: 10px; font-weight: bold; cursor: pointer; }
+  /* BOTTOM */
+  .bottom { display:flex; gap:10px; padding:0 15px; position:fixed; bottom:15px; left:0; right:0; background:#0f0f0f; padding-top:10px; }
+  .btn-deposit { flex:1; background:#00c853; border:none; color:#fff; padding:14px; border-radius:10px; font-size:16px; font-weight:bold; cursor:pointer; }
+  .btn-withdraw { flex:1; background:#ff9800; border:none; color:#000; padding:14px; border-radius:10px; font-size:16px; font-weight:bold; cursor:pointer; }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">AVIATOR <span>KE</span></div>
+  <div class="header-left">
+    <span>✈️</span><b>Aviator KE</b>
+  </div>
   <div class="header-right">
-    <div class="balance-box">KES <b id="balance">1000</b></div>
-    <button class="btn-login" onclick="alert('Login - Coming Soon')">Login</button>
-    <button class="btn-signup" onclick="alert('Sign Up - Coming Soon')">Sign Up</button>
+    <button class="btn-login">Login</button>
+    <button class="btn-signup">Sign Up</button>
+    <div class="menu">☰</div>
   </div>
 </header>
 
-<div class="game-container">
-
-  <!-- GAME BOX - HAKUNA NDEGE -->
-  <div class="game-box">
-    <div id="multiplier">1.00x</div>
-    <div id="status"><span class="flying-dot"></span> Flying...</div>
-  </div>
-
-  <!-- HISTORY -->
-  <div class="history">
-    <span>2.45x</span>
-    <span>1.12x</span>
-    <span>5.67x</span>
-    <span>1.89x</span>
-    <span>3.20x</span>
-  </div>
-
-  <!-- BET BOX -->
-  <div class="bet-box">
-    <div class="bet-row">
-      <div class="bet-input-group">
-        <label>BET AMOUNT - Min 500</label>
-        <input type="number" id="bet-amount" value="500" min="500" />
-        <div class="quick-btns">
-          <button onclick="document.getElementById('bet-amount').value=500">500</button>
-          <button onclick="document.getElementById('bet-amount').value=1000">1000</button>
-          <button onclick="document.getElementById('bet-amount').value=2000">2000</button>
-          <button onclick="document.getElementById('bet-amount').value=5000">5000</button>
-        </div>
-      </div>
-    </div>
-
-    <button id="bet-btn" class="btn-bet">BET</button>
-    <button id="cashout-btn" class="btn-cashout" disabled>CASHOUT</button>
-  </div>
-
-  <!-- DEPOSIT -->
-  <div class="deposit-box">
-    <b>Deposit - Min 400</b>
-    <input type="number" id="deposit-amount" placeholder="Weka 400 au zaidi" value="400" />
-    <button onclick="doDeposit()">DEPOSIT</button>
-  </div>
-
-  <p class="info">Min Deposit <b>400</b> • Min Stake <b>500</b> • Play Responsibly 18+</p>
-
+<div class="history">
+  <span>5.86x</span><span>1.79x</span><span>3.45x</span><span>1.83x</span><span>2.01x</span><span>5.39x</span>
 </div>
+
+<!-- GAME BOX - BILA NDEGE -->
+<div class="game-box">
+  <div id="multiplier">1.00x</div>
+  <div id="status">Flying...</div>
+</div>
+
+<!-- BET 1 -->
+<div class="bet-panel">
+  <div class="bet-left">
+    <div class="bet-amount-row">
+      <button onclick="changeBet(-10)">-</button>
+      <input type="number" id="bet-amount" value="10.00" />
+      <button onclick="changeBet(10)">+</button>
+    </div>
+    <div class="quick">
+      <button onclick="setBet(100)">100</button>
+      <button onclick="setBet(250)">250</button>
+      <button onclick="setBet(1000)">1,000</button>
+      <button onclick="setBet(25000)">25,000</button>
+    </div>
+  </div>
+  <button id="bet-btn" class="bet-btn">Bet<br><small>10.00 KES</small></button>
+</div>
+
+<!-- BET 2 -->
+<div class="bet-panel">
+  <div class="bet-left">
+    <div class="bet-amount-row">
+      <button onclick="changeBet2(-10)">-</button>
+      <input type="number" id="bet-amount2" value="10.00" />
+      <button onclick="changeBet2(10)">+</button>
+    </div>
+    <div class="quick">
+      <button onclick="setBet2(100)">100</button>
+      <button onclick="setBet2(250)">250</button>
+      <button onclick="setBet2(1000)">1,000</button>
+      <button onclick="setBet2(25000)">25,000</button>
+    </div>
+  </div>
+  <button id="bet-btn2" class="bet-btn">Bet<br><small>10.00 KES</small></button>
+</div>
+
+<div style="height:70px;"></div>
+
+<div class="bottom">
+  <button class="btn-deposit">+ Deposit</button>
+  <button class="btn-withdraw">Withdraw</button>
+</div>
+
+<div id="balance" style="display:none;">1000</div>
+<button id="cashout-btn" style="display:none;">Cashout</button>
 
 <script src="game.js"></script>
 <script>
-  function doDeposit(){
-    const amt = parseFloat(document.getElementById('deposit-amount').value) || 0;
-    if(amt < 400){ alert('Minimum Deposit ni 400'); return; }
-    alert('Deposit ya ' + amt + ' imepokelewa! (Demo)');
-  }
+  function changeBet(v){ let el=document.getElementById('bet-amount'); el.value=(parseFloat(el.value)||0)+v; }
+  function setBet(v){ document.getElementById('bet-amount').value=v; }
+  function changeBet2(v){ let el=document.getElementById('bet-amount2'); el.value=(parseFloat(el.value)||0)+v; }
+  function setBet2(v){ document.getElementById('bet-amount2').value=v; }
 </script>
-
 </body>
 </html>
