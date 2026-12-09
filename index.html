@@ -1,252 +1,48 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aviator Pro - Kenya</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial}
-body{background:#121212;color:#fff;padding-bottom:80px}
-.top{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:#1a1a1a}
-.logo{color:#ff2b2b;font-weight:900;font-size:22px}
-.top-right{display:flex;align-items:center;gap:8px}
-.bal{color:#22ff66;font-weight:bold;font-size:17px}
-.auth button{border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
-.login{background:#333;color:#fff}
-.signup{background:#ffcc00;color:#000}
-.icon{font-size:22px;cursor:pointer}
-.ke{font-size:11px;color:#22ff66;text-align:center;padding:4px}
-.banner{display:flex;align-items:center;gap:10px;background:#1e1e1e;margin:0 12px;padding:10px;border-radius:14px}
-.live{color:#22ff66;border:1px solid #22ff66;padding:4px 8px;border-radius:20px;font-size:12px}
-.banner b{font-size:14px;line-height:1.2}
-.arrow{background:#ffcc00;color:#000;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;margin-left:auto}
-.hist{display:flex;gap:14px;overflow-x:auto;padding:12px;white-space:nowrap}
-.hist span{color:#a855f7;font-weight:bold}
-.game{background:#000;margin:0 12px;border-radius:18px;height:250px;position:relative;overflow:hidden}
-#mult{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:60px;font-weight:900;z-index:2}
-#status{position:absolute;top:68%;left:50%;transform:translateX(-50%);color:#aaa;font-size:13px;z-index:2}
-#plane{position:absolute;left:10px;bottom:20px;font-size:42px;transition:all .1s linear;z-index:3}
-#trail{position:absolute;left:0;bottom:0;width:100%;height:100%;z-index:1}
-.betbox{background:#1e1e1e;margin:12px;border-radius:16px;padding:12px}
-.tabs{display:flex;background:#2a2a2a;border-radius:20px;padding:3px;width:220px;margin:0 auto}
-.tabs button{flex:1;border:none;padding:7px;border-radius:20px;background:transparent;color:#aaa}
-.tabs button.on{background:#444;color:#fff}
-.row{display:flex;gap:10px;margin-top:12px}
-.amt{flex:1}
-.amt-top{display:flex;align-items:center;justify-content:center;background:#121212;border-radius:10px;padding:8px}
-.amt-top button{background:#2a2a2a;color:#fff;border:none;width:30px;height:30px;border-radius:50%;font-size:18px}
-.amt-top input{background:transparent;border:none;color:#fff;text-align:center;width:80px;font-size:20px;font-weight:bold;outline:none}
-.quick{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
-.quick button{background:#2a2a2a;color:#aaa;border:none;padding:8px;border-radius:8px}
-.betbtn{flex:1;background:#22c55e;color:#fff;border:none;border-radius:12px;font-weight:bold;font-size:20px;cursor:pointer}
-.betbtn.cash{background:#f59e0b;color:#000}
-.bottom-tabs{display:flex;background:#1e1e1e;margin:0 12px;border-radius:20px;padding:4px}
-.bottom-tabs button{flex:1;background:transparent;border:none;color:#aaa;padding:9px;border-radius:20px}
-.bottom-tabs button.on{background:#333;color:#fff}
-.bets{margin:12px;font-size:13px;color:#aaa}
-.bets div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #222}
-/* MENU */
-#menu{position:fixed;top:0;right:-280px;width:270px;height:100%;background:#1a1a1a;z-index:99;transition:.3s;padding:16px}
-#menu.open{right:0}
-#menu h3{color:#ffcc00;margin-bottom:4px}
-#menu p{color:#aaa;font-size:13px;margin-bottom:14px}
-#menu button{display:block;width:100%;text-align:left;background:#2a2a2a;color:#fff;border:none;padding:13px;border-radius:10px;margin-bottom:8px;font-size:15px;cursor:pointer}
-#menu .close{background:#ff2b2b}
-#overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:90}
-#overlay.show{display:block}
-/* AUTH MODAL */
-#authModal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:100}
-#authModal.show{display:flex}
-.authBox{background:#1e1e1e;padding:20px;border-radius:16px;width:90%;max-width:320px;text-align:center}
-.authBox input{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none;font-size:15px}
-.authBox button{width:100%;padding:13px;background:#ffcc00;border:none;border-radius:10px;font-weight:bold;margin-top:6px;cursor:pointer}
-.authBox a{color:#ffcc00;font-size:13px;cursor:pointer}
-/* BOTTOM DEPOSIT/WITHDRAW */
-.bottom-dw{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:10px;background:#1a1a1a;z-index:80}
-.bottom-dw button{flex:1;padding:14px;border:none;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}
-.dep{background:#22c55e;color:#fff}
-.wit{background:#f59e0b;color:#000}
-</style>
-</head>
-<body>
-
-<div class="top">
-  <div class="logo">✈️</div>
-  <div class="top-right">
-    <div class="bal"><span id="balance">0.00</span> KES</div>
-    <div class="auth" id="authBtns"><button class="login" onclick="openAuth('login')">Login</button> <button class="signup" onclick="openAuth('signup')">Sign Up</button></div>
-    <div class="icon" onclick="toggleMenu()">☰</div>
-    <div class="icon">💬</div>
-  </div>
-</div>
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aviator Pro Kenya</title><style>*{box-sizing:border-box;margin:0;padding:0;font-family:Arial}body{background:#121212;color:#fff;padding-bottom:80px}.top{display:flex;justify-content:space-between;padding:10px;background:#1a1a1a}.logo{color:#f22;font-weight:900;font-size:22px}.bal{color:#2f6;font-weight:700;display:none}.bal.s{display:block}.auth button{border:0;padding:8px 12px;border-radius:20px;font-weight:700}.login{background:#333;color:#fff}.signup{background:#fc0}.icon{font-size:22px;cursor:pointer}.ke{font-size:11px;color:#2f6;text-align:center;padding:4px}.ban{display:flex;gap:10px;background:#1e1e1e;margin:0 12px;padding:10px;border-radius:14px}.live{color:#2f6;border:1px solid #2f6;padding:4px 8px;border-radius:20px;font-size:12px}.ban b{font-size:14px}.arr{background:#fc0;color:#000;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-left:auto}.hist{display:flex;gap:14px;overflow-x:auto;padding:12px;white-space:nowrap}.hist span{color:#a55cf7;font-weight:700}.game{background:#000;margin:0 12px;border-radius:18px;height:250px;position:relative;overflow:hidden}#mult{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:60px;font-weight:900;z-index:2}#st{position:absolute;top:68%;left:50%;transform:translateX(-50%);color:#aaa;font-size:13px;z-index:2}#pl{position:absolute;left:10px;bottom:20px;font-size:42px;z-index:3}#tr{position:absolute;inset:0;z-index:1}.bx{background:#1e1e1e;margin:12px;border-radius:16px;padding:12px}.tb{display:flex;background:#2a2a2a;border-radius:20px;padding:3px;width:220px;margin:auto}.tb button{flex:1;border:0;padding:7px;border-radius:20px;background:0;color:#aaa}.tb button.on{background:#444;color:#fff}.rw{display:flex;gap:10px;margin-top:12px}.am{flex:1}.at{display:flex;justify-content:center;background:#121212;border-radius:10px;padding:8px}.at button{background:#2a2a2a;color:#fff;border:0;width:30px;height:30px;border-radius:50%;font-size:18px}.at input{background:0;border:0;color:#fff;text-align:center;width:80px;font-size:20px;font-weight:700;outline:0}.qk{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.qk button{background:#2a2a2a;color:#aaa;border:0;padding:8px;border-radius:8px}.bb{flex:1;background:#22c55e;color:#fff;border:0;border-radius:12px;font-weight:700;font-size:20px}.bb.c{background:#f59e0b;color:#000}.bt{display:flex;background:#1e1e1e;margin:0 12px;border-radius:20px;padding:4px}.bt button{flex:1;background:0;border:0;color:#aaa;padding:9px;border-radius:20px}.bt button.on{background:#333;color:#fff}.bets{margin:12px;font-size:13px;color:#aaa}.bets div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #222}#menu{position:fixed;top:0;right:-280px;width:270px;height:100%;background:#1a1a1a;z-index:99;transition:.3s;padding:16px}#menu.o{right:0}#menu button{display:block;width:100%;text-align:left;background:#2a2a2a;color:#fff;border:0;padding:13px;border-radius:10px;margin-bottom:8px}#menu .cl{background:#f22}#ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:90}#ov.s{display:block}.md{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:100}.md.s{display:flex}.box{background:#1e1e1e;padding:20px;border-radius:16px;width:92%;max-width:360px;text-align:center;max-height:92vh;overflow:auto}.box input{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:0}.box button{width:100%;padding:13px;background:#fc0;border:0;border-radius:10px;font-weight:700;margin-top:6px}.box a{color:#fc0;font-size:13px}.atb{display:flex;gap:5px;margin:10px 0}.atb button{flex:1;padding:8px;border:0;border-radius:8px;background:#333;color:#fff;font-size:12px}.atb button.on{background:#fc0;color:#000}.sec{display:none;text-align:left;font-size:13px}.sec.on{display:block}.cr{display:flex;gap:5px;align-items:center;background:#2a2a2a;padding:8px;border-radius:8px;margin-bottom:6px}.cr button{width:auto;padding:8px;margin:0}.dw{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:10px;background:#1a1a1a;z-index:80}.dw button{flex:1;padding:14px;border:0;border-radius:10px;font-weight:700;font-size:16px}.dp{background:#22c55e;color:#fff}.wd{background:#f59e0b}</style></head><body>
+<div class="top"><div class="logo">✈️</div><div style="display:flex;gap:8px;align-items:center"><div class="bal" id="bw"><span id="bal">0.00</span> KES</div><span class="auth" id="ab"><button class="login" onclick="OA('login')">Login</button> <button class="signup" onclick="OA('signup')">Sign Up</button></span><span class="icon" onclick="TM()">☰</span></div></div>
 <div class="ke">KENYA ONLY 🇰🇪 - M-Pesa Kenya</div>
-
-<div class="banner"><div class="live">▶ LIVE</div><b>MAMBA WA KRISI 1 MILLI DAILY<br>CROWN</b><div class="arrow">→</div></div>
-<div class="hist" id="history"><span>5.86x</span><span>1.79x</span><span>3.45x</span><span>1.83x</span><span>2.01x</span><span>5.39x</span><span>2.83x</span></div>
-
-<div class="game">
-  <canvas id="trail"></canvas>
-  <div id="plane">✈️</div>
-  <div id="mult">1.00x</div>
-  <div id="status">Waiting for next round...</div>
-</div>
-
-<div class="betbox">
-  <div class="tabs"><button class="on">Bet</button><button>Auto</button></div>
-  <div class="row">
-    <div class="amt"><div class="amt-top"><button onclick="chg(1,-10)">-</button><input id="amt1" value="10.00"><button onclick="chg(1,10)">+</button></div>
-    <div class="quick"><button onclick="setAmt(1,100)">100</button><button onclick="setAmt(1,250)">250</button><button onclick="setAmt(1,1000)">1,000</button><button onclick="setAmt(1,25000)">25,000</button></div></div>
-    <button class="betbtn" id="btn1" onclick="placeBet(1)">Bet<br><span id="btnAmt1">10.00 KES</span></button>
-  </div>
-</div>
-<div class="betbox">
-  <div class="tabs"><button class="on">Bet</button><button>Auto</button></div>
-  <div class="row">
-    <div class="amt"><div class="amt-top"><button onclick="chg(2,-10)">-</button><input id="amt2" value="10.00"><button onclick="chg(2,10)">+</button></div>
-    <div class="quick"><button onclick="setAmt(2,100)">100</button><button onclick="setAmt(2,250)">250</button><button onclick="setAmt(2,1000)">1,000</button><button onclick="setAmt(2,25000)">25,000</button></div></div>
-    <button class="betbtn" id="btn2" onclick="placeBet(2)">Bet<br><span id="btnAmt2">10.00 KES</span></button>
-  </div>
-</div>
-
-<div class="bottom-tabs"><button class="on">All Bets</button><button>Previous</button><button>Top</button></div>
-<div class="bets" id="betsList"><div><span>No bets yet</span><span>-</span></div></div>
-
-<!-- MENU - 3 LINES -->
-<div id="overlay" onclick="toggleMenu()"></div>
-<div id="menu">
-  <h3 id="menuName">👤 Guest</h3>
-  <p id="menuPhone">Login to play</p>
-  <button onclick="goProfile()">👤 My Profile</button>
-  <button onclick="goBonus()">🎁 My Bonus - <span id="menuBonus">0 KES</span></button>
-  <button onclick="location.href='Pay.html'">💰 Deposit</button>
-  <button onclick="location.href='withdraw.html'">💸 Withdraw</button>
-  <button onclick="goHistory()">📜 Bet History</button>
-  <button onclick="goSettings()">⚙️ Settings</button>
-  <button onclick="goHelp()">❓ Help / Support</button>
-  <button onclick="logout()" id="logoutBtn" style="display:none">🚪 Logout</button>
-  <button class="close" onclick="toggleMenu()">✖ Close</button>
-</div>
-
-<!-- AUTH MODAL -->
-<div id="authModal">
-  <div class="authBox">
-    <h2 id="authTitle">Sign Up</h2>
-    <input id="authPhone" placeholder="Phone 0712345678" type="tel">
-    <input id="authPass" placeholder="Password" type="password">
-    <button onclick="doAuth()" id="authSubmit">Create Account</button>
-    <p><a onclick="switchAuth()" id="authSwitch">Already have account? Login</a></p>
-    <p><a onclick="closeAuth()">Close</a></p>
-  </div>
-</div>
-
-<!-- DEPOSIT / WITHDRAW CHINI KABISA -->
-<div class="bottom-dw">
-  <button class="dep" onclick="location.href='Pay.html'">+ Deposit</button>
-  <button class="wit" onclick="location.href='withdraw.html'">Withdraw</button>
-</div>
-
+<div class="ban"><div class="live">▶ LIVE</div><b>MAMBA WA KRISI 1 MILLI DAILY<br>CROWN</b><div class="arr">→</div></div>
+<div class="hist" id="hi"><span>5.86x</span><span>1.79x</span><span>3.45x</span><span>1.83x</span><span>2.01x</span><span>5.39x</span></div>
+<div class="game" id="ga"><canvas id="tr"></canvas><div id="pl">✈️</div><div id="mult">1.00x</div><div id="st">Waiting...</div></div>
+<div class="bx"><div class="tb"><button class="on">Bet</button><button>Auto</button></div><div class="rw"><div class="am"><div class="at"><button onclick="CG(1,-10)">-</button><input id="a1" value="10.00"><button onclick="CG(1,10)">+</button></div><div class="qk"><button onclick="SA(1,100)">100</button><button onclick="SA(1,250)">250</button><button onclick="SA(1,1000)">1,000</button><button onclick="SA(1,25000)">25,000</button></div></div><button class="bb" id="b1" onclick="PB(1)">Bet<br><span id="ba1">10.00 KES</span></button></div></div>
+<div class="bx"><div class="tb"><button class="on">Bet</button><button>Auto</button></div><div class="rw"><div class="am"><div class="at"><button onclick="CG(2,-10)">-</button><input id="a2" value="10.00"><button onclick="CG(2,10)">+</button></div><div class="qk"><button onclick="SA(2,100)">100</button><button onclick="SA(2,250)">250</button><button onclick="SA(2,1000)">1,000</button><button onclick="SA(2,25000)">25,000</button></div></div><button class="bb" id="b2" onclick="PB(2)">Bet<br><span id="ba2">10.00 KES</span></button></div></div>
+<div class="bt"><button class="on">All Bets</button><button>Previous</button><button>Top</button></div><div class="bets" id="bl"><div><span>No bets yet</span></div></div>
+<div id="ov" onclick="TM()"></div><div id="menu"><h3 id="mn" style="color:#fc0">👤 Guest</h3><p id="mp" style="color:#aaa;font-size:13px;margin-bottom:14px">Login to play</p><button onclick="GP()">👤 My Profile</button><button onclick="GB()">🎁 My Bonus - <span id="mb">0 KES</span></button><button onclick="location.href='Pay.html'">💰 Deposit</button><button onclick="location.href='withdraw.html'">💸 Withdraw</button><button onclick="alert('History chini')">📜 Bet History</button><button onclick="alert('Kenya Only 🇰🇪')">⚙️ Settings</button><button onclick="alert('Help: WhatsApp')">❓ Help</button><button onclick="LO()" id="lo" style="display:none">🚪 Logout</button><button class="cl" onclick="TM()">✖ Close</button></div>
+<div class="md" id="am"><div class="box"><h2 id="at2">Sign Up</h2><input id="ap" placeholder="Phone 0712345678"><input id="apw" placeholder="Password" type="password"><button onclick="DA()" id="as">Create Account</button><p><a onclick="SA2()" id="asw">Already have account? Login</a></p><p><a onclick="CA()">Close</a></p></div></div>
+<div class="md" id="pm"><div class="box"><h2>🔐 Admin</h2><p style="font-size:13px;color:#aaa">Tap 4x unlocked</p><input id="pi" placeholder="Admin Password" type="password"><button onclick="CP()">Enter Admin</button><p><a onclick="document.getElementById('pm').classList.remove('s')">Close</a></p></div></div>
+<div class="md" id="pn"><div class="box"><h2>👑 ADMIN</h2><div class="atb"><button class="on" onclick="ST('p',this)">📈 Predictor</button><button onclick="ST('u',this)">👥 Users</button><button onclick="ST('d',this)">💰 Deposits</button></div>
+<div id="t-p" class="sec on"><p>Next Crash:</p><h1 id="pv" style="color:#2f6;font-size:36px">--x</h1><input id="sc" placeholder="e.g. 2.50" type="number" step="0.01"><button onclick="SN()">Set Next Crash</button><button onclick="GP2()" style="background:#333;color:#fff">New Prediction</button><p id="pi2" style="color:#aaa"></p></div>
+<div id="t-u" class="sec"><input id="cp" placeholder="Phone 0712345678"><input id="ca" placeholder="Amount e.g. 500" type="number"><button onclick="CU()">💰 Credit User</button><div id="ul" style="margin-top:10px"></div></div>
+<div id="t-d" class="sec"><div id="dl"></div><button onclick="localStorage.setItem('deposits','[]');LD()" style="background:#f22;color:#fff">Clear Deposits</button></div>
+<button onclick="document.getElementById('pn').classList.remove('s')" style="background:#f22;color:#fff">Close Admin</button></div></div>
+<div class="dw"><button class="dp" onclick="CL()">+ Deposit</button><button class="wd" onclick="CL()">Withdraw</button></div>
 <script>
-let balance = parseFloat(localStorage.getItem('bal')||'0');
-let bonus = parseFloat(localStorage.getItem('bonus')||'0');
-let user = JSON.parse(localStorage.getItem('user')||'null');
-let mode = 'signup';
-let mult=1.00, flying=false, crashPoint=2.00, timer=null, bet1=null, bet2=null, trailPts=[];
-
-function renderAll(){
-  document.getElementById('balance').innerText=balance.toFixed(2);
-  document.getElementById('menuBonus').innerText=bonus.toFixed(0)+' KES';
-  localStorage.setItem('bal',balance); localStorage.setItem('bonus',bonus);
-  if(user){
-    document.getElementById('authBtns').innerHTML='<span style="font-size:13px;color:#22ff66">Hi, '+user.phone+'</span>';
-    document.getElementById('menuName').innerText='👤 '+user.phone;
-    document.getElementById('menuPhone').innerText='Balance: '+balance.toFixed(2)+' KES';
-    document.getElementById('logoutBtn').style.display='block';
-  }
-}
-renderAll();
-function toggleMenu(){ document.getElementById('menu').classList.toggle('open'); document.getElementById('overlay').classList.toggle('show'); }
-function goProfile(){ if(!user){openAuth('login');return;} alert('Profile: '+user.phone+'\nBalance: '+balance.toFixed(2)+' KES'); }
-function goBonus(){ if(!user){openAuth('login');return;} alert('Bonus yako: '+bonus.toFixed(0)+' KES\nSign up bonus 50 KES!'); }
-function goHistory(){ alert('Bet History - ona chini kwenye All Bets'); toggleMenu(); }
-function goSettings(){ alert('Settings: Kenya Only 🇰🇪, Language: English/Swahili'); }
-function goHelp(){ alert('Help: WhatsApp Support - 0712345678'); }
-function logout(){ localStorage.removeItem('user'); user=null; location.reload(); }
-function openAuth(m){ mode=m; document.getElementById('authTitle').innerText=m=='signup'?'Sign Up':'Login'; document.getElementById('authSubmit').innerText=m=='signup'?'Create Account':'Login'; document.getElementById('authSwitch').innerText=m=='signup'?'Already have account? Login':'No account? Sign Up'; document.getElementById('authModal').classList.add('show'); }
-function closeAuth(){ document.getElementById('authModal').classList.remove('show'); }
-function switchAuth(){ openAuth(mode=='signup'?'login':'signup'); }
-function doAuth(){
-  let phone=document.getElementById('authPhone').value.trim();
-  let pass=document.getElementById('authPass').value.trim();
-  if(!phone||!pass){alert('Weka namba na password');return;}
-  if(mode=='signup'){
-    let users=JSON.parse(localStorage.getItem('users')||'[]');
-    if(users.find(u=>u.phone==phone)){alert('Account ipo, login');openAuth('login');return;}
-    users.push({phone,pass}); localStorage.setItem('users',JSON.stringify(users));
-    user={phone}; localStorage.setItem('user',JSON.stringify(user));
-    bonus+=50; alert('Karibu! 🎁 Umepewa Bonus 50 KES');
-  }else{
-    let users=JSON.parse(localStorage.getItem('users')||'[]');
-    let f=users.find(u=>u.phone==phone&&u.pass==pass);
-    if(!f){alert('Namba au password sio sahihi');return;}
-    user={phone}; localStorage.setItem('user',JSON.stringify(user));
-    alert('Karibu tena!');
-  }
-  closeAuth(); renderAll();
-}
-function chg(n,d){ let el=document.getElementById('amt'+n); let v=Math.max(10,parseFloat(el.value||10)+d); el.value=v.toFixed(2); document.getElementById('btnAmt'+n).innerText=v.toFixed(2)+' KES'; }
-function setAmt(n,v){ document.getElementById('amt'+n).value=v.toFixed(2); document.getElementById('btnAmt'+n).innerText=v.toFixed(2)+' KES'; }
-function placeBet(n){
-  if(!user){openAuth('signup');return;}
-  let amt=parseFloat(document.getElementById('amt'+n).value);
-  if(amt>balance){alert('Balance haitoshi! Deposit kwanza.');location.href='Pay.html';return;}
-  if(flying){alert('Round imeshaanza');return;}
-  balance-=amt; renderAll();
-  if(n==1){bet1=amt;document.getElementById('btn1').innerText='Cash Out';document.getElementById('btn1').classList.add('cash');}
-  else{bet2=amt;document.getElementById('btn2').innerText='Cash Out';document.getElementById('btn2').classList.add('cash');}
-  document.getElementById('btn'+n).onclick=()=>cashOut(n);
-}
-function cashOut(n){
-  let amt=n==1?bet1:bet2; if(!amt||!flying)return;
-  let win=amt*mult; balance+=win; renderAll(); addBet('You',amt,mult,win);
-  if(n==1){bet1=null;resetBtn(1);}else{bet2=null;resetBtn(2);}
-}
-function resetBtn(n){ let b=document.getElementById('btn'+n); b.classList.remove('cash'); b.innerHTML='Bet<br><span id="btnAmt'+n+'">'+document.getElementById('amt'+n).value+' KES</span>'; b.onclick=()=>placeBet(n); }
-function addBet(name,amt,m,win){ let l=document.getElementById('betsList'); if(l.innerText.includes('No bets'))l.innerHTML=''; l.innerHTML=`<div><span>${name} - ${amt.toFixed(2)} KES</span><span>@${m.toFixed(2)}x = ${win.toFixed(2)}</span></div>`+l.innerHTML; }
-
-// BETIKA STYLE PLANE - inaruka diagonally na trail
-function drawTrail(){
-  let c=document.getElementById('trail'); let ctx=c.getContext('2d');
-  c.width=c.offsetWidth; c.height=c.offsetHeight;
-  ctx.clearRect(0,0,c.width,c.height);
-  ctx.strokeStyle='#ff2b2b'; ctx.lineWidth=3; ctx.beginPath();
-  trailPts.forEach((p,i)=>{ if(i==0)ctx.moveTo(p.x,p.y); else ctx.lineTo(p.x,p.y); });
-  ctx.stroke();
-}
-function startRound(){
-  mult=1.00; flying=true; trailPts=[];
-  crashPoint=Math.max(1.05,(Math.random()*8+1).toFixed(2));
-  document.getElementById('status').innerText='Flying...';
-  let plane=document.getElementById('plane');
-  timer=setInterval(()=>{
-    mult+=0.01+mult*0.008;
-    let progress=Math.min(mult/crashPoint,1);
-    let x=10+progress*260, y=200-progress*170;
-    plane.style.left=x+'px'; plane.style.bottom=y+'px';
-    trailPts.push({x:x+20,y:250-y}); drawTrail();
-    document.getElementById('mult').innerText=mult.toFixed(2)+'x';
-    document.getElementById('mult').style.color=mult>2?'#22ff66':'#fff';
-    if(mult>=crashPoint){
-      clearInterval(timer); flying=false;
-      document.getElementById('status').innerText='Flew Away @ '+crashPoint+'x';
-      document.getElementById('mult').style.color='#ff2b2b';
-      plane.innerText='💥';
-      let h=document.getElementById('history'); h.innerHTML=`<span>${crashPoint}x</span>`+h.innerHTML;
-      if(bet1){addBet('You',bet1,crashPoint,0);bet1=null;resetBtn(1);}
-      if(bet2){addBet('You',bet2,crashPoint,0);bet2=null;resetBtn(2);}
-      setTimeout(()=>{ plane.innerText='✈️'; plane.style.left='10px'; plane.style.bottom='20px'; trailPts=[]; drawTrail(); document.getElementById('mult').innerText='1.00x'; document.getElementById('mult').style.color='#fff'; startRound(); },3000);
-    }
-  },60);
-}
-setTimeout(startRound,1000);
-</script>
-</body>
-</html>
+let B=+localStorage.getItem('bal')||0,Bo=+localStorage.getItem('bonus')||0,U=JSON.parse(localStorage.getItem('user')||'null'),M='signup',mu=1,fl=0,cr=2,tm=null,be1=0,be2=0,tp=[],fc=null,tc=0,lt=0;
+function RA(){document.getElementById('bal').innerText=B.toFixed(2);document.getElementById('mb').innerText=Bo.toFixed(0)+' KES';localStorage.setItem('bal',B);localStorage.setItem('bonus',Bo);if(U){document.getElementById('bw').classList.add('s');document.getElementById('ab').innerHTML='<span style="font-size:13px;color:#2f6">Hi, '+U.phone+'</span>';document.getElementById('mn').innerText='👤 '+U.phone;document.getElementById('mp').innerText='Balance: '+B.toFixed(2)+' KES';document.getElementById('lo').style.display='block';}}RA();
+function CL(){if(!U){OA('login');return}location.href='Pay.html'}
+function TM(){document.getElementById('menu').classList.toggle('o');document.getElementById('ov').classList.toggle('s')}
+function GP(){if(!U){OA('login');return}alert('Profile: '+U.phone+'\nBalance: '+B.toFixed(2)+' KES')}
+function GB(){if(!U){OA('login');return}alert('Bonus: '+Bo.toFixed(0)+' KES')}
+function LO(){localStorage.removeItem('user');location.reload()}
+function OA(m){M=m;document.getElementById('at2').innerText=m=='signup'?'Sign Up':'Login';document.getElementById('as').innerText=m=='signup'?'Create Account':'Login';document.getElementById('asw').innerText=m=='signup'?'Already have account? Login':'No account? Sign Up';document.getElementById('am').classList.add('s')}
+function CA(){document.getElementById('am').classList.remove('s')}function SA2(){OA(M=='signup'?'login':'signup')}
+function DA(){let p=document.getElementById('ap').value.trim(),w=document.getElementById('apw').value.trim();if(!p||!w){alert('Weka namba na password');return}let us=JSON.parse(localStorage.getItem('users')||'[]');if(M=='signup'){if(us.find(x=>x.phone==p)){alert('Account ipo, login');OA('login');return}us.push({phone:p,pass:w,balance:0});localStorage.setItem('users',JSON.stringify(us));U={phone:p};localStorage.setItem('user',JSON.stringify(U));Bo+=50;alert('Karibu! 🎁 Bonus 50 KES')}else{let f=us.find(x=>x.phone==p&&x.pass==w);if(!f){alert('Namba au password sio sahihi');return}U={phone:p};localStorage.setItem('user',JSON.stringify(U));alert('Karibu tena!')}CA();RA()}
+function CG(n,d){let e=document.getElementById('a'+n),v=Math.max(10,+e.value+d);e.value=v.toFixed(2);document.getElementById('ba'+n).innerText=v.toFixed(2)+' KES'}
+function SA(n,v){document.getElementById('a'+n).value=v.toFixed(2);document.getElementById('ba'+n).innerText=v.toFixed(2)+' KES'}
+function PB(n){if(!U){OA('signup');return}let a=+document.getElementById('a'+n).value;if(a>B){alert('Balance haitoshi! Deposit kwanza.');location.href='Pay.html';return}if(fl){alert('Round imeshaanza');return}B-=a;RA();if(n==1){be1=a;document.getElementById('b1').innerText='Cash Out';document.getElementById('b1').classList.add('c')}else{be2=a;document.getElementById('b2').innerText='Cash Out';document.getElementById('b2').classList.add('c')}document.getElementById('b'+n).onclick=()=>CO(n)}
+function CO(n){let a=n==1?be1:be2;if(!a||!fl)return;let w=a*mu;B+=w;RA();AB('You',a,mu,w);if(n==1){be1=0;RB(1)}else{be2=0;RB(2)}}
+function RB(n){let b=document.getElementById('b'+n);b.classList.remove('c');b.innerHTML='Bet<br><span id="ba'+n+'">'+document.getElementById('a'+n).value+' KES</span>';b.onclick=()=>PB(n)}
+function AB(n,a,m,w){let l=document.getElementById('bl');if(l.innerText.includes('No bets'))l.innerHTML='';l.innerHTML=`<div><span>${n} - ${a.toFixed(2)} KES</span><span>@${m.toFixed(2)}x = ${w.toFixed(2)}</span></div>`+l.innerHTML}
+document.getElementById('ga').addEventListener('click',()=>{let n=Date.now();if(n-lt>1500)tc=0;lt=n;tc++;if(tc>=4){tc=0;document.getElementById('pm').classList.add('s')}});
+function CP(){if(document.getElementById('pi').value==='1234#'){document.getElementById('pm').classList.remove('s');document.getElementById('pn').classList.add('s');GP2();LU();LD()}else alert('Wrong Password')}
+function ST(id,b){document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));document.querySelectorAll('.atb button').forEach(x=>x.classList.remove('on'));document.getElementById('t-'+id).classList.add('on');b.classList.add('on');if(id=='u')LU();if(id=='d')LD()}
+function GP2(){let v=(Math.random()*6+1.2).toFixed(2);document.getElementById('pv').innerText=v+'x';document.getElementById('pi2').innerText='Confidence: '+(70+Math.floor(Math.random()*25))+'%'}
+function SN(){let v=+document.getElementById('sc').value;if(!v||v<1){alert('Weka e.g. 2.50');return}fc=v;document.getElementById('pv').innerText=v.toFixed(2)+'x';alert('Next crash: '+v.toFixed(2)+'x')}
+function LU(){let us=JSON.parse(localStorage.getItem('users')||'[]'),h='';if(!us.length)h='<p style="color:#aaa">Hakuna users</p>';us.forEach(u=>{h+=`<div class="cr"><span style="flex:1">${u.phone}<br><small style="color:#2f6">Bal: ${(u.balance||0).toFixed(2)}</small></span><button onclick="QC('${u.phone}')">+ Credit</button></div>`});document.getElementById('ul').innerHTML=h}
+function QC(p){let a=prompt('Credit amount kwa '+p);if(!a)return;document.getElementById('cp').value=p;document.getElementById('ca').value=a;CU()}
+function CU(){let p=document.getElementById('cp').value.trim(),a=+document.getElementById('ca').value;if(!p||!a){alert('Weka namba na amount');return}let us=JSON.parse(localStorage.getItem('users')||'[]'),f=us.find(x=>x.phone==p);if(!f){f={phone:p,pass:'',balance:0};us.push(f)}f.balance=(f.balance||0)+a;localStorage.setItem('users',JSON.stringify(us));if(U&&U.phone==p){B+=a;RA()}alert('✅ Credited '+a+' KES kwa '+p);LU()}
+function LD(){let d=JSON.parse(localStorage.getItem('deposits')||'[]'),h='';if(!d.length)h='<p style="color:#aaa">Hakuna deposits</p>';d.forEach(x=>{h+=`<div class="cr"><span style="flex:1">${x.phone}<br><small>${x.date}</small></span><b style="color:#2f6">${x.amount} KES</b></div>`});document.getElementById('dl').innerHTML=h}
+function DT(){let c=document.getElementById('tr'),x=c.getContext('2d');c.width=c.offsetWidth;c.height=c.offsetHeight;x.clearRect(0,0,c.width,c.height);x.strokeStyle='#f22';x.lineWidth=3;x.beginPath();tp.forEach((p,i)=>{i==0?x.moveTo(p.x,p.y):x.lineTo(p.x,p.y)});x.stroke()}
+function SR(){mu=1;fl=1;tp=[];cr=fc||Math.max(1.05,(Math.random()*8+1).toFixed(2));fc=null;document.getElementById('st').innerText='Flying...';let pl=document.getElementById('pl');tm=setInterval(()=>{mu+=0.01+mu*0.008;let pr=Math.min(mu/cr,1),x=10+pr*260,y=200-pr*170;pl.style.left=x+'px';pl.style.bottom=y+'px';tp.push({x:x+20,y:250-y});DT();document.getElementById('mult').innerText=mu.toFixed(2)+'x';document.getElementById('mult').style.color=mu>2?'#2f6':'#fff';if(mu>=cr){clearInterval(tm);fl=0;document.getElementById('st').innerText='Flew Away @ '+cr+'x';document.getElementById('mult').style.color='#f22';pl.innerText='💥';let h=document.getElementById('hi');h.innerHTML=`<span>${cr}x</span>`+h.innerHTML;if(be1){AB('You',be1,cr,0);be1=0;RB(1)}if(be2){AB('You',be2,cr,0);be2=0;RB(2)}setTimeout(()=>{pl.innerText='✈️';pl.style.left='10px';pl.style.bottom='20px';tp=[];DT();document.getElementById('mult').innerText='1.00x';document.getElementById('mult').style.color='#fff';SR()},3000)}},60)}
+setTimeout(SR,1000);
+</script></body></html>
