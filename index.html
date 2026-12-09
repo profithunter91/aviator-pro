@@ -1,143 +1,182 @@
-// ===== AVIATOR KE - FULL GAME.JS =====
-// Display ya zamani + Rounds zinafanana + Buttons zinafanya + Ndege hayupo
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aviator KE</title>
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+  body { background:#0f0f0f; color:#fff; min-height:100vh; padding-bottom:20px; }
+  header { background:#0f0f0f; padding:14px 15px; display:flex; justify-content:space-between; align-items:center; }
+  .header-left { display:flex; align-items:center; gap:10px; }
+  .header-left span { font-size:28px; }
+  .header-left b { font-size:18px; }
+  .header-right { display:flex; gap:6px; align-items:center; }
+  .btn-login { background:transparent; border:1px solid #fff; color:#fff; padding:6px 10px; font-size:14px; cursor:pointer; }
+  .btn-signup { background:#ffcc00; border:none; color:#000; padding:6px 10px; font-size:14px; font-weight:bold; cursor:pointer; }
+  .menu { font-size:24px; cursor:pointer; padding:5px; }
+  .history { display:flex; gap:16px; overflow-x:auto; padding:10px 15px; white-space:nowrap; scrollbar-width:none; }
+  .history::-webkit-scrollbar { display:none; }
+  .history span { color:#b65cff; font-size:20px; font-weight:500; }
+  .game-box { background:#000; margin:5px 15px 15px; border-radius:20px; height:270px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  #multiplier { font-size:68px; font-weight:900; color:#00e676; }
+  #status { color:#aaa; font-size:16px; margin-top:10px; }
+  .bet-panel { background:#1a1a1a; margin:0 15px 12px; border-radius:15px; padding:12px; display:flex; gap:10px; }
+  .bet-left { flex:1; }
+  .bet-amount-row { background:#0f0f0f; border-radius:10px; display:flex; align-items:center; justify-content:space-between; padding:10px; }
+  .bet-amount-row button { background:#2a2a2a; border:none; color:#fff; width:35px; height:35px; border-radius:50%; font-size:18px; cursor:pointer; }
+  .bet-amount-row input { background:transparent; border:none; color:#fff; text-align:center; font-size:22px; width:80px; outline:none; font-weight:bold; }
+  .quick { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+  .quick button { background:#2a2a2a; border:none; color:#aaa; padding:10px; border-radius:8px; font-size:15px; cursor:pointer; }
+  .bet-btn { background:#00c853; border:none; color:#fff; border-radius:12px; flex:1; font-size:18px; font-weight:bold; cursor:pointer; line-height:1.3; }
+  .bet-btn:disabled { background:#555; }
+  .bottom { display:flex; gap:10px; padding:10px 15px 15px; position:fixed; bottom:0; left:0; right:0; background:#0f0f0f; }
+  .btn-deposit { flex:1; background:#00c853; border:none; color:#fff; padding:14px; border-radius:10px; font-size:16px; font-weight:bold; cursor:pointer; }
+  .btn-withdraw { flex:1; background:#ff9800; border:none; color:#000; padding:14px; border-radius:10px; font-size:16px; font-weight:bold; cursor:pointer; }
+</style>
+</head>
+<body>
 
-let multiplier = 1.00;
-let isFlying = false;
-let hasCashedOut = false;
-let crashPoint = 0;
-let betAmount = 10;
-let betAmount2 = 10;
-let balance = 1000;
-let currentRoundId = 0;
-let myBetPlaced = false;
-let myBet2Placed = false;
+<header>
+  <div class="header-left"><span>✈️</span><b>Aviator KE</b></div>
+  <div class="header-right">
+    <button class="btn-login">Login</button>
+    <button class="btn-signup">Sign Up</button>
+    <div class="menu">☰</div>
+  </div>
+</header>
 
-const WAIT_TIME = 5000;
-const CRASH_SHOW_TIME = 3000;
-const MAX_FLY_TIME = 12000;
-const CYCLE = WAIT_TIME + MAX_FLY_TIME + CRASH_SHOW_TIME;
+<div class="history">
+  <span>5.86x</span><span>1.79x</span><span>3.45x</span><span>1.83x</span><span>2.01x</span><span>5.39x</span>
+</div>
 
-const multiplierEl = document.getElementById('multiplier');
-const statusEl = document.getElementById('status');
-const betInput = document.getElementById('bet-amount');
-const betInput2 = document.getElementById('bet-amount2');
-const betBtn = document.getElementById('bet-btn');
-const betBtn2 = document.getElementById('bet-btn2');
+<div class="game-box">
+  <div id="multiplier">1.00x</div>
+  <div id="status">Flying...</div>
+</div>
 
-function getRoundId() { return Math.floor(Date.now() / CYCLE); }
+<div class="bet-panel">
+  <div class="bet-left">
+    <div class="bet-amount-row">
+      <button onclick="changeBet(-10)">-</button>
+      <input type="number" id="bet-amount" value="10.00" />
+      <button onclick="changeBet(10)">+</button>
+    </div>
+    <div class="quick">
+      <button onclick="setBet(100)">100</button>
+      <button onclick="setBet(250)">250</button>
+      <button onclick="setBet(1000)">1,000</button>
+      <button onclick="setBet(25000)">25,000</button>
+    </div>
+  </div>
+  <button id="bet-btn" class="bet-btn">Bet<br><small>10.00 KES</small></button>
+</div>
 
-function generateCrashPointForRound(roundId) {
-  let x = roundId;
-  x = (x ^ 61) ^ (x >> 16);
-  x = x + (x << 3);
-  x = x ^ (x >> 4);
-  x = x * 0x27d4eb2d;
-  x = x ^ (x >> 15);
-  let rand = (x >>> 0) / 4294967295;
-  if (rand < 0.30) return 1.10 + rand * 2;
-  if (rand < 0.70) return 2 + rand * 3;
-  return 3 + rand * 7;
-}
+<div class="bet-panel">
+  <div class="bet-left">
+    <div class="bet-amount-row">
+      <button onclick="changeBet2(-10)">-</button>
+      <input type="number" id="bet-amount2" value="10.00" />
+      <button onclick="changeBet2(10)">+</button>
+    </div>
+    <div class="quick">
+      <button onclick="setBet2(100)">100</button>
+      <button onclick="setBet2(250)">250</button>
+      <button onclick="setBet2(1000)">1,000</button>
+      <button onclick="setBet2(25000)">25,000</button>
+    </div>
+  </div>
+  <button id="bet-btn2" class="bet-btn">Bet<br><small>10.00 KES</small></button>
+</div>
 
-function syncLoop() {
-  const now = Date.now();
-  const roundId = getRoundId();
-  const timeInRound = now % CYCLE;
+<div style="height:70px;"></div>
 
-  if (roundId !== currentRoundId) {
-    currentRoundId = roundId;
-    crashPoint = generateCrashPointForRound(roundId);
-    hasCashedOut = false;
-    isFlying = false;
-    myBetPlaced = false;
-    myBet2Placed = false;
+<div class="bottom">
+  <button class="btn-deposit">+ Deposit</button>
+  <button class="btn-withdraw">Withdraw</button>
+</div>
+
+<div id="balance" style="display:none;">1000</div>
+
+<div id="modal" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.8); z-index:999; align-items:center; justify-content:center;">
+  <div style="background:#1a1a1a; width:90%; max-width:350px; border-radius:15px; padding:20px;">
+    <h3 id="modal-title" style="margin-bottom:15px;">Login</h3>
+    <input id="modal-phone" type="tel" placeholder="Phone: 07XX XXX XXX" style="width:100%; background:#0f0f0f; border:1px solid #333; color:#fff; padding:12px; border-radius:10px; margin-bottom:10px;" />
+    <input id="modal-amount" type="number" placeholder="Amount" style="width:100%; background:#0f0f0f; border:1px solid #333; color:#fff; padding:12px; border-radius:10px; margin-bottom:10px; display:none;" />
+    <input id="modal-pass" type="password" placeholder="Password" style="width:100%; background:#0f0f0f; border:1px solid #333; color:#fff; padding:12px; border-radius:10px; margin-bottom:15px;" />
+    <button onclick="submitModal()" style="width:100%; background:#00c853; border:none; color:#fff; padding:14px; border-radius:10px; font-weight:bold;">Confirm</button>
+    <button onclick="closeModal()" style="width:100%; background:#333; border:none; color:#fff; padding:12px; border-radius:10px; margin-top:8px;">Cancel</button>
+  </div>
+</div>
+
+<div id="sideMenu" style="display:none; position:fixed; top:0; right:0; bottom:0; width:75%; max-width:280px; background:#1a1a1a; z-index:1000; padding:20px;">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+    <b style="font-size:18px;">Aviator KE</b>
+    <button onclick="closeMenu()" style="background:#333; border:none; color:#fff; width:35px; height:35px; border-radius:50%; font-size:18px;">✕</button>
+  </div>
+  <div onclick="openModal('deposit'); closeMenu();" style="background:#0f0f0f; padding:14px; border-radius:10px; margin-bottom:10px; cursor:pointer;">💰 Deposit</div>
+  <div onclick="openModal('withdraw'); closeMenu();" style="background:#0f0f0f; padding:14px; border-radius:10px; margin-bottom:10px; cursor:pointer;">💸 Withdraw</div>
+  <div onclick="alert('History: 5.86x, 1.79x, 3.45x'); closeMenu();" style="background:#0f0f0f; padding:14px; border-radius:10px; margin-bottom:10px; cursor:pointer;">📜 My History</div>
+  <div onclick="alert('Balance: 1000 KES'); closeMenu();" style="background:#0f0f0f; padding:14px; border-radius:10px; margin-bottom:10px; cursor:pointer;">👛 My Balance</div>
+  <div onclick="alert('Msaada: WhatsApp 0700 000 000'); closeMenu();" style="background:#0f0f0f; padding:14px; border-radius:10px; margin-bottom:10px; cursor:pointer;">📞 Help / Support</div>
+  <div onclick="alert('Ume-logout'); closeMenu();" style="background:#ff4444; padding:14px; border-radius:10px; margin-top:20px; text-align:center; font-weight:bold; cursor:pointer;">Logout</div>
+</div>
+<div id="menuOverlay" onclick="closeMenu()" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.6); z-index:999;"></div>
+
+<script src="game.js"></script>
+<script>
+  function changeBet(v){ let el=document.getElementById('bet-amount'); el.value=(parseFloat(el.value)||0)+v; }
+  function setBet(v){ document.getElementById('bet-amount').value=v; }
+  function changeBet2(v){ let el=document.getElementById('bet-amount2'); el.value=(parseFloat(el.value)||0)+v; }
+  function setBet2(v){ document.getElementById('bet-amount2').value=v; }
+  let modalType = 'login';
+  function openModal(type){
+    modalType = type;
+    document.getElementById('modal').style.display = 'flex';
+    const title = document.getElementById('modal-title');
+    const amt = document.getElementById('modal-amount');
+    const pass = document.getElementById('modal-pass');
+    const phone = document.getElementById('modal-phone');
+    if(type === 'login'){ title.textContent = 'Login'; amt.style.display='none'; pass.style.display='block'; phone.placeholder='Phone: 07XX XXX XXX'; }
+    if(type === 'signup'){ title.textContent = 'Sign Up'; amt.style.display='none'; pass.style.display='block'; phone.placeholder='Phone: 07XX XXX XXX'; }
+    if(type === 'deposit'){ title.textContent = 'Deposit - Min 400'; amt.style.display='block'; amt.placeholder='Amount - Min 400'; pass.style.display='none'; phone.placeholder='M-Pesa Number'; }
+    if(type === 'withdraw'){ title.textContent = 'Withdraw - Min 500'; amt.style.display='block'; amt.placeholder='Amount - Min 500'; pass.style.display='none'; phone.placeholder='M-Pesa Number'; }
   }
-
-  // WAITING - 5 sec
-  if (timeInRound < WAIT_TIME) {
-    isFlying = false;
-    multiplier = 1.00;
-    if (multiplierEl) multiplierEl.textContent = '1.00x';
-    if (statusEl) statusEl.textContent = 'Next Round in ' + Math.ceil((WAIT_TIME - timeInRound)/1000) + 's...';
-    if (betBtn) { betBtn.disabled = false; betBtn.innerHTML = 'Bet<br><small>' + (betInput ? betInput.value : '10.00') + ' KES</small>'; betBtn.style.background = '#00c853'; }
-    if (betBtn2) { betBtn2.disabled = false; betBtn2.innerHTML = 'Bet<br><small>' + (betInput2 ? betInput2.value : '10.00') + ' KES</small>'; betBtn2.style.background = '#00c853'; }
-    return;
-  }
-
-  // FLYING
-  const flyTime = (timeInRound - WAIT_TIME) / 1000;
-  const crashTime = (crashPoint - 1) / 0.35;
-
-  if (flyTime < crashTime) {
-    isFlying = true;
-    multiplier = 1 + flyTime * 0.35;
-    multiplier = Math.round(multiplier * 100) / 100;
-    if (multiplierEl) multiplierEl.textContent = multiplier.toFixed(2) + 'x';
-    if (statusEl) statusEl.textContent = 'Flying...';
-    if (myBetPlaced && betBtn) {
-      betBtn.disabled = false;
-      betBtn.innerHTML = 'Cashout<br><small>' + Math.floor(betAmount * multiplier) + ' KES</small>';
-      betBtn.style.background = '#ff9800';
+  function closeModal(){ document.getElementById('modal').style.display='none'; }
+  function submitModal(){
+    const phone = document.getElementById('modal-phone').value;
+    const amt = document.getElementById('modal-amount').value;
+    const pass = document.getElementById('modal-pass').value;
+    if(modalType==='login' || modalType==='signup'){
+      if(!phone || !pass){ alert('Jaza phone na password'); return; }
+      alert(modalType==='login' ? 'Ume-login! Karibu' : 'Account imetengenezwa! Karibu');
+      closeModal();
     }
-    if (myBet2Placed && betBtn2) {
-      betBtn2.disabled = false;
-      betBtn2.innerHTML = 'Cashout<br><small>' + Math.floor(betAmount2 * multiplier) + ' KES</small>';
-      betBtn2.style.background = '#ff9800';
+    if(modalType==='deposit'){
+      if(!amt || amt < 400){ alert('Min Deposit ni 400'); return; }
+      alert('Tuma ' + amt + ' kwa Till Number. Utapewa SMS kuthibitisha.');
+      closeModal();
     }
-    return;
+    if(modalType==='withdraw'){
+      if(!amt || amt < 500){ alert('Min Withdraw ni 500'); return; }
+      alert('Withdraw ya ' + amt + ' inachakatwa. Utapokea M-Pesa.');
+      closeModal();
+    }
   }
-
-  // CRASHED - ikae hapo 3 sec
-  isFlying = false;
-  multiplier = crashPoint;
-  if (multiplierEl) multiplierEl.textContent = crashPoint.toFixed(2) + 'x';
-  if (statusEl) statusEl.textContent = 'CRASHED @ ' + crashPoint.toFixed(2) + 'x';
-  if (betBtn) { betBtn.disabled = true; betBtn.innerHTML = 'Crashed'; betBtn.style.background = '#555'; }
-  if (betBtn2) { betBtn2.disabled = true; betBtn2.innerHTML = 'Crashed'; betBtn2.style.background = '#555'; }
-  myBetPlaced = false;
-  myBet2Placed = false;
-}
-
-function handleBet1() {
-  if (isFlying && myBetPlaced) {
-    const win = Math.floor(betAmount * multiplier);
-    balance += win;
-    alert('Cashout ' + multiplier.toFixed(2) + 'x - Ushindi ' + win + ' KES');
-    myBetPlaced = false;
-    betBtn.innerHTML = 'Bet<br><small>' + betAmount + ' KES</small>';
-    betBtn.style.background = '#00c853';
-    return;
-  }
-  betAmount = parseFloat(betInput.value) || 10;
-  if (betAmount < 10) { alert('Min ni 10'); return; }
-  if (betAmount > balance) { alert('Balance haitoshi'); return; }
-  balance -= betAmount;
-  myBetPlaced = true;
-  betBtn.innerHTML = 'Waiting...<br><small>' + betAmount + ' KES</small>';
-  betBtn.style.background = '#ff9800';
-  betBtn.disabled = false;
-}
-
-function handleBet2() {
-  if (isFlying && myBet2Placed) {
-    const win = Math.floor(betAmount2 * multiplier);
-    balance += win;
-    alert('Cashout ' + multiplier.toFixed(2) + 'x - Ushindi ' + win + ' KES');
-    myBet2Placed = false;
-    betBtn2.innerHTML = 'Bet<br><small>' + betAmount2 + ' KES</small>';
-    betBtn2.style.background = '#00c853';
-    return;
-  }
-  betAmount2 = parseFloat(betInput2.value) || 10;
-  if (betAmount2 < 10) { alert('Min ni 10'); return; }
-  if (betAmount2 > balance) { alert('Balance haitoshi'); return; }
-  balance -= betAmount2;
-  myBet2Placed = true;
-  betBtn2.innerHTML = 'Waiting...<br><small>' + betAmount2 + ' KES</small>';
-  betBtn2.style.background = '#ff9800';
-  betBtn2.disabled = false;
-}
-
-if (betBtn) betBtn.addEventListener('click', handleBet1);
-if (betBtn2) betBtn2.addEventListener('click', handleBet2);
-setInterval(syncLoop, 50);
+  function openMenu(){ document.getElementById('sideMenu').style.display='block'; document.getElementById('menuOverlay').style.display='block'; }
+  function closeMenu(){ document.getElementById('sideMenu').style.display='none'; document.getElementById('menuOverlay').style.display='none'; }
+  document.addEventListener('DOMContentLoaded', () => {
+    const loginBtn = document.querySelector('.btn-login');
+    const signupBtn = document.querySelector('.btn-signup');
+    const depBtn = document.querySelector('.btn-deposit');
+    const withBtn = document.querySelector('.btn-withdraw');
+    const menuBtn = document.querySelector('.menu');
+    if(loginBtn) loginBtn.onclick = () => openModal('login');
+    if(signupBtn) signupBtn.onclick = () => openModal('signup');
+    if(depBtn) depBtn.onclick = () => openModal('deposit');
+    if(withBtn) withBtn.onclick = () => openModal('withdraw');
+    if(menuBtn) menuBtn.onclick = openMenu;
+  });
+</script>
+</body>
+  </html>
