@@ -1,57 +1,56 @@
-// api/collect.js - OptimaPayBridge V4 - FIX double /api/v2 + headers
 export default async function handler(req, res) {
-  if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
-  const { phone, amount } = req.body;
-  if (!phone || !amount) return res.status(400).json({ error: 'phone + amount required' });
-  if (amount < 500) return res.status(400).json({ error: 'Minimum ni 500 KES' });
-
-  const KEY = process.env.OPTIMA_API_KEY;
-  const SECRET = process.env.OPTIMA_API_SECRET;
-  const ACCOUNT_ID = process.env.OPTIMAPAY_ACCOUNT_ID;
-  let BASE = (process.env.OPTIMA_BASE_URL || 'https://global.optimapaybridge.co.ke/api/v2').replace(/\/$/, '');
-
-  if (!KEY || !SECRET) {
-    return res.status(500).json({ error: 'API Keys hazijawekwa kwenye Vercel. Weka OPTIMA_API_KEY na OPTIMA_API_SECRET kisha Redeploy.' });
-  }
-
-  let msisdn = phone.replace(/[^0-9]/g, '');
-  if (msisdn.startsWith('0')) msisdn = '254' + msisdn.slice(1);
-  const reference = 'AV-' + Date.now();
-
-  // FIX: kama BASE tayari ina /api/v2, usiiongeze tena
-  const url = BASE.endsWith('/api/v2') ? `${BASE}/collecto/initiate` : `${BASE}/api/v2/collecto/initiate`;
-
-  const payload = {
-    phone: msisdn,
-    amount: Number(amount),
-    reference: reference,
-    description: 'Aviator Deposit',
-    callback_url: 'https://aviator-pro-henna.vercel.app/api/callback'
-  };
-  if (ACCOUNT_ID) payload.account_id = ACCOUNT_ID;
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  if (req.method === 'OPTIONS') return res.status(200).end();
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
   try {
-    const r = await fetch(url, {
+    let { phone, amount } = req.body || {};
+    if (!phone || !amount) return res.status(400).json({ error: 'Phone na amount zinahitajika' });
+
+    // Normalise phone: 071... -> 25471...
+    phone = String(phone).replace(/\s+/g, '');
+    if (phone.startsWith('0')) phone = '254' + phone.slice(1);
+    if (phone.startsWith('+')) phone = phone.slice(1);
+    amount = Math.round(Number(amount));
+    if (amount < 1) return res.status(400).json({ error: 'Amount lazima iwe > 0' });
+
+    const token = process.env.PAYHERO_BASIC_TOKEN;
+    const channelId = process.env.PAYHERO_CHANNEL_ID;
+    if (!token || !channelId) return res.status(500).json({ error: 'PayHero credentials hazijawekwa Vercel. Weka PAYHERO_BASIC_TOKEN na PAYHERO_CHANNEL_ID' });
+
+    const external_reference = 'AVI-' + Date.now();
+
+    const phRes = await fetch('https://backend.payhero.co.ke/api/v2/payments', {
       method: 'POST',
       headers: {
+        'Authorization': 'Basic ' + token,
         'Content-Type': 'application/json',
-        'X-API-KEY': KEY,
-        'X-API-SECRET': SECRET
       },
-      body: JSON.stringify(payload)
+      body: JSON.stringify({
+        amount: amount,
+        phone_number: phone,
+        channel_id: Number(channelId),
+        provider: 'm-pesa',
+        external_reference: external_reference,
+        callback_url: 'https://aviator-pro-henna.vercel.app/api/payhero-callback'
+      }),
     });
-    const text = await r.text();
-    // Kama Optima imerudisha HTML (error page), usiionyeshe kwa user, tuma message safi
-    if (text.trim().startsWith('<')) {
-      console.log('OPTIMA HTML ERROR:', r.status, text.slice(0, 500));
-      return res.status(r.status).json({ error: `OptimaPay imerudisha error ${r.status}. Endpoint au account haija-activate. Check dashboard yako kama KYC ni Active.` });
-    }
-    let data;
+
+    const text = await phRes.text();
+    let data = {};
     try { data = JSON.parse(text); } catch { data = { raw: text }; }
-    console.log('OPTIMA:', r.status, text);
-    if (!r.ok) return res.status(r.status).json({ error: data.message || data.error || 'OptimaPay imekataa request', optima: data });
-    return res.status(200).json({ ...data, reference });
+    console.log('PAYHERO:', phRes.status, text.slice(0, 500));
+
+    if (!phRes.ok) {
+      return res.status(phRes.status).json({ error: data.message || data.error || ('PayHero error ' + phRes.status), payhero: data });
+    }
+
+    return res.status(200).json({ success: true, message: 'STK Push imetumwa', reference: external_reference, payhero: data });
+
   } catch (e) {
-    return res.status(500).json({ error: 'Trigger request failed: ' + e.message });
+    console.error('COLLECT ERROR:', e);
+    return res.status(500).json({ error: e.message });
   }
 }
