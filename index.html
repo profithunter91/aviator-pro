@@ -38,5 +38,19 @@ body{background:#0b0b12;color:#fff}
 <div id="profile" class="modal"><div class="box"><h3>My Profile</h3><p>Phone: <b id="p-phone"></b></p><p>Balance: <b id="p-bal"></b></p><button onclick="closeM('profile')" style="background:#555">Close</button></div></div>
 <div id="history" class="modal"><div class="box"><h3>Bet History</h3><div id="h-list">No bets yet</div><button onclick="closeM('history')" style="background:#555">Close</button></div></div>
 <div id="admin" class="modal"><div class="box"><h3>Admin Panel</h3><input id="admin-pass" type="password" placeholder="Admin Password"><button onclick="loadAdmin()">Login Admin</button><div id="admin-body" style="display:none"><p>Total Deposits: <b id="a-total">0</b> KES</p><p>Total Users: <b id="a-users">0</b></p><div style="margin-top:10px;background:#0b0b12;padding:10px;border-radius:8px"><b>🔮 PREDICTOR - Next 4 (Admin Only)</b><div id="pred" style="display:flex;gap:8px;margin-top:6px"></div></div><input id="credit-phone" placeholder="User phone 254..."><input id="credit-amt" type="number" placeholder="Amount to credit"><button onclick="creditUser()">Credit User</button><div id="userList"></div></div><button onclick="closeM('admin')" style="background:#555">Close</button></div></div>
-<script src="game.js"></script>
+<script src="game.js"></script> <script>
+async function doDeposit(){
+  alert('Inatuma STK...');
+  const ph=document.getElementById('dep-phone').value.trim();
+  const amt=Number(document.getElementById('dep-amt').value);
+  if(!ph.startsWith('254')){alert('Weka 254...');return}
+  try{
+    const r=await fetch('/api/payhero',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:ph,amount:amt})});
+    const d=await r.json();
+    alert('PayHero: '+JSON.stringify(d).slice(0,300));
+    if(r.ok){alert('STK imetumwa kwa '+ph+' - Weka PIN');}
+  }catch(e){alert('Hitilafu: '+e.message)}
+}
+window.doDeposit=doDeposit;
+</script> 
 </body></html>
