@@ -4,8 +4,7 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#0b0b12;color:#fff}
 .top{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#12121c}
-.logo{color:#ff2d55;font-weight:900;font-size:20px}
-.logo span{color:#fff}
+.logo{color:#ff2d55;font-weight:900;font-size:20px}.logo span{color:#fff}
 .right{display:flex;gap:8px;align-items:center}
 .bal{background:#1e1e2e;padding:7px 12px;border-radius:20px;font-weight:bold;color:#00e676}
 .btn{border:none;padding:9px 16px;border-radius:8px;font-weight:bold;cursor:pointer;color:#fff}
@@ -13,16 +12,13 @@ body{background:#0b0b12;color:#fff}
 .dots{font-size:22px;cursor:pointer;padding:0 6px;position:relative}
 .dots-menu{display:none;position:absolute;right:10px;top:48px;background:#1e1e2e;border-radius:10px;width:180px;z-index:50;overflow:hidden}
 .dots-menu div{padding:12px;border-bottom:1px solid #333;cursor:pointer}
-.dots-menu div:hover{background:#2a2a3a}
 .hist{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:#12121c}
 .hist span{background:#1e1e2e;padding:5px 10px;border-radius:15px;font-size:12px;color:#ff6d00}
 .game{position:relative;height:300px;background:radial-gradient(circle at 20% 80%,#2b0a12,#0b0b12);margin:10px;border-radius:12px;overflow:hidden}
 #curve{position:absolute;left:0;bottom:0;width:100%;height:100%}
 #plane{position:absolute;font-size:38px;transition:all .08s linear;z-index:2}
-#mult{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);font-size:56px;font-weight:900;color:#fff;text-shadow:0 0 20px #ff2d55;z-index:3}
+#mult{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);font-size:56px;font-weight:900;color:#fff;z-index:3}
 #status{text-align:center;font-size:13px;color:#aaa;padding:4px}
-.predictor{background:#12121c;margin:0 10px;padding:10px;border-radius:10px}
-.predictor b{color:#00e676}.pred{display:flex;gap:8px;margin-top:6px}.pred span{background:#1e1e2e;padding:8px 12px;border-radius:8px;color:#ffeb3b;font-weight:bold}
 .bets{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
 .card{background:#12121c;padding:12px;border-radius:12px}
 .card input{width:100%;padding:11px;border-radius:8px;border:1px solid #333;background:#0b0b12;color:#fff;margin:8px 0}
@@ -35,14 +31,12 @@ body{background:#0b0b12;color:#fff}
 <div class="hist" id="historyBar"></div>
 <div class="game"><canvas id="curve"></canvas><div id="plane">✈️</div><div id="mult">1.00x</div></div>
 <div id="status">Waiting for next round...</div>
-
 <div class="bets"><div class="card"><label>Bet 1</label><input id="bet-amount" type="number" value="10"><button id="bet-btn">Bet<br><small>10 KES</small></button></div><div class="card"><label>Bet 2</label><input id="bet-amount2" type="number" value="10"><button id="bet-btn2">Bet<br><small>10 KES</small></button></div></div>
-
-<div id="auth" class="modal open"><div class="box"><h3>Welcome to Aviator KE</h3><input id="su-phone" placeholder="Phone 254..."><input id="su-pass" type="password" placeholder="Password"><button onclick="signup()">Sign Up / Login</button><small style="color:#888">No verification needed - Just number + password</small></div></div>
-<div id="dep" class="modal"><div class="box"><h3>Deposit - M-Pesa</h3><input id="dep-phone" placeholder="254..."><input id="dep-amt" type="number" value="100"><button onclick="doDeposit()">Deposit - STK Push</button><button onclick="closeM('dep')" style="background:#555">Cancel</button></div></div>
-<div id="with" class="modal"><div class="box"><h3>Withdraw</h3><input id="with-phone" placeholder="254..."><input id="with-amt" type="number" placeholder="Amount"><button onclick="alert('Withdraw request sent - Admin will approve')">Request Withdraw</button><button onclick="closeM('with')" style="background:#555">Cancel</button></div></div>
+<div id="auth" class="modal open"><div class="box"><h3>Welcome to Aviator KE</h3><input id="su-phone" placeholder="Phone 254..."><input id="su-pass" type="password" placeholder="Password"><button onclick="signup()">Sign Up / Login</button><small style="color:#888">No verification needed</small></div></div>
+<div id="dep" class="modal"><div class="box"><h3>Deposit - M-Pesa</h3><input id="dep-phone" placeholder="254..."><input id="dep-amt" type="number" value="100"><button id="dep-btn" onclick="doDeposit()">Deposit - STK Push</button><button onclick="closeM('dep')" style="background:#555">Cancel</button></div></div>
+<div id="with" class="modal"><div class="box"><h3>Withdraw</h3><input id="with-phone" placeholder="254..."><input id="with-amt" type="number" placeholder="Amount"><button onclick="alert('Withdraw request sent')">Request Withdraw</button><button onclick="closeM('with')" style="background:#555">Cancel</button></div></div>
 <div id="profile" class="modal"><div class="box"><h3>My Profile</h3><p>Phone: <b id="p-phone"></b></p><p>Balance: <b id="p-bal"></b></p><button onclick="closeM('profile')" style="background:#555">Close</button></div></div>
-<div id="history" class="modal"><div class="box"><h3>Bet History</h3><div id="h-list">No bets yet</div><button onclick="closeM('history')" style="background:#555">Close</button></div></div> <div><b>🔮 PREDICTOR - Next 4 (Admin Only)</b><div id="pred"></div></div>
-<div id="admin" class="modal"><div class="box"><h3>Admin Panel</h3><input id="admin-pass" type="password" placeholder="Admin Password"><button onclick="loadAdmin()">Login Admin</button><div id="admin-body" style="display:none"><p>Total Deposits: <b id="a-total">0</b> KES</p><p>Total Users: <b id="a-users">0</b></p><input id="credit-phone" placeholder="User phone 254..."><input id="credit-amt" type="number" placeholder="Amount to credit"><button onclick="creditUser()">Credit User</button><div id="userList"></div></div><button onclick="closeM('admin')" style="background:#555">Close</button></div></div>
+<div id="history" class="modal"><div class="box"><h3>Bet History</h3><div id="h-list">No bets yet</div><button onclick="closeM('history')" style="background:#555">Close</button></div></div>
+<div id="admin" class="modal"><div class="box"><h3>Admin Panel</h3><input id="admin-pass" type="password" placeholder="Admin Password"><button onclick="loadAdmin()">Login Admin</button><div id="admin-body" style="display:none"><p>Total Deposits: <b id="a-total">0</b> KES</p><p>Total Users: <b id="a-users">0</b></p><div style="margin-top:10px;background:#0b0b12;padding:10px;border-radius:8px"><b>🔮 PREDICTOR - Next 4 (Admin Only)</b><div id="pred" style="display:flex;gap:8px;margin-top:6px"></div></div><input id="credit-phone" placeholder="User phone 254..."><input id="credit-amt" type="number" placeholder="Amount to credit"><button onclick="creditUser()">Credit User</button><div id="userList"></div></div><button onclick="closeM('admin')" style="background:#555">Close</button></div></div>
 <script src="game.js"></script>
 </body></html>
