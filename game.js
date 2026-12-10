@@ -47,7 +47,9 @@ async function syncLoop() {
 
     if (flyTime < crashTime) {
       isFlying = true;
-      multiplier = 1 + flyTime * 0.35;
+      // Smooth - usiruke
+let target = 1 + flyTime * 0.35;
+multiplier = multiplier + (target - multiplier) * 0.3;
       multiplier = Math.round(multiplier * 100) / 100;
       if (multiplierEl) multiplierEl.textContent = multiplier.toFixed(2) + 'x';
       if (statusEl) statusEl.textContent = 'Flying...';
@@ -114,4 +116,4 @@ function handleBet2() {
 
 if (betBtn) betBtn.addEventListener('click', handleBet1);
 if (betBtn2) betBtn2.addEventListener('click', handleBet2);
-setInterval(syncLoop, 200);
+setInterval(syncLoop, 100);
