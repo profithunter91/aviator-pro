@@ -19,14 +19,12 @@ input{width:100%;padding:12px;border-radius:8px;border:1px solid #333;background
 .info{background:#fff3cd;padding:12px;border-radius:8px;font-size:14px;line-height:1.6}
 #app{display:none}
 #authScreen{max-width:400px;margin:30px auto;background:#1a1a2e;padding:20px;border-radius:15px;text-align:center}
-
-/* GAME - NDEGE INAYORUKA VIZURI */
 .game{position:relative;background:linear-gradient(180deg,#1a0033 0%,#2d0a4e 50%,#0f0f1a 100%);border-radius:15px;margin-top:12px;height:280px;overflow:hidden;border:1px solid #333}
-.game-bg{position:absolute;inset:0;background-image:radial-gradient(circle at 20% 30%, rgba(255,255,255,.15) 1px, transparent 1px),radial-gradient(circle at 70% 60%, rgba(255,255,255,.12) 1px, transparent 1px),radial-gradient(circle at 40% 80%, rgba(255,255,255,.1) 1px, transparent 1px);background-size:80px 80px,120px 120px,100px 100px}
+.game-bg{position:absolute;inset:0;background-image:radial-gradient(circle at 20% 30%, rgba(255,255,255,.15) 1px, transparent 1px),radial-gradient(circle at 70% 60%, rgba(255,255,255,.12) 1px, transparent 1px);background-size:80px 80px,120px 120px}
 #multiplier{position:absolute;top:35%;left:50%;transform:translate(-50%,-50%);font-size:68px;font-weight:900;color:#fff;text-shadow:0 0 20px #ff1744;z-index:5}
 #status{position:absolute;top:10px;left:12px;font-size:13px;color:#ddd;z-index:5}
 #crashMsg{position:absolute;top:65%;left:50%;transform:translateX(-50%);z-index:6;width:100%;text-align:center}
-#plane{position:absolute;left:10px;bottom:20px;font-size:55px;z-index:4;transition:none;filter:drop-shadow(0 0 10px rgba(255,255,255,.5));transform:rotate(0deg)}
+#plane{position:absolute;left:10px;bottom:20px;font-size:55px;z-index:4;filter:drop-shadow(0 0 10px rgba(255,255,255,.5))}
 #trail{position:absolute;left:0;bottom:0;width:100%;height:100%;z-index:2}
 .cloud{position:absolute;font-size:22px;opacity:.35;animation:cloudMove 12s linear infinite}
 @keyframes cloudMove{from{left:100%}to{left:-20%}}
@@ -52,7 +50,6 @@ input{width:100%;padding:12px;border-radius:8px;border:1px solid #333;background
 </style>
 </head>
 <body>
-
 <div id="authScreen">
 <h1>✈️ AVIATOR TZ</h1><p style="color:#aaa">Unda Account kwanza ili ucheze</p>
 <div id="loginForm">
@@ -71,7 +68,6 @@ input{width:100%;padding:12px;border-radius:8px;border:1px solid #333;background
 <p id="auth-msg" style="color:#ff5252"></p>
 <p style="font-size:11px;color:#888">Min Deposit 10,000 TSh | Min Bet 15,000 TSh</p>
 </div>
-
 <div id="app">
 <div class="top"><div>✈️ <b>AVIATOR TZ</b><br><small id="userName"></small></div><div>Balance: <b id="balance">0 TSh</b><br><button class="btn-red" style="padding:5px;font-size:11px" onclick="logout()">TOKA</button></div></div>
 <div style="display:flex;gap:8px;margin-top:10px">
@@ -79,8 +75,6 @@ input{width:100%;padding:12px;border-radius:8px;border:1px solid #333;background
 <button class="btn-yellow" onclick="openModal('with')">TOA PESA</button>
 <button class="btn-blue" onclick="openModal('admin')">ADMIN</button>
 </div>
-
-<!-- GAME MPYA - NDEGE INAYORUKA -->
 <div class="game">
 <div class="game-bg"></div>
 <div class="cloud" style="top:20%">☁️</div>
@@ -92,7 +86,6 @@ input{width:100%;padding:12px;border-radius:8px;border:1px solid #333;background
 <div id="multiplier">1.00x</div>
 <div id="crashMsg"></div>
 </div>
-
 <div class="bet-panel">
 <div class="tabs"><div class="active">Bet</div><div>Auto</div></div>
 <div class="bet-row">
@@ -103,7 +96,6 @@ input{width:100%;padding:12px;border-radius:8px;border:1px solid #333;background
 <button class="bet-big" id="betBtn1" onclick="placeBet(1)">Bet<br><small id="betBtnAmt1">15,000 TSh</small></button>
 </div>
 </div>
-
 <div class="bet-panel">
 <div class="tabs"><div class="active">Bet</div><div>Auto</div></div>
 <div class="bet-row">
@@ -114,11 +106,9 @@ input{width:100%;padding:12px;border-radius:8px;border:1px solid #333;background
 <button class="bet-big" id="betBtn2" onclick="placeBet(2)">Bet<br><small id="betBtnAmt2">15,000 TSh</small></button>
 </div>
 </div>
-
 <div class="history-tabs"><div class="active">All Bets</div><div>Previous</div><div>Top</div></div>
 <div style="background:#1c1c26;border-radius:12px;padding:12px;margin-top:8px"><div id="hist"></div></div>
 </div>
-
 <div id="dep" class="modal"><div class="box">
 <h3>WEKA PESA - M-PESA TZ</h3>
 <div class="info">Tuma Pesa kwa:<br>Namba: <b>0691774435</b><br>Jina: <b>JESKA SAMWEL NYUMBA</b><br>Min Deposit: <b>10,000 TSh</b></div>
@@ -141,7 +131,6 @@ input{width:100%;padding:12px;border-radius:8px;border:1px solid #333;background
 <div id="adminList" style="display:none"></div>
 <button class="btn-red" onclick="closeModal('admin')">FUNGA</button>
 </div></div>
-
 <script>
 let users=JSON.parse(localStorage.getItem('tz_users')||'{}');
 let currentUser=localStorage.getItem('tz_current');
@@ -149,7 +138,6 @@ let balance=0, multiplier=1, playing=false, crashed=false, interval=null, crashP
 let histArr=JSON.parse(localStorage.getItem('tz_hist')||'[]');
 let bets={1:{amt:15000,active:false,bet:0},2:{amt:15000,active:false,bet:0}};
 let trailPoints=[];
-
 function showSignup(){document.getElementById('loginForm').style.display='none';document.getElementById('signupForm').style.display='block';}
 function showLogin(){document.getElementById('signupForm').style.display='none';document.getElementById('loginForm').style.display='block';}
 function signup(){let n=document.getElementById('su-name').value.trim(),p=document.getElementById('su-phone').value.trim(),pw=document.getElementById('su-pass').value.trim();if(!n||!p||!pw){document.getElementById('auth-msg').innerText='Jaza zote';return;}if(users[p]){document.getElementById('auth-msg').innerText='Namba imeshatumika';return;}users[p]={name:n,phone:p,pass:pw,balance:0};localStorage.setItem('tz_users',JSON.stringify(users));currentUser=p;localStorage.setItem('tz_current',p);enterApp();}
@@ -176,29 +164,24 @@ function startRound(){
   document.getElementById('trailPath').setAttribute('d','');
   document.getElementById('plane').innerText='✈️';
   document.getElementById('plane').style.opacity='1';
-  crashPoint=Math.max(1.1,(1/Math.random()*1.4+1)); if(Math.random()<0.15) crashPoint=1+Math.random()*0.5;
+  crashPoint=Math.max(1.2,(1/Math.random()*2+1)); if(Math.random()<0.12) crashPoint=1+Math.random()*0.4;
   document.getElementById('crashMsg').innerText=''; document.getElementById('status').innerText="Ndege inapaa...";
   clearInterval(interval);
   let t=0;
   interval=setInterval(()=>{
-    t+=0.12;
-    multiplier+=0.04+multiplier*0.018;
+    t+=0.05;
+    multiplier+=0.012+multiplier*0.006;
     document.getElementById('multiplier').innerText=multiplier.toFixed(2)+'x';
     document.getElementById('multiplier').style.color=multiplier<2?'#fff':multiplier<5?'#ffd700':'#00e676';
-    // NDEGE INAENDA KWA CURVE - x inaenda mbele, y inapanda juu kwa kasi
-    let x = Math.min(t*28, 360);
-    let y = Math.min(Math.pow(t,1.7)*6, 210);
+    let x = Math.min(t*18, 340);
+    let y = Math.min(Math.pow(t,1.5)*3.5, 200);
     let plane=document.getElementById('plane');
     plane.style.left = (10+x)+'px';
     plane.style.bottom = (20+y)+'px';
-    plane.style.transform = `rotate(${Math.min(t*3,25)}deg) scale(${1+multiplier*0.02})`;
-    // TRAIL - mstari mwekundu nyuma ya ndege
+    plane.style.transform = `rotate(${Math.min(t*2,20)}deg) scale(1)`;
     let svgX = 10+x+25, svgY = 280-(20+y+30);
     trailPoints.push(`${svgX},${svgY}`);
-    if(trailPoints.length>2){
-      let d='M '+trailPoints.join(' L ');
-      document.getElementById('trailPath').setAttribute('d',d);
-    }
+    if(trailPoints.length>2){ let d='M '+trailPoints.join(' L '); document.getElementById('trailPath').setAttribute('d',d); }
     [1,2].forEach(n=>{ if(bets[n].active){ document.getElementById('betBtn'+n).innerHTML='CASH OUT<br><small>'+Math.floor(bets[n].bet*multiplier).toLocaleString()+' TSh</small>'; }});
     if(multiplier>=crashPoint){
       clearInterval(interval); crashed=true; playing=false;
@@ -215,4 +198,4 @@ if(currentUser && users[currentUser]){enterApp();} else {document.getElementById
 updateUI();
 </script>
 </body>
-</html>
+  </html>
