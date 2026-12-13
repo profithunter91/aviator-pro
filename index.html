@@ -6,37 +6,68 @@
 <title>Aviator TZ</title>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#0f0f1a;color:#fff;padding:10px}
+body{margin:0;background:#0b0b12;color:#fff;padding:10px}
 .top{display:flex;justify-content:space-between;align-items:center;background:#1a1a2e;padding:12px;border-radius:10px}
-.top b{color:#ffd700;font-size:18px}
-button{border:none;padding:12px;border-radius:8px;font-weight:bold;cursor:pointer;width:100%;margin-top:8px}
-.btn-green{background:#00c853;color:#fff}
-.btn-red{background:#e53935;color:#fff}
-.btn-yellow{background:#ffab00;color:#000}
-.btn-blue{background:#1e88e5;color:#fff}
-.game{background:#1a1a2e;border-radius:15px;padding:20px;text-align:center;margin-top:12px;min-height:260px;position:relative;overflow:hidden}
-#multiplier{font-size:70px;font-weight:900;color:#ff1744;margin:20px 0}
-#plane{font-size:60px;transition:all .2s}
-#status{color:#aaa;margin:10px}
-.betbox{background:#1a1a2e;padding:15px;border-radius:12px;margin-top:12px}
-input{width:100%;padding:12px;border-radius:8px;border:1px solid #333;background:#0f0f1a;color:#fff;margin-top:8px;font-size:16px}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99;align-items:center;justify-content:center;padding:15px}
+.top b{color:#ffd700}
+button{border:none;padding:12px;border-radius:10px;font-weight:bold;cursor:pointer;width:100%;margin-top:8px}
+.btn-green{background:#00c853;color:#fff}.btn-red{background:#e53935;color:#fff}.btn-yellow{background:#ffab00;color:#000}.btn-blue{background:#1e88e5;color:#fff}
+.game{background:#1a1a2e;border-radius:15px;padding:20px;text-align:center;margin-top:12px;min-height:230px}
+#multiplier{font-size:65px;font-weight:900;color:#ff1744}
+#plane{font-size:55px}
+input{width:100%;padding:12px;border-radius:8px;border:1px solid #333;background:#0f0f1a;color:#fff;margin-top:8px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:99;align-items:center;justify-content:center;padding:15px}
 .modal.open{display:flex}
-.box{background:#fff;color:#000;padding:20px;border-radius:12px;width:100%;max-width:400px;max-height:90vh;overflow:auto}
-.box h3{text-align:center;margin-top:0}
-.box input{background:#f1f1f1;color:#000;border:1px solid #ccc}
+.box{background:#fff;color:#000;padding:20px;border-radius:12px;width:100%;max-width:400px;max-height:92vh;overflow:auto}
+.box input{background:#f1f1f1;color:#000}
 .info{background:#fff3cd;padding:12px;border-radius:8px;font-size:14px;line-height:1.6}
-.history{background:#1a1a2e;padding:12px;border-radius:12px;margin-top:12px;font-size:13px}
-.tag{display:inline-block;background:#333;padding:5px 10px;border-radius:20px;margin:3px}
-.admin{background:#fff;color:#000;padding:12px;border-radius:10px;margin-top:8px}
+#app{display:none}
+#authScreen{max-width:400px;margin:30px auto;background:#1a1a2e;padding:20px;border-radius:15px;text-align:center}
+
+/* BET PANEL KAMA PICHA */
+.bet-panel{background:#1c1c26;border-radius:18px;padding:12px;margin-top:12px}
+.tabs{display:flex;background:#11111a;border-radius:20px;padding:4px;margin-bottom:12px}
+.tabs div{flex:1;text-align:center;padding:8px;border-radius:16px;color:#aaa;font-size:14px}
+.tabs div.active{background:#33333f;color:#fff}
+.bet-row{display:flex;gap:10px;align-items:center}
+.bet-left{flex:1}
+.amt-control{display:flex;align-items:center;gap:8px;justify-content:center;background:#11111a;padding:8px;border-radius:12px}
+.amt-control button{width:38px;height:38px;border-radius:50%;background:#2a2a35;color:#fff;font-size:20px;padding:0;margin:0}
+.amt-control b{font-size:20px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.quick button{background:#11111a;color:#aaa;padding:8px;border-radius:10px;margin:0;font-weight:normal}
+.bet-big{flex:1.2;background:#00c853;color:#fff;border-radius:14px;padding:18px 5px;font-size:20px;line-height:1.2;border:2px solid #7dff9a}
+.bet-big small{font-size:16px}
+.bet-big.cashed{background:#e53935;border-color:#ff8a80}
+.history-tabs{display:flex;background:#11111a;border-radius:20px;padding:4px;margin-top:12px}
+.history-tabs div{flex:1;text-align:center;padding:8px;border-radius:16px;color:#aaa;font-size:13px}
+.history-tabs div.active{background:#33333f;color:#fff}
+.tag{display:inline-block;background:#2a2a35;padding:6px 10px;border-radius:20px;margin:3px;font-size:13px}
+.admin{background:#eee;padding:12px;border-radius:10px;margin-top:8px;color:#000}
 </style>
 </head>
 <body>
 
-<div class="top">
-<div>✈️ <b>AVIATOR TZ</b></div>
-<div>Balance: <b id="balance">0 TSh</b></div>
+<div id="authScreen">
+<h1>✈️ AVIATOR TZ</h1><p style="color:#aaa">Unda Account kwanza ili ucheze</p>
+<div id="loginForm">
+<input id="login-phone" placeholder="Namba ya Simu - 069...">
+<input id="login-pass" type="password" placeholder="Password">
+<button class="btn-green" onclick="login()">INGIA</button>
+<p>Huna account? <a href="#" onclick="showSignup();return false" style="color:#ffd700">Jisajili Hapa</a></p>
 </div>
+<div id="signupForm" style="display:none">
+<input id="su-name" placeholder="Jina Kamili">
+<input id="su-phone" placeholder="Namba ya Simu - 069...">
+<input id="su-pass" type="password" placeholder="Weka Password">
+<button class="btn-green" onclick="signup()">UNDA ACCOUNT</button>
+<p>Una account? <a href="#" onclick="showLogin();return false" style="color:#ffd700">Ingia Hapa</a></p>
+</div>
+<p id="auth-msg" style="color:#ff5252"></p>
+<p style="font-size:11px;color:#888">Min Deposit 10,000 TSh | Min Bet 15,000 TSh</p>
+</div>
+
+<div id="app">
+<div class="top"><div>✈️ <b>AVIATOR TZ</b><br><small id="userName"></small></div><div>Balance: <b id="balance">0 TSh</b><br><button class="btn-red" style="padding:5px;font-size:11px" onclick="logout()">TOKA</button></div></div>
 
 <div style="display:flex;gap:8px;margin-top:10px">
 <button class="btn-green" onclick="openModal('dep')">WEKA PESA</button>
@@ -44,175 +75,141 @@ input{width:100%;padding:12px;border-radius:8px;border:1px solid #333;background
 <button class="btn-blue" onclick="openModal('admin')">ADMIN</button>
 </div>
 
-<div class="game">
-<div id="status">Subiri raundi ianze...</div>
-<div id="plane">✈️</div>
-<div id="multiplier">1.00x</div>
-<div id="crashMsg"></div>
+<div class="game"><div id="status">Subiri raundi...</div><div id="plane">✈️</div><div id="multiplier">1.00x</div><div id="crashMsg"></div></div>
+
+<!-- BET 1 - KAMA PICHA -->
+<div class="bet-panel">
+<div class="tabs"><div class="active">Bet</div><div>Auto</div></div>
+<div class="bet-row">
+<div class="bet-left">
+<div class="amt-control"><button onclick="changeBet(1,-5000)">−</button><b id="amt1">15,000</b><button onclick="changeBet(1,5000)">+</button></div>
+<div class="quick">
+<button onclick="setBet(1,15000)">15,000</button><button onclick="setBet(1,25000)">25,000</button>
+<button onclick="setBet(1,50000)">50,000</button><button onclick="setBet(1,100000)">100,000</button>
+</div>
+</div>
+<button class="bet-big" id="betBtn1" onclick="placeBet(1)">Bet<br><small id="betBtnAmt1">15,000 TSh</small></button>
+</div>
 </div>
 
-<div class="betbox">
-<label>Kiasi cha Bet - Min 15,000 TSh</label>
-<input id="bet-amount" type="number" value="15000" min="15000">
-<div style="display:flex;gap:8px">
-<button class="btn-green" id="betBtn" onclick="placeBet()">BET 15,000 TSh</button>
-<button class="btn-red" id="cashBtn" onclick="cashOut()" disabled>CASH OUT</button>
+<!-- BET 2 - KAMA PICHA -->
+<div class="bet-panel">
+<div class="tabs"><div class="active">Bet</div><div>Auto</div></div>
+<div class="bet-row">
+<div class="bet-left">
+<div class="amt-control"><button onclick="changeBet(2,-5000)">−</button><b id="amt2">15,000</b><button onclick="changeBet(2,5000)">+</button></div>
+<div class="quick">
+<button onclick="setBet(2,15000)">15,000</button><button onclick="setBet(2,25000)">25,000</button>
+<button onclick="setBet(2,50000)">50,000</button><button onclick="setBet(2,100000)">100,000</button>
 </div>
-<p style="font-size:12px;color:#aaa;text-align:center">Uki-cash out kabla ndege haijaanguka, unashinda Bet x Multiplier</p>
+</div>
+<button class="bet-big" id="betBtn2" onclick="placeBet(2)">Bet<br><small id="betBtnAmt2">15,000 TSh</small></button>
+</div>
 </div>
 
-<div class="history">
-<b>Historia ya Ndege:</b><br>
-<div id="hist"></div>
+<div class="history-tabs"><div class="active">All Bets</div><div>Previous</div><div>Top</div></div>
+<div style="background:#1c1c26;border-radius:12px;padding:12px;margin-top:8px"><div id="hist"></div><div id="allBets" style="font-size:12px;color:#aaa;margin-top:8px">Wachezaji wengine wanabet...</div></div>
 </div>
 
-<!-- DEPOSIT MODAL -->
 <div id="dep" class="modal"><div class="box">
 <h3>WEKA PESA - M-PESA TZ</h3>
-<div class="info">
-<b>Tuma Pesa kwa:</b><br>
-Namba: <b>0691774435</b><br>
-Jina: <b>JESKA SAMWEL NYUMBA</b><br>
-Min Deposit: <b>10,000 TSh</b><br><br>
-1. Tuma pesa kwa namba hapo juu<br>
-2. Weka Kiasi na M-Pesa Code hapa chini<br>
-3. Subiri Admin akuthibitishie
-</div>
+<div class="info">Tuma Pesa kwa:<br>Namba: <b>0691774435</b><br>Jina: <b>JESKA SAMWEL NYUMBA</b><br>Min Deposit: <b>10,000 TSh</b></div>
 <input id="dep-amount" type="number" placeholder="Kiasi - Min 10000">
-<input id="dep-code" type="text" placeholder="M-Pesa Code - mfano 9K123ABC">
+<input id="dep-code" type="text" placeholder="M-Pesa Code">
 <button class="btn-green" onclick="submitManualDeposit()">TUMA OMBI</button>
-<button class="btn-red" onclick="closeModal('dep')">FUNGA</button>
-<p id="dep-msg" style="color:green;text-align:center"></p>
+<button class="btn-red" onclick="closeModal('dep')">FUNGA</button><p id="dep-msg" style="color:green;text-align:center"></p>
 </div></div>
 
-<!-- WITHDRAW MODAL -->
 <div id="with" class="modal"><div class="box">
 <h3>TOA PESA</h3>
-<input id="with-amount" type="number" placeholder="Kiasi - Min 10000 TSh">
+<input id="with-amount" type="number" placeholder="Kiasi - Min 10000">
 <input id="with-phone" type="text" placeholder="Namba ya M-Pesa - 069...">
 <button class="btn-green" onclick="submitWithdraw()">TUMA OMBI LA KUTOA</button>
 <button class="btn-red" onclick="closeModal('with')">FUNGA</button>
-<p id="with-msg" style="color:green;text-align:center"></p>
 </div></div>
 
-<!-- ADMIN MODAL -->
 <div id="admin" class="modal"><div class="box">
-<h3>ADMIN - DEPOSIT REQUESTS</h3>
-<div id="adminList">Hakuna maombi bado</div>
+<h3>ADMIN - MAOMBI</h3>
+<input id="admin-pass" type="password" placeholder="Admin Password - 1234">
+<button class="btn-blue" onclick="checkAdmin()">FUNGUA ADMIN</button>
+<div id="adminList" style="display:none"></div>
 <button class="btn-red" onclick="closeModal('admin')">FUNGA</button>
 </div></div>
 
 <script>
-let balance = Number(localStorage.getItem('tz_balance')||0);
-let bet = 0, multiplier = 1, playing = false, crashed = false, interval = null, crashPoint = 0;
-let histArr = JSON.parse(localStorage.getItem('tz_hist')||'[]');
+let users=JSON.parse(localStorage.getItem('tz_users')||'{}');
+let currentUser=localStorage.getItem('tz_current');
+let balance=0, multiplier=1, playing=false, crashed=false, interval=null, crashPoint=0;
+let histArr=JSON.parse(localStorage.getItem('tz_hist')||'[]');
+let bets={1:{amt:15000,active:false,bet:0},2:{amt:15000,active:false,bet:0}};
 
-function updateUI(){
-  document.getElementById('balance').innerText = balance.toLocaleString() + ' TSh';
-  document.getElementById('betBtn').innerText = 'BET ' + (Number(document.getElementById('bet-amount').value)||15000).toLocaleString() + ' TSh';
-  document.getElementById('hist').innerHTML = histArr.slice(-10).map(h=>`<span class="tag" style="color:${h<2?'#ff5252':'#00e676'}">${h.toFixed(2)}x</span>`).join('');
-}
-function openModal(id){ document.getElementById(id).classList.add('open'); if(id==='admin') renderAdmin(); }
-function closeModal(id){ document.getElementById(id).classList.remove('open'); }
-function saveBal(){ localStorage.setItem('tz_balance', balance); updateUI(); }
+function showSignup(){document.getElementById('loginForm').style.display='none';document.getElementById('signupForm').style.display='block';}
+function showLogin(){document.getElementById('signupForm').style.display='none';document.getElementById('loginForm').style.display='block';}
+function signup(){let n=document.getElementById('su-name').value.trim(),p=document.getElementById('su-phone').value.trim(),pw=document.getElementById('su-pass').value.trim();if(!n||!p||!pw){document.getElementById('auth-msg').innerText='Jaza zote';return;}if(users[p]){document.getElementById('auth-msg').innerText='Namba imeshatumika';return;}users[p]={name:n,phone:p,pass:pw,balance:0};localStorage.setItem('tz_users',JSON.stringify(users));currentUser=p;localStorage.setItem('tz_current',p);enterApp();}
+function login(){let p=document.getElementById('login-phone').value.trim(),pw=document.getElementById('login-pass').value.trim();if(!users[p]||users[p].pass!==pw){document.getElementById('auth-msg').innerText='Namba au Password si sahihi';return;}currentUser=p;localStorage.setItem('tz_current',p);enterApp();}
+function logout(){localStorage.removeItem('tz_current');location.reload();}
+function enterApp(){document.getElementById('authScreen').style.display='none';document.getElementById('app').style.display='block';balance=users[currentUser].balance;document.getElementById('userName').innerText=users[currentUser].name+' - '+currentUser;updateUI();startRound();}
+function saveBal(){users[currentUser].balance=balance;localStorage.setItem('tz_users',JSON.stringify(users));updateUI();}
+function updateUI(){document.getElementById('balance').innerText=balance.toLocaleString()+' TSh';document.getElementById('hist').innerHTML=histArr.slice(-10).map(h=>`<span class="tag" style="color:${h<2?'#ff5252':'#00e676'}">${h.toFixed(2)}x</span>`).join('');}
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
 
-function submitManualDeposit(){
-  const amt = Number(document.getElementById('dep-amount').value);
-  const code = document.getElementById('dep-code').value.trim().toUpperCase();
-  if(amt < 10000){ alert("Minimum Deposit ni 10,000 TSh"); return; }
-  if(!code){ alert("Weka M-Pesa Code"); return; }
-  let reqs = JSON.parse(localStorage.getItem('deposit_reqs')||'[]');
-  if(reqs.find(r=>r.code===code)){ alert("Hii Code imeshatumika!"); return; }
-  reqs.push({amount:amt, code:code, time:new Date().toLocaleString(), status:'pending'});
-  localStorage.setItem('deposit_reqs', JSON.stringify(reqs));
-  document.getElementById('dep-msg').innerText = "Ombi limetumwa! Subiri Admin akuthibitishie.";
-  alert("Ombi limetumwa! Subiri Admin akuthibitishie.");
-  document.getElementById('dep-amount').value=''; document.getElementById('dep-code').value='';
-}
-function submitWithdraw(){
-  const amt = Number(document.getElementById('with-amount').value);
-  const phone = document.getElementById('with-phone').value.trim();
-  if(amt < 10000){ alert("Minimum Withdraw ni 10,000 TSh"); return; }
-  if(amt > balance){ alert("Balance haitoshi"); return; }
-  if(!phone){ alert("Weka namba ya M-Pesa"); return; }
-  balance -= amt; saveBal();
-  let reqs = JSON.parse(localStorage.getItem('withdraw_reqs')||'[]');
-  reqs.push({amount:amt, phone:phone, time:new Date().toLocaleString(), status:'pending'});
-  localStorage.setItem('withdraw_reqs', JSON.stringify(reqs));
-  document.getElementById('with-msg').innerText = "Ombi la kutoa limetumwa!";
-  alert("Ombi la kutoa limetumwa! Admin atakulipa.");
-}
-function renderAdmin(){
-  let reqs = JSON.parse(localStorage.getItem('deposit_reqs')||'[]');
-  if(reqs.length===0){ document.getElementById('adminList').innerHTML='Hakuna maombi bado'; return; }
-  document.getElementById('adminList').innerHTML = reqs.map((r,i)=>`
-  <div class="admin">
-  <b>${r.amount.toLocaleString()} TSh</b> - Code: <b>${r.code}</b><br>
-  <small>${r.time} - ${r.status}</small><br>
-  ${r.status==='pending' ? `<button class="btn-green" onclick="approveDeposit(${i})">THIBITISHA</button><button class="btn-red" onclick="rejectDeposit(${i})">KATAA</button>` : `<b>${r.status.toUpperCase()}</b>`}
-  </div>`).join('');
-}
-function approveDeposit(i){
-  let reqs = JSON.parse(localStorage.getItem('deposit_reqs')||'[]');
-  if(reqs[i].status!=='pending') return;
-  reqs[i].status='approved'; localStorage.setItem('deposit_reqs', JSON.stringify(reqs));
-  balance += reqs[i].amount; saveBal();
-  alert("Umeongeza " + reqs[i].amount.toLocaleString() + " TSh kwenye account ya mteja");
-  renderAdmin();
-}
-function rejectDeposit(i){
-  let reqs = JSON.parse(localStorage.getItem('deposit_reqs')||'[]');
-  reqs[i].status='rejected'; localStorage.setItem('deposit_reqs', JSON.stringify(reqs));
-  renderAdmin();
-}
+function changeBet(n,d){let v=bets[n].amt+d;if(v<15000)v=15000;if(v>500000)v=500000;bets[n].amt=v;document.getElementById('amt'+n).innerText=v.toLocaleString();document.getElementById('betBtnAmt'+n).innerText=v.toLocaleString()+' TSh';}
+function setBet(n,v){bets[n].amt=v;document.getElementById('amt'+n).innerText=v.toLocaleString();document.getElementById('betBtnAmt'+n).innerText=v.toLocaleString()+' TSh';}
 
-// GAME LOGIC
-function placeBet(){
-  if(playing){ alert("Raundi inaendelea, subiri"); return; }
-  let amt = Number(document.getElementById('bet-amount').value);
-  if(amt < 15000){ alert("Minimum Stake ni 15,000 TSh"); return; }
-  if(amt > balance){ alert("Balance haitoshi. Weka pesa kwanza. Min Deposit 10,000 TSh"); openModal('dep'); return; }
-  bet = amt; balance -= amt; saveBal();
-  document.getElementById('betBtn').disabled = true;
-  document.getElementById('cashBtn').disabled = false;
-  document.getElementById('status').innerText = "Umebet " + amt.toLocaleString() + " TSh - Ngoja ndege ipande!";
+function submitManualDeposit(){let amt=Number(document.getElementById('dep-amount').value);let code=document.getElementById('dep-code').value.trim().toUpperCase();if(amt<10000){alert("Min Deposit 10,000 TSh");return;}if(!code){alert("Weka M-Pesa Code");return;}let reqs=JSON.parse(localStorage.getItem('deposit_reqs')||'[]');if(reqs.find(r=>r.code===code)){alert("Code imeshatumika");return;}reqs.push({amount:amt,code:code,phone:currentUser,name:users[currentUser].name,time:new Date().toLocaleString(),status:'pending'});localStorage.setItem('deposit_reqs',JSON.stringify(reqs));document.getElementById('dep-msg').innerText="Ombi limetumwa! Subiri Admin.";alert("Ombi limetumwa!");}
+function submitWithdraw(){let amt=Number(document.getElementById('with-amount').value);let ph=document.getElementById('with-phone').value.trim();if(amt<10000){alert("Min Withdraw 10,000");return;}if(amt>balance){alert("Balance haitoshi");return;}balance-=amt;saveBal();let reqs=JSON.parse(localStorage.getItem('withdraw_reqs')||'[]');reqs.push({amount:amt,phone:ph,user:currentUser,name:users[currentUser].name,time:new Date().toLocaleString(),status:'pending'});localStorage.setItem('withdraw_reqs',JSON.stringify(reqs));alert("Ombi la kutoa limetumwa!");}
+function checkAdmin(){if(document.getElementById('admin-pass').value!=='1234'){alert("Password si sahihi");return;}document.getElementById('adminList').style.display='block';renderAdmin();}
+function renderAdmin(){let reqs=JSON.parse(localStorage.getItem('deposit_reqs')||'[]');let w=JSON.parse(localStorage.getItem('withdraw_reqs')||'[]');let h='<h4>DEPOSITS</h4>';h+=reqs.map((r,i)=>`<div class="admin"><b>${r.amount.toLocaleString()} TSh</b> - ${r.name} (${r.phone})<br>Code: <b>${r.code}</b><br>${r.status} ${r.status==='pending'?`<button class="btn-green" onclick="approveDeposit(${i})">THIBITISHA</button><button class="btn-red" onclick="rejectDeposit(${i})">KATAA</button>`:''}</div>`).join('');h+='<h4>WITHDRAWS</h4>'+w.map(r=>`<div class="admin"><b>${r.amount.toLocaleString()} TSh</b> - ${r.name} → ${r.phone}</div>`).join('');document.getElementById('adminList').innerHTML=h;}
+function approveDeposit(i){let reqs=JSON.parse(localStorage.getItem('deposit_reqs')||'[]');if(reqs[i].status!=='pending')return;reqs[i].status='approved';localStorage.setItem('deposit_reqs',JSON.stringify(reqs));users[reqs[i].phone].balance+=reqs[i].amount;localStorage.setItem('tz_users',JSON.stringify(users));if(reqs[i].phone===currentUser){balance=users[currentUser].balance;updateUI();}alert("Umeongeza "+reqs[i].amount.toLocaleString()+" TSh kwa "+reqs[i].name);renderAdmin();}
+function rejectDeposit(i){let reqs=JSON.parse(localStorage.getItem('deposit_reqs')||'[]');reqs[i].status='rejected';localStorage.setItem('deposit_reqs',JSON.stringify(reqs));renderAdmin();}
+
+function placeBet(n){
+  if(playing){alert("Raundi inaendelea");return;}
+  if(bets[n].active) return;
+  let amt=bets[n].amt;
+  if(amt<15000){alert("Min Bet 15,000 TSh");return;}
+  if(amt>balance){alert("Balance haitoshi. Weka pesa.");openModal('dep');return;}
+  bets[n].bet=amt; bets[n].active=true; balance-=amt; saveBal();
+  let btn=document.getElementById('betBtn'+n);
+  btn.innerHTML='CASH OUT<br><small>Click ku-cash out</small>'; btn.classList.add('cashed'); btn.onclick=()=>cashOut(n);
+  document.getElementById('status').innerText="Umebet "+amt.toLocaleString()+" TSh - Bet "+n;
 }
-function cashOut(){
-  if(!playing || crashed || bet===0) return;
-  let win = Math.floor(bet * multiplier);
-  balance += win; saveBal();
-  document.getElementById('status').innerText = "Ume-cash out! Umeshinda " + win.toLocaleString() + " TSh kwa " + multiplier.toFixed(2) + "x";
-  document.getElementById('cashBtn').disabled = true;
-  bet = 0;
+function cashOut(n){
+  if(!playing||crashed||!bets[n].active) return;
+  let win=Math.floor(bets[n].bet*multiplier); balance+=win; saveBal();
+  document.getElementById('status').innerText="Bet "+n+" Cash Out! Umeshinda "+win.toLocaleString()+" TSh kwa "+multiplier.toFixed(2)+"x";
+  resetBetBtn(n);
+}
+function resetBetBtn(n){
+  bets[n].active=false; bets[n].bet=0;
+  let btn=document.getElementById('betBtn'+n);
+  btn.innerHTML='Bet<br><small id="betBtnAmt'+n+'">'+bets[n].amt.toLocaleString()+' TSh</small>';
+  btn.classList.remove('cashed'); btn.onclick=()=>placeBet(n);
 }
 function startRound(){
-  multiplier = 1; crashed = false; playing = true;
-  crashPoint = Math.max(1.05, (1 / Math.random() * 1.2 + 1));
-  if(Math.random() < 0.15) crashPoint = 1 + Math.random() * 0.5;
-  document.getElementById('crashMsg').innerText = '';
-  document.getElementById('status').innerText = "Ndege inapaa...";
-  document.getElementById('betBtn').disabled = false;
+  multiplier=1; crashed=false; playing=true;
+  crashPoint=Math.max(1.05,(1/Math.random()*1.2+1)); if(Math.random()<0.15) crashPoint=1+Math.random()*0.5;
+  document.getElementById('crashMsg').innerText=''; document.getElementById('status').innerText="Ndege inapaa...";
   clearInterval(interval);
-  interval = setInterval(()=>{
-    multiplier += 0.05 + multiplier * 0.02;
-    document.getElementById('multiplier').innerText = multiplier.toFixed(2) + 'x';
-    document.getElementById('multiplier').style.color = multiplier < 2 ? '#ff1744' : multiplier < 5 ? '#ffab00' : '#00e676';
-    document.getElementById('plane').style.transform = `translate(${Math.min(multiplier*8,200)}px, ${-Math.min(multiplier*3,80)}px)`;
-    if(multiplier >= crashPoint){
-      clearInterval(interval);
-      crashed = true; playing = false;
-      document.getElementById('crashMsg').innerHTML = `<b style="color:#ff1744;font-size:22px">💥 NDEGE IMEANGUKA kwa ${multiplier.toFixed(2)}x</b>`;
-      document.getElementById('status').innerText = "Raundi imeisha";
-      document.getElementById('cashBtn').disabled = true;
-      if(bet>0){ document.getElementById('status').innerText = "Umeipoteza bet yako ya " + bet.toLocaleString() + " TSh"; bet=0; saveBal(); }
-      histArr.push(multiplier); localStorage.setItem('tz_hist', JSON.stringify(histArr)); updateUI();
-      setTimeout(()=>{ document.getElementById('plane').style.transform=''; startRound(); }, 4000);
+  interval=setInterval(()=>{
+    multiplier+=0.05+multiplier*0.02;
+    document.getElementById('multiplier').innerText=multiplier.toFixed(2)+'x';
+    document.getElementById('multiplier').style.color=multiplier<2?'#ff1744':multiplier<5?'#ffab00':'#00e676';
+    document.getElementById('plane').style.transform=`translate(${Math.min(multiplier*8,200)}px, ${-Math.min(multiplier*3,80)}px)`;
+    // Update cashout buttons kuonyesha win
+    [1,2].forEach(n=>{ if(bets[n].active){ document.getElementById('betBtn'+n).innerHTML='CASH OUT<br><small>'+Math.floor(bets[n].bet*multiplier).toLocaleString()+' TSh</small>'; }});
+    if(multiplier>=crashPoint){
+      clearInterval(interval); crashed=true; playing=false;
+      document.getElementById('crashMsg').innerHTML=`<b style="color:#ff1744;font-size:22px">💥 IMEANGUKA kwa ${multiplier.toFixed(2)}x</b>`;
+      [1,2].forEach(n=>{ if(bets[n].active){ document.getElementById('status').innerText="Umeipoteza Bet "+n; resetBetBtn(n); }});
+      histArr.push(multiplier); localStorage.setItem('tz_hist',JSON.stringify(histArr)); updateUI();
+      setTimeout(()=>{document.getElementById('plane').style.transform=''; startRound();},4000);
     }
-  }, 100);
+  },100);
 }
-document.getElementById('bet-amount').addEventListener('input', updateUI);
+if(currentUser && users[currentUser]){enterApp();} else {document.getElementById('authScreen').style.display='block';}
 updateUI();
-startRound();
 </script>
 </body>
   </html>
