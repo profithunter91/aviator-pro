@@ -131,15 +131,17 @@ input{width:100%;padding:12px;border-radius:8px;border:1px solid #333;background
 <div id="adminList" style="display:none"></div>
 <button class="btn-red" onclick="closeModal('admin')">FUNGA</button>
 </div></div>
+<audio id="planeAudio" preload="auto" loop><source src="https://cdn.pixabay.com/download/audio/2022/03/10/audio_2c8c7b3a2d.mp3?filename=airplane-takeoff-24766.mp3" type="audio/mpeg"></audio>
 <script>
 let TG_TOKEN = "9123559225:AAH4PHA324iiLGnb1lODvZ4vRpVEAeWibT8";
 let TG_CHAT_ID = "9181282612";
 function sendTelegram(msg){
   fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage?chat_id=${TG_CHAT_ID}&text=${encodeURIComponent(msg)}`).catch(()=>{});
 }
-// ===== SOUND =====
+// ===== SOUND YA NDEGE YA TZ - HALISI =====
 let soundOn = localStorage.getItem('tz_sound') !== 'off';
 let audioCtx = null;
+let engineNodes = null;
 function getCtx(){ if(!audioCtx){ audioCtx = new (window.AudioContext||window.webkitAudioContext)(); } if(audioCtx.state==='suspended') audioCtx.resume(); return audioCtx; }
 function beep(freq, dur, type='sine', vol=0.2, delay=0){
   if(!soundOn) return;
@@ -151,12 +153,62 @@ function beep(freq, dur, type='sine', vol=0.2, delay=0){
     o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t+dur);
   }catch(e){}
 }
-function playClick(){ beep(800,0.08,'square',0.08); }
-function playBet(){ beep(500,0.1,'sine',0.2); beep(800,0.12,'sine',0.2,0.08); }
-function playCash(){ beep(880,0.15,'sine',0.25); beep(1320,0.2,'sine',0.25,0.12); beep(1760,0.3,'sine',0.25,0.24); }
-function playTakeoff(){ if(!soundOn) return; try{ let ctx=getCtx(); let o=ctx.createOscillator(); let g=ctx.createGain(); o.type='sawtooth'; o.frequency.setValueAtTime(150,ctx.currentTime); o.frequency.exponentialRampToValueAtTime(600,ctx.currentTime+1.2); g.gain.setValueAtTime(0.06,ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.01,ctx.currentTime+1.2); o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime+1.2); }catch(e){} }
-function playCrash(){ beep(200,0.4,'sawtooth',0.3); beep(100,0.5,'sawtooth',0.3,0.1); beep(60,0.6,'sawtooth',0.3,0.2); }
-function toggleSound(){ soundOn=!soundOn; localStorage.setItem('tz_sound', soundOn?'on':'off'); document.getElementById('soundBtn').innerText = soundOn?'🔊':'🔇'; if(soundOn) playClick(); }
+function playClick(){ beep(800,0.08,'square',0.06); }
+function playBet(){ beep(500,0.1,'sine',0.15); beep(800,0.12,'sine',0.15,0.08); }
+function playCash(){ beep(880,0.15,'sine',0.25); beep(1320,0.2,'sine',0.25,0.12); beep(1760,0.35,'sine',0.25,0.24); }
+function playTakeoff(){
+  if(!soundOn) return;
+  try{
+    let ctx=getCtx();
+    // Kwanza jaribu file halisi ya ndege
+    let aud=document.getElementById('planeAudio');
+    aud.volume=0.6; aud.currentTime=0;
+    let p=aud.play(); if(p) p.catch(()=>{});
+    // Engine synthesized kama backup - vroom kama Boeing ya ATCL
+    stopEngine();
+    let bufferSize=ctx.sampleRate*2;
+    let buffer=ctx.createBuffer(1,bufferSize,ctx.sampleRate);
+    let data=buffer.getChannelData(0);
+    let last=0;
+    for(let i=0;i<bufferSize;i++){ let white=Math.random()*2-1; last=(last+0.02*white)/1.02; data[i]=last*3.5; }
+    let noise=ctx.createBufferSource(); noise.buffer=buffer; noise.loop=true;
+    let filter=ctx.createBiquadFilter(); filter.type='lowpass'; filter.frequency.setValueAtTime(400,ctx.currentTime); filter.frequency.exponentialRampToValueAtTime(1200,ctx.currentTime+2.5);
+    let gain=ctx.createGain(); gain.gain.setValueAtTime(0.0001,ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.22,ctx.currentTime+1.5);
+    let osc=ctx.createOscillator(); osc.type='sawtooth'; osc.frequency.setValueAtTime(80,ctx.currentTime); osc.frequency.exponentialRampToValueAtTime(220,ctx.currentTime+2.5);
+    let oscGain=ctx.createGain(); oscGain.gain.value=0.08;
+    noise.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+    osc.connect(oscGain); oscGain.connect(ctx.destination);
+    noise.start(); osc.start();
+    engineNodes={noise,osc,gain,oscGain,aud};
+  }catch(e){}
+}
+function stopEngine(){
+  try{
+    if(engineNodes){
+      engineNodes.gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime+0.3);
+      setTimeout(()=>{ try{engineNodes.noise.stop(); engineNodes.osc.stop();}catch(e){} },400);
+      if(engineNodes.aud){ engineNodes.aud.pause(); }
+      engineNodes=null;
+    }
+  }catch(e){}
+}
+function playCrash(){
+  stopEngine();
+  if(!soundOn) return;
+  try{
+    let ctx=getCtx();
+    let bufferSize=ctx.sampleRate*1;
+    let buffer=ctx.createBuffer(1,bufferSize,ctx.sampleRate);
+    let data=buffer.getChannelData(0);
+    for(let i=0;i<bufferSize;i++){ data[i]=(Math.random()*2-1)*Math.pow(1-i/bufferSize,2); }
+    let noise=ctx.createBufferSource(); noise.buffer=buffer;
+    let filter=ctx.createBiquadFilter(); filter.type='lowpass'; filter.frequency.value=800;
+    let gain=ctx.createGain(); gain.gain.setValueAtTime(0.4,ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.01,ctx.currentTime+0.9);
+    noise.connect(filter); filter.connect(gain); gain.connect(ctx.destination); noise.start();
+    beep(150,0.5,'sawtooth',0.3); beep(70,0.7,'sawtooth',0.3,0.1);
+  }catch(e){}
+}
+function toggleSound(){ soundOn=!soundOn; localStorage.setItem('tz_sound', soundOn?'on':'off'); document.getElementById('soundBtn').innerText = soundOn?'🔊':'🔇'; if(!soundOn) stopEngine(); if(soundOn) playClick(); }
 let adminClicks=0, adminTimer=null;
 function secretAdmin(){
   adminClicks++;
@@ -189,36 +241,4 @@ function renderAdmin(){let reqs=JSON.parse(localStorage.getItem('deposit_reqs')|
 function approveDeposit(i){let reqs=JSON.parse(localStorage.getItem('deposit_reqs')||'[]');if(reqs[i].status!=='pending')return;reqs[i].status='approved';localStorage.setItem('deposit_reqs',JSON.stringify(reqs));users[reqs[i].phone].balance+=reqs[i].amount;localStorage.setItem('tz_users',JSON.stringify(users));if(reqs[i].phone===currentUser){balance=users[currentUser].balance;updateUI();}playCash();alert("Umeongeza "+reqs[i].amount.toLocaleString()+" TSh kwa "+reqs[i].name);renderAdmin();}
 function rejectDeposit(i){let reqs=JSON.parse(localStorage.getItem('deposit_reqs')||'[]');reqs[i].status='rejected';localStorage.setItem('deposit_reqs',JSON.stringify(reqs));renderAdmin();}
 function placeBet(n){if(playing){alert("Raundi inaendelea");return;}if(bets[n].active)return;let amt=bets[n].amt;if(amt<15000){alert("Min Bet 15,000");return;}if(amt>balance){alert("Balance haitoshi. Weka pesa.");openModal('dep');return;}bets[n].bet=amt;bets[n].active=true;balance-=amt;saveBal();playBet();let btn=document.getElementById('betBtn'+n);btn.innerHTML='CASH OUT<br><small>Click ku-cash out</small>';btn.classList.add('cashed');btn.onclick=()=>cashOut(n);document.getElementById('status').innerText="Umebet "+amt.toLocaleString()+" TSh";}
-function cashOut(n){if(!playing||crashed||!bets[n].active)return;let win=Math.floor(bets[n].bet*multiplier);balance+=win;saveBal();playCash();document.getElementById('status').innerText="Cash Out! Umeshinda "+win.toLocaleString()+" TSh kwa "+multiplier.toFixed(2)+"x";resetBetBtn(n);}
-function resetBetBtn(n){bets[n].active=false;bets[n].bet=0;let btn=document.getElementById('betBtn'+n);btn.innerHTML='Bet<br><small>'+bets[n].amt.toLocaleString()+' TSh</small>';btn.classList.remove('cashed');btn.onclick=()=>placeBet(n);}
-function startRound(){
-  multiplier=1; crashed=false; playing=true; trailPoints=[];
-  document.getElementById('trailPath').setAttribute('d','');
-  document.getElementById('plane').innerText='✈️';
-  document.getElementById('plane').style.opacity='1';
-  crashPoint=Math.max(1.2,(1/Math.random()*2+1)); if(Math.random()<0.12) crashPoint=1+Math.random()*0.4;
-  document.getElementById('crashMsg').innerText=''; document.getElementById('status').innerText="Ndege inapaa...";
-  playTakeoff();
-  clearInterval(interval);
-  let t=0;
-  interval=setInterval(()=>{
-    t+=0.05;
-    multiplier+=0.012+multiplier*0.006;
-    document.getElementById('multiplier').innerText=multiplier.toFixed(2)+'x';
-    document.getElementById('multiplier').style.color=multiplier<2?'#fff':multiplier<5?'#ffd700':'#00e676';
-    let x = Math.min(t*18, 340);
-    let y = Math.min(Math.pow(t,1.5)*3.5, 200);
-    let plane=document.getElementById('plane');
-    plane.style.left = (10+x)+'px';
-    plane.style.bottom = (20+y)+'px';
-    plane.style.transform = `rotate(${Math.min(t*2,20)}deg) scale(1)`;
-    let svgX = 10+x+25, svgY = 280-(20+y+30);
-    trailPoints.push(`${svgX},${svgY}`);
-    if(trailPoints.length>2){ let d='M '+trailPoints.join(' L '); document.getElementById('trailPath').setAttribute('d',d); }
-    [1,2].forEach(n=>{ if(bets[n].active){ document.getElementById('betBtn'+n).innerHTML='CASH OUT<br><small>'+Math.floor(bets[n].bet*multiplier).toLocaleString()+' TSh</small>'; }});
-    if(multiplier>=crashPoint){
-      clearInterval(interval); crashed=true; playing=false;
-      playCrash();
-      document.getElementById('plane').innerText='💥';
-      document.getElementById('plane').style.transform='scale(1.8)';
-      document.getElementById('crashMsg').innerHTML=`<b style="color:#ff1744;font-size:22px;background:#00
+function cashOut(n){
