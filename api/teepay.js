@@ -1,3 +1,5 @@
+import TeePay from '@teepay/sdk';
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ message: 'POST only' });
 
@@ -9,22 +11,20 @@ export default async function handler(req, res) {
     else cleanPhone = '+' + cleanPhone;
   }
 
-  const amountMinor = Math.round(Number(amount) * 100); // 500 -> 50000
+  try {
+    const teepay = new TeePay(process.env.TEEPAY_SECRET_KEY);
 
-  const response = await fetch('https://api.teepay.me/v1/collections', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${process.env.TEEPAY_SECRET_KEY}`,
-      'Idempotency-Key': 'AV-' + Date.now()
-    },
-    body: JSON.stringify({
-      money: { amount_minor: String(amountMinor), currency: country === 'TZ' ? 'TZS' : 'KES' },
-      customer: { country: country || 'TZ', phone: cleanPhone, name: 'Aviator Pro Customer' },
-      description: 'Aviator Pro Deposit'
-    })
-  });
+    const payment = await teepay.collections.create(
+      {
+        money: { amount_minor: String(Math.round(Number(amount) * 100)), currency: 'TZS' },
+        customer: { country: 'TZ', phone: cleanPhone, name: 'Aviator Customer' },
+        description: 'Aviator Pro Deposit',
+      },
+      { idempotencyKey: 'AV-' + Date.now() }
+    );
 
-  const data = await response.json();
-  return res.status(response.status).json(data);
+    return res.status(200).json(payment);
+  } catch (e) {
+    return res.status(400).json({ message: e.message, detail: String(e) });
+  }
 }
