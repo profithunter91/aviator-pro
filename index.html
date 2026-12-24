@@ -1,107 +1,77 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aviator Pro - Betika Style</title>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pesafly - Aviator</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0f0f0f;color:#fff;font-family:Arial,sans-serif}
-.top{background:#1a1a1a;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;position:sticky;top:0;z-index:10}
-.logo{color:#f7c600;font-weight:900;font-size:20px}.logo span{color:#fff;font-size:11px;display:block}
-.top-right{display:flex;gap:6px;align-items:center}
-.btn{border:0;border-radius:6px;padding:9px 12px;font-weight:800;cursor:pointer;font-size:13px}
-.login{background:#333;color:#fff}.signup{background:#f7c600;color:#000}
-.dots{background:#333;color:#fff;font-size:20px;padding:6px 10px;border-radius:6px;cursor:pointer;position:relative}
-.menu{display:none;position:absolute;right:0;top:40px;background:#222;width:190px;border-radius:10px;overflow:hidden;z-index:20}
-.menu.open{display:block}.menu div{padding:12px;border-bottom:1px solid #333;cursor:pointer;font-size:14px}
-.wallet{background:#222;margin:10px;border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center}
-.wal-bal{font-size:18px;font-weight:900}.wal-bal small{color:#aaa;font-size:11px;display:block}
-.wal-btns{display:flex;gap:6px}.dep{background:#00a651;color:#fff}.wd{background:#ff3d00;color:#fff}.chat-btn{background:#333;color:#fff}
-.game{background:#1a1a2e;margin:0 10px;border-radius:12px;min-height:300px;position:relative;overflow:hidden;text-align:center;padding-top:20px}
-#mult{font-size:72px;font-weight:900;color:#f7c600}
-#status{color:#ccc;margin-top:6px}
-#plane{font-size:70px;position:absolute;left:20px;bottom:50px;transition:all .15s}
-.history{display:flex;gap:5px;flex-wrap:wrap;padding:8px 10px}.history span{background:#222;padding:5px 9px;border-radius:20px;font-size:12px}
-.bets{background:#1a1a1a;margin:10px;border-radius:10px;padding:12px}
-.bets h4{margin:0 0 8px}.row{display:flex;gap:8px}.row input{flex:1;background:#000;color:#fff;border:1px solid #333;padding:13px;border-radius:8px;font-size:16px}
-.bet{background:#00a651;color:#fff;flex:1}.cash{background:#ff9800;color:#000;flex:1;display:none}
-.quick{display:flex;gap:6px;margin-top:8px}.quick button{background:#333;color:#fff;flex:1;padding:8px;border-radius:6px;border:0}
-.chatbox{background:#1a1a1a;margin:10px;border-radius:10px;padding:12px}.chatbox h4{margin:0}.chat-msgs{max-height:120px;overflow:auto;margin:8px 0}.chat-msgs div{background:#222;padding:7px 10px;border-radius:8px;margin-bottom:5px;font-size:13px}
-.chat-input{display:flex;gap:6px}.chat-input input{flex:1;background:#000;color:#fff;border:1px solid #333;padding:10px;border-radius:8px}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:16px;z-index:50}
-.modal.open{display:flex}.card{background:#222;width:100%;max-width:380px;border-radius:14px;padding:20px}
-.card input,.card select{width:100%;padding:13px;margin:7px 0;border-radius:8px;border:0;background:#111;color:#fff}
-.card button{width:100%;margin-top:8px}
-#msg{text-align:center;min-height:20px;margin-top:8px;font-size:14px}
-.tabs{display:flex;gap:6px}.tabs button{flex:1;background:#333;color:#fff}
-.tabs button.active{background:#f7c600;color:#000}
+*{box-sizing:border-box}body{margin:0;background:#0a0a0a;color:#fff;font-family:Arial,sans-serif;padding-bottom:70px}
+.top{background:#111;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;position:sticky;top:0;z-index:10}
+.logo{font-size:22px;font-weight:900;font-style:italic}.logo i{background:#28a745;padding:3px 6px;border-radius:6px;font-style:normal;margin-right:4px}
+.login{border:1px solid #666;background:none;color:#fff;padding:8px 16px;border-radius:20px;font-weight:700}
+.signup{background:#28a745;color:#fff;border:0;padding:9px 18px;border-radius:20px;font-weight:800}
+.hist-top{display:flex;gap:14px;overflow:auto;padding:12px;white-space:nowrap}.hist-top span{color:#a55eea;font-weight:700}
+.game{background:radial-gradient(circle at 50% 100%,#2a0a4a,#000 70%);margin:0 10px;border-radius:18px;height:300px;position:relative;overflow:hidden;text-align:center}
+#mult{font-size:64px;font-weight:300;padding-top:90px}#status{color:#ccc;font-size:13px}
+#plane{font-size:48px;position:absolute;left:5px;bottom:10px;transition:all .15s;filter:drop-shadow(0 0 10px red)}
+.players{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.6);padding:5px 10px;border-radius:20px;font-size:13px}
+.bet-panel{background:#161616;margin:10px;border-radius:14px;padding:12px}
+.tabs{display:flex;justify-content:center;gap:20px;margin-bottom:10px}.tabs span{background:#333;padding:7px 28px;border-radius:20px;color:#aaa}.tabs span.active{background:#444;color:#fff}
+.bet-row{display:flex;gap:10px}.left{flex:1}.amt-box{display:flex;align-items:center;justify-content:space-between;background:#000;border-radius:10px;padding:8px}.amt-box button{background:#222;color:#fff;border:0;width:32px;height:32px;border-radius:50%;font-size:20px}.amt-box b{font-size:20px}
+.quicks{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.quicks button{background:#222;color:#aaa;border:0;padding:8px;border-radius:8px}
+.bet-btn{flex:1.2;background:#28a745;border:0;border-radius:12px;color:#fff;font-size:24px;line-height:1.1;padding:14px}.bet-btn small{font-size:20px}
+.cash-btn{background:#ff9800!important}
+.wallet-bar{background:#161616;margin:10px;border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;display:flex;justify-content:space-around;padding:10px 0;z-index:20}
+.bottom div{text-align:center;font-size:12px;color:#aaa;cursor:pointer}.bottom div.active{color:#fff}.bottom div i{display:block;font-size:22px;font-style:normal}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);align-items:center;justify-content:center;padding:16px;z-index:50}.modal.open{display:flex}.card{background:#1c1c1c;width:100%;max-width:380px;border-radius:14px;padding:20px}.card input,.card select{width:100%;padding:13px;margin:7px 0;border-radius:8px;border:0;background:#000;color:#fff}.card button{width:100%;padding:13px;margin-top:8px;border:0;border-radius:8px;font-weight:800}
+#msg{text-align:center;margin-top:8px}
+.chat-msgs{max-height:140px;overflow:auto}.chat-msgs div{background:#222;padding:8px;border-radius:8px;margin-bottom:5px;font-size:13px}
 </style></head>
 <body>
 
-<div class="top">
-<div class="logo">AVIATOR<span>PRO • BETIKA STYLE</span></div>
-<div class="top-right">
-<div id="authBtns"><button class="btn login" onclick="openAuth('login')">LOG IN</button><button class="btn signup" onclick="openAuth('signup')">SIGN UP</button></div>
-<div id="userLabel" style="display:none;font-weight:800"></div>
-<div class="dots" onclick="toggleMenu(event)">⋮<div class="menu" id="menu">
-<div onclick="alert('Profile: '+ (localStorage.getItem('av_user')||'Guest'))">👤 My Profile</div>
-<div onclick="alert('Bonus: 500 TZS Welcome Bonus! Deposit kwanza ku-activate')">🎁 My Bonus</div>
-<div onclick="showReferral()">👥 Referral - Pata 10%</div>
-<div onclick="alert('History: Balance yako ni '+bal.toLocaleString()+' TZS')">📜 Bet History</div>
-<div onclick="logout()">🚪 Logout</div>
-</div></div>
-</div></div>
+<div class="top"><div class="logo"><i>✈️</i>Pesafly</div><div><button class="login" onclick="openAuth()">Log in</button> <button class="signup" onclick="openAuth()">Sign Up</button></div></div>
+<div class="wallet-bar"><div><small style="color:#aaa">BALANCE</small><div style="font-weight:900;font-size:18px"><span id="bal">0</span> TZS</div></div><div style="font-size:13px">👤 <span id="userLabel">Guest</span></div></div>
 
-<div class="wallet"><div><small>WALLET BALANCE</small><div class="wal-bal"><span id="bal">0</span> TZS</div></div>
-<div class="wal-btns"><button class="btn dep" onclick="openDeposit()">DEPOSIT</button><button class="btn wd" onclick="alert('Withdraw: Weka namba yako, tutakutumia ndani ya 5 min')">WITHDRAW</button><button class="btn chat-btn" onclick="document.getElementById('chat').scrollIntoView()">💬 CHAT</button></div></div>
+<div class="hist-top" id="histTop"><span>2.25x</span><span>1.33x</span><span>7.24x</span><span>2.39x</span><span>2.05x</span><span>1.69x</span><span>1.31x</span></div>
 
-<div class="game"><div id="mult">1.00x</div><div id="status">Waiting for next round...</div><div id="plane">✈️</div></div>
-<div class="history" id="hist"><span style="color:#aaa">History itaonekana hapa</span></div>
+<div class="game"><div id="mult">1.00x</div><div id="status">Waiting for next round...</div><div id="plane">✈️</div><div class="players">👥👥 79</div></div>
 
-<div class="bets"><h4>PLACE YOUR BET</h4>
-<div class="row"><input id="betAmt" type="number" value="1000" min="500"></div>
-<div class="quick"><button onclick="setBet(500)">500</button><button onclick="setBet(1000)">1K</button><button onclick="setBet(5000)">5K</button><button onclick="setBet(10000)">10K</button></div>
-<div class="row" style="margin-top:10px"><button class="btn bet" id="betBtn" onclick="placeBet()">BET 1000 TZS</button><button class="btn cash" id="cashBtn" onclick="cashOut()">CASHOUT</button></div>
-</div>
+<!-- BET 1 -->
+<div class="bet-panel"><div class="tabs"><span class="active">Bet</span><span>Auto</span></div><div class="bet-row"><div class="left"><div class="amt-box"><button onclick="chg(1,-100)">−</button><b id="amt1">300.00</b><button onclick="chg(1,100)">+</button></div><div class="quicks"><button onclick="setAmt(1,300)">300</button><button onclick="setAmt(1,500)">500</button><button onclick="setAmt(1,1000)">1000</button><button onclick="setAmt(1,5000)">5000</button></div></div><button class="bet-btn" id="betBtn1" onclick="placeBet(1)">Bet<br><small id="betLbl1">300.00 TZS</small></button></div></div>
 
-<div class="chatbox" id="chat"><h4>💬 Live Chat</h4><div class="chat-msgs" id="chatMsgs"><div><b>Juma:</b> Nimewin 45K leo 🔥</div><div><b>Asha:</b> Cashout 3.5x 💰</div><div><b>Kelvin:</b> Ndege leo inaruka sana ✈️</div></div>
-<div class="chat-input"><input id="chatIn" placeholder="Andika ujumbe..."><button class="btn signup" onclick="sendChat()">Send</button></div></div>
+<!-- BET 2 -->
+<div class="bet-panel"><div class="tabs"><span class="active">Bet</span><span>Auto</span></div><div class="bet-row"><div class="left"><div class="amt-box"><button onclick="chg(2,-100)">−</button><b id="amt2">300.00</b><button onclick="chg(2,100)">+</button></div><div class="quicks"><button onclick="setAmt(2,300)">300</button><button onclick="setAmt(2,500)">500</button><button onclick="setAmt(2,1000)">1000</button><button onclick="setAmt(2,5000)">5000</button></div></div><button class="bet-btn" id="betBtn2" onclick="placeBet(2)">Bet<br><small id="betLbl2">300.00 TZS</small></button></div></div>
 
-<div class="modal" id="depModal"><div class="card"><h3>💰 Deposit - Mobile Money</h3>
-<select id="network"><option>Airtel Money</option><option>M-Pesa</option><option>Mixx by Yas</option><option>HaloPesa</option></select>
-<input id="phone" placeholder="Phone e.g 0686123456">
-<input id="depAmt" type="number" value="1000" min="500" placeholder="Amount TZS">
-<input id="fullName" placeholder="Full Name e.g Juma Ali">
-<input id="email" placeholder="Email e.g juma@gmail.com">
-<button class="btn dep" id="payBtn" onclick="doDeposit()">DEPOSIT NOW</button>
-<button class="btn login" onclick="closeModal('depModal')">CANCEL</button><div id="msg"></div></div></div>
+<div class="bet-panel" id="chatBox" style="display:none"><h3 style="margin:0">💬 Chat</h3><div class="chat-msgs" id="chatMsgs"><div><b>Juma:</b> Nimewin 45K 🔥</div><div><b>Asha:</b> Cashout 3.5x 💰</div></div><div style="display:flex;gap:6px;margin-top:8px"><input id="chatIn" placeholder="Andika..." style="flex:1"><button onclick="sendChat()" style="background:#28a745;color:#fff">Send</button></div></div>
 
-<div class="modal" id="authModal"><div class="card">
-<div class="tabs"><button id="tabLogin" class="active" onclick="switchTab('login')">LOG IN</button><button id="tabSignup" onclick="switchTab('signup')">SIGN UP</button></div>
-<input id="authPhone" placeholder="Phone e.g 0686123456">
-<input id="authPass" type="password" placeholder="Password">
-<button class="btn signup" onclick="doAuth()">CONTINUE</button>
-<button class="btn login" onclick="closeModal('authModal')">CANCEL</button>
-<div id="authMsg" style="text-align:center;margin-top:8px"></div></div></div>
+<div class="bottom"><div class="active" onclick="showTab('home',this)">🏠<br>Home</div><div onclick="openDeposit();setNav(this)">➕<br>Deposit</div><div onclick="alert('Withdraw: Contact support, tutakutumia ndani ya 5 min');setNav(this)">⬇️<br>Withdraw</div><div onclick="toggleChat();setNav(this)">💬<br>Chat</div></div>
 
-<div class="modal" id="refModal"><div class="card"><h3>👥 Referral</h3><p>Share link yako, ukipata mtu aka-deposit unapata <b>10%</b> ya deposit yake!</p><input id="refLink" readonly value="https://aviator-pro-henna.vercel.app/?ref=YOURPHONE"><button class="btn signup" onclick="navigator.clipboard.writeText(document.getElementById('refLink').value);alert('Link copied!')">COPY LINK</button><button class="btn login" onclick="closeModal('refModal')">CLOSE</button></div></div>
+<div class="modal" id="depModal"><div class="card"><h3>Deposit</h3><select><option>Airtel Money</option><option>M-Pesa</option><option>Mixx by Yas</option><option>HaloPesa</option></select><input id="phone" placeholder="Phone 0686123456"><input id="depAmt" type="number" value="1000"><input id="fullName" placeholder="Full Name"><input id="email" placeholder="Email"><button onclick="doDeposit()" id="payBtn" style="background:#28a745;color:#fff">DEPOSIT NOW</button><button onclick="closeModal('depModal')" style="background:#333;color:#fff">CANCEL</button><div id="msg"></div></div></div>
+<div class="modal" id="authModal"><div class="card"><h3>Log in / Sign Up</h3><input id="authPhone" placeholder="Phone"><input id="authPass" type="password" placeholder="Password"><button onclick="doAuth()" style="background:#28a745;color:#fff">CONTINUE</button><button onclick="closeModal('authModal')" style="background:#333;color:#fff">CANCEL</button></div></div>
 
 <script>
-let bal=Number(localStorage.getItem('av_bal')||0), bet=0, mult=1, playing=false, timer=null, crashAt=0, authMode='login';
-function renderBal(){document.getElementById('bal').textContent=bal.toLocaleString(); let u=localStorage.getItem('av_user'); if(u){document.getElementById('authBtns').style.display='none'; let l=document.getElementById('userLabel'); l.style.display='block'; l.textContent='👤 '+u;}}
+let bal=Number(localStorage.getItem('av_bal')||0), playing=false, mult=1, crashAt=0, timer=null, bets={1:300,2:300}, activeBets={};
+function renderBal(){document.getElementById('bal').textContent=bal.toLocaleString(); let u=localStorage.getItem('av_user'); if(u) document.getElementById('userLabel').textContent=u;}
 renderBal();
-function toggleMenu(e){e.stopPropagation(); document.getElementById('menu').classList.toggle('open')}
-document.addEventListener('click',()=>document.getElementById('menu').classList.remove('open'));
-function setBet(v){document.getElementById('betAmt').value=v; document.getElementById('betBtn').textContent='BET '+v+' TZS'}
-document.getElementById('betAmt').addEventListener('input',e=>document.getElementById('betBtn').textContent='BET '+e.target.value+' TZS');
+function setNav(el){document.querySelectorAll('.bottom div').forEach(d=>d.classList.remove('active')); el.classList.add('active')}
+function showTab(t,el){setNav(el); window.scrollTo({top:0,behavior:'smooth'})}
+function toggleChat(){let c=document.getElementById('chatBox'); c.style.display=c.style.display=='none'?'block':'none'; if(c.style.display=='block') c.scrollIntoView()}
+function sendChat(){let v=document.getElementById('chatIn').value; if(!v) return; let d=document.createElement('div'); d.innerHTML='<b>You:</b> '+v; document.getElementById('chatMsgs').appendChild(d); document.getElementById('chatIn').value=''}
 function openDeposit(){document.getElementById('depModal').classList.add('open')}
 function closeModal(id){document.getElementById(id).classList.remove('open')}
-function openAuth(m){switchTab(m); document.getElementById('authModal').classList.add('open')}
-function switchTab(m){authMode=m; document.getElementById('tabLogin').classList.toggle('active',m=='login'); document.getElementById('tabSignup').classList.toggle('active',m=='signup')}
-function doAuth(){let p=document.getElementById('authPhone').value; let pw=document.getElementById('authPass').value; if(!p||!pw) return document.getElementById('authMsg').textContent='Weka namba na password'; localStorage.setItem('av_user',p); document.getElementById('authMsg').textContent='Karibu!'; setTimeout(()=>{closeModal('authModal'); renderBal();},600)}
-function logout(){localStorage.removeItem('av_user'); location.reload()}
-function showReferral(){let u=localStorage.getItem('av_user')||'GUEST'; document.getElementById('refLink').value='https://aviator-pro-henna.vercel.app/?ref='+u; document.getElementById('refModal').classList.add('open')}
-function placeBet(){if(playing) return; bet=Number(document.getElementById('betAmt').value); if(!bet||bet<500) return alert('Min bet 500'); if(bet>bal) return alert('Balance haitoshi, Deposit kwanza'); bal-=bet; renderBal(); localStorage.setItem('av_bal',bal); playing=true; mult=1; crashAt=1+Math.random()*8; document.getElementById('betBtn').style.display='none'; document.getElementById('cashBtn').style.display='block'; document.getElementById('status').textContent='Inaruka...'; timer=setInterval(()=>{mult+=0.06; document.getElementById('mult').textContent=mult.toFixed(2)+'x'; document.getElementById('plane').style.left=(20+mult*11)+'px'; document.getElementById('plane').style.bottom=(50+mult*7)+'px'; if(mult>=crashAt) doCrash();},100)}
-function doCrash(){clearInterval(timer); playing=false; document.getElementById('status').textContent='💥 CRASHED at '+mult.toFixed(2)+'x - Umepoteza '+bet.toLocaleString(); document.getElementById('plane').textContent='💥'; setTimeout(()=>{document.getElementById('plane').textContent='✈️';document.getElementById('plane').style.left='20px';document.getElementById('plane').style.bottom='50px'},1000); addHist(mult.toFixed(2)+'x',true); document.getElementById('betBtn').style.display='block'; document.getElementById('cashBtn').style.display='none')}
-function cashOut(){if(!playing) return; clearInterval(timer); playing=false; let win=Math.floor(bet*mult); bal+=win; renderBal(); localStorage.setItem('av_bal',bal); document.getElementById('status').textContent='✅ Cashout '+win.toLocaleString()+' TZS @ '+mult.toFixed(2)+'x'; addHist(mult.toFixed(2)+'x',false); document.getElementById('betBtn').style.display='block'; document.getElementById('cashBtn').style.display='none')}
-function addHist(t,c){let s=document.createElement('span'); s.textContent=t; s.style.color=c?'#ff5252':'#00e676'; document.getElementById('hist').prepend(s)}
-function sendChat(){let v=document.getElementById('chatIn').value; if(!v) return; let d=document.createElement('div'); d.innerHTML='<b>You:</b> '+v; document.getElementById('chatMsgs').appendChild(d); document.getElementById('chatIn').value=''}
-async function doDeposit(){let phone=document.getElementById('phone').value, amount=document.getElementById('depAmt').value, name=document.getElementById('fullName').value||'Aviator Customer', email=document.getElementById('email').value||'customer@aviatorpro.co.tz', msg=document.getElementById('msg'), btn=document.getElementById('payBtn'); if(!phone||!amount) return msg.textContent='Weka namba na amount'; msg.textContent='Inatuma prompt...'; btn.disabled=true; try{let r=await fetch('/api/teepay',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone,amount,name,email})}); let d=await r.json(); if(!r.ok) throw new Error(d.detail?.message||d.message||'TeePay error'); msg.style.color='#00e676'; msg.textContent='✅ Angalia simu yako, approve prompt ya '+Number(amount).toLocaleString()+' TZS'; setTimeout(()=>{if(confirm('Umesha-approve prompt?')){bal+=Number(amount); renderBal(); localStorage.setItem('av_bal',bal); closeModal('depModal'); alert('Balance imeongezwa!')}},30000)}catch(e){msg.style.color='#ff5252'; msg.textContent='❌ '+e.message} btn.disabled=false}
+function openAuth(){document.getElementById('authModal').classList.add('open')}
+function doAuth(){let p=document.getElementById('authPhone').value; if(!p) return alert('Weka namba'); localStorage.setItem('av_user',p); closeModal('authModal'); renderBal(); alert('Karibu!')}
+function chg(n,d){bets[n]=Math.max(100,bets[n]+d); document.getElementById('amt'+n).textContent=bets[n].toFixed(2); document.getElementById('betLbl'+n).textContent=bets[n].toFixed(2)+' TZS'}
+function setAmt(n,v){bets[n]=v; document.getElementById('amt'+n).textContent=v.toFixed(2); document.getElementById('betLbl'+n).textContent=v.toFixed(2)+' TZS'}
+function placeBet(n){
+  if(activeBets[n]) return cashOut(n);
+  if(playing && !activeBets[n]){ // join mid-round not allowed, start new logic
+  }
+  if(!playing){ startRound(); }
+  let amt=bets[n]; if(amt>bal) return alert('Balance haitoshi, Deposit kwanza');
+  bal-=amt; renderBal(); localStorage.setItem('av_bal',bal); activeBets[n]=amt;
+  let b=document.getElementById('betBtn'+n); b.classList.add('cash-btn'); b.innerHTML='Cashout<br><small>'+amt+' TZS</small>';
+}
+function startRound(){playing=true; mult=1; crashAt=1+Math.random()*8; document.getElementById('status').textContent='Inaruka...'; document.getElementById('plane').textContent='✈️'; timer=setInterval(()=>{mult+=0.04; document.getElementById('mult').textContent=mult.toFixed(2)+'x'; document.getElementById('plane').style.left=(5+mult*10)+'px'; document.getElementById('plane').style.bottom=(10+mult*6)+'px'; if(mult>=crashAt) doCrash();},100)}
+function doCrash(){clearInterval(timer); playing=false; document.getElementById('status').textContent='💥 Flew Away at '+mult.toFixed(2)+'x'; document.getElementById('plane').textContent='💥'; let h=document.createElement('span'); h.textContent=mult.toFixed(2)+'x'; document.getElementById('histTop').prepend(h); [1,2].forEach(n=>{activeBets[n]=0; let b=document.getElementById('betBtn'+n); b.classList.remove('cash-btn'); b.innerHTML='Bet<br><small>'+bets[n].toFixed(2)+' TZS</small>'}); setTimeout(()=>{document.getElementById('plane').textContent='✈️';document.getElementById('plane').style.left='5px';document.getElementById('plane').style.bottom='10px';document.getElementById('mult').textContent='1.00x';document.getElementById('status').textContent='Waiting for next round...'},2000)}
+function cashOut(n){if(!playing||!activeBets[n]) return; let win=Math.floor(activeBets[n]*mult); bal+=win; renderBal(); localStorage.setItem('av_bal',bal); alert('✅ Cashout '+win.toLocaleString()+' TZS @ '+mult.toFixed(2)+'x'); activeBets[n]=0; let b=document.getElementById('betBtn'+n); b.classList.remove('cash-btn'); b.innerHTML='Bet<br><small>'+bets[n].toFixed(2)+' TZS</small>'}
+async function doDeposit(){let phone=document.getElementById('phone').value, amount=document.getElementById('depAmt').value, name=document.getElementById('fullName').value||'Aviator Customer', email=document.getElementById('email').value||'customer@aviatorpro.co.tz', msg=document.getElementById('msg'), btn=document.getElementById('payBtn'); if(!phone||!amount) return msg.textContent='Weka namba na amount'; msg.textContent='Inatuma prompt...'; btn.disabled=true; try{let r=await fetch('/api/teepay',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone,amount,name,email})}); let d=await r.json(); if(!r.ok) throw new Error(d.detail?.message||d.message||'TeePay error'); msg.style.color='#00e676'; msg.textContent='✅ Angalia simu, approve prompt ya '+Number(amount).toLocaleString()+' TZS'; setTimeout(()=>{if(confirm('Umesha-approve prompt?')){bal+=Number(amount); renderBal(); localStorage.setItem('av_bal',bal); closeModal('depModal'); alert('Balance imeongezwa!')}},30000)}catch(e){msg.style.color='#ff5252'; msg.textContent='❌ '+e.message} btn.disabled=false}
 </script></body></html>
