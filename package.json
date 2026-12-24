@@ -1,8 +1,5 @@
 {
   "name": "aviator-pro",
   "version": "1.0.0",
-  "type": "module",
-  "dependencies": {
-    "@teepay/sdk": "^1.0.0"
-  }
+  "type": "module"
 }
