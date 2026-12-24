@@ -26,15 +26,15 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 </style></head>
 <body>
 <div class="top"><div class="logo"><i>✈️</i>Pesafly</div><div><button class="login" onclick="openAuth()">Log in</button> <button class="signup" onclick="openAuth()">Sign Up</button></div></div>
-<div class="wallet-bar"><div><small style="color:#aaa">BALANCE</small><div style="font-weight:900;font-size:18px"><span id="bal">0</span> TZS</div></div><div>👤 <span id="userLabel">Guest</span> • <span style="color:#00e676">● LIVE</span></div></div>
+<div class="wallet-bar"><div><small style="color:#aaa">BALANCE</small><div style="font-weight:900;font-size:18px"><span id="bal">---</span> TZS</div></div><div>👤 <span id="userLabel">Guest - Sign Up Kwanza</span> • <span style="color:#00e676">● LIVE</span></div></div>
 <div class="hist" id="hist"><span>2.25x</span><span>1.33x</span><span>7.24x</span><span>2.39x</span><span>2.05x</span><span>1.69x</span><span>1.31x</span></div>
 
 <div class="game"><canvas id="cv"></canvas><div id="count"></div><div id="mult">1.00x</div><div id="status">Waiting for next round...</div><div class="players">👥 <span id="pCount">79</span> playing</div></div>
 
-<div class="live-bets"><b>🔴 LIVE BETS</b><div id="liveBets"></div></div>
-
 <div class="bet-panel"><div class="tabs"><span class="active">Bet</span><span>Auto</span></div><div class="bet-row"><div class="left"><div class="amt-box"><button onclick="chg(1,-100)">−</button><b id="amt1">300.00</b><button onclick="chg(1,100)">+</button></div><div class="quicks"><button onclick="setAmt(1,300)">300</button><button onclick="setAmt(1,500)">500</button><button onclick="setAmt(1,1000)">1000</button><button onclick="setAmt(1,5000)">5000</button></div></div><button class="bet-btn" id="betBtn1" onclick="clickBet(1)">Bet<br><small id="betLbl1">300.00 TZS</small></button></div></div>
 <div class="bet-panel"><div class="tabs"><span class="active">Bet</span><span>Auto</span></div><div class="bet-row"><div class="left"><div class="amt-box"><button onclick="chg(2,-100)">−</button><b id="amt2">300.00</b><button onclick="chg(2,100)">+</button></div><div class="quicks"><button onclick="setAmt(2,300)">300</button><button onclick="setAmt(2,500)">500</button><button onclick="setAmt(2,1000)">1000</button><button onclick="setAmt(2,5000)">5000</button></div></div><button class="bet-btn" id="betBtn2" onclick="clickBet(2)">Bet<br><small id="betLbl2">300.00 TZS</small></button></div></div>
+
+<div class="live-bets" style="margin-bottom:20px"><b>🔴 LIVE BETS - Watu wanacheza sasa</b><div id="liveBets"></div></div>
 
 <div class="bottom"><div class="active">🏠<br>Home</div><div onclick="openDeposit()">➕<br>Deposit</div><div onclick="alert('Withdraw - contact support')">⬇️<br>Withdraw</div><div onclick="alert('Chat - Juma: Nimewin 45K 🔥')">💬<br>Chat</div></div>
 
@@ -46,22 +46,28 @@ let bal=Number(localStorage.getItem('av_bal')||0);
 let phase='waiting', mult=1, crashAt=2, waitLeft=5, myBets={1:0,2:0}, pendingBet={1:0,2:0}, bets={1:300,2:300};
 let cv=document.getElementById('cv'), ctx=cv.getContext('2d');
 function resize(){cv.width=cv.offsetWidth; cv.height=cv.offsetHeight} resize(); window.onresize=resize;
-function renderBal(){document.getElementById('bal').textContent=bal.toLocaleString(); let u=localStorage.getItem('av_user'); if(u) document.getElementById('userLabel').textContent=u}
+function renderBal(){
+  let u=localStorage.getItem('av_user');
+  if(!u){ document.getElementById('bal').textContent='---'; document.getElementById('userLabel').textContent='Guest - Sign Up Kwanza'; return; }
+  document.getElementById('bal').textContent=bal.toLocaleString();
+  document.getElementById('userLabel').textContent=u;
+}
 renderBal();
 function chg(n,d){bets[n]=Math.max(100,bets[n]+d); document.getElementById('amt'+n).textContent=bets[n].toFixed(2); document.getElementById('betLbl'+n).textContent=bets[n].toFixed(2)+' TZS'}
 function setAmt(n,v){bets[n]=v; document.getElementById('amt'+n).textContent=v.toFixed(2); document.getElementById('betLbl'+n).textContent=v.toFixed(2)+' TZS'}
-function openDeposit(){document.getElementById('depModal').classList.add('open')}
+function openDeposit(){
+  if(!localStorage.getItem('av_user')){ openAuth(); alert('Sign Up kwanza ku-deposit'); return; }
+  document.getElementById('depModal').classList.add('open');
+}
 function closeModal(id){document.getElementById(id).classList.remove('open')}
 function openAuth(){document.getElementById('authModal').classList.add('open')}
 function doAuth(){let p=document.getElementById('authPhone').value; if(!p) return alert('Weka namba'); localStorage.setItem('av_user',p); closeModal('authModal'); renderBal()}
-
-// FAKE LIVE PLAYERS
 let names=['Juma','Asha','Kelvin','Neema','Baraka','Zawadi','Musa','Fatuma','Dennis','Grace'];
 function fakeBets(){let h=''; for(let i=0;i<4;i++){let n=names[Math.floor(Math.random()*names.length)]; let a=[300,500,1000,5000,2000][Math.floor(Math.random()*5)]; let x=phase=='flying'?(mult*(0.8+Math.random()*0.5)).toFixed(2)+'x':'waiting'; h+=`<div><span>👤 ${n}***${Math.floor(Math.random()*90+10)}</span><span>${a} TZS</span><span style="color:#a55eea">${x}</span></div>`} document.getElementById('liveBets').innerHTML=h; document.getElementById('pCount').textContent=70+Math.floor(Math.random()*30)}
 setInterval(fakeBets,2000); fakeBets();
-
 function clickBet(n){
-  if(phase=='flying' && myBets[n]>0){ // CASHOUT
+  if(!localStorage.getItem('av_user')){ openAuth(); alert('Sign Up / Log in kwanza kucheza'); return; }
+  if(phase=='flying' && myBets[n]>0){
     let win=Math.floor(myBets[n]*mult); bal+=win; renderBal(); localStorage.setItem('av_bal',bal);
     alert('✅ Cashout '+win.toLocaleString()+' @ '+mult.toFixed(2)+'x');
     myBets[n]=0; updateBtn(n,'waiting'); return;
@@ -73,8 +79,7 @@ function clickBet(n){
     pendingBet[n]=bets[n];
     let b=document.getElementById('betBtn'+n); b.textContent='Waiting... '+bets[n]+' TZS'; b.style.background='#ff9800';
   } else if(phase=='flying'){
-    alert('Round imeshaanza! Bet yako itaingia round inayofuata. Subiri 5 sec.');
-    // auto-queue for next round
+    alert('Round imeshaanza! Bet yako itaingia round inayofuata.');
     if(bets[n]<=bal){ bal-=bets[n]; renderBal(); localStorage.setItem('av_bal',bal); pendingBet[n]=bets[n]; let b=document.getElementById('betBtn'+n); b.textContent='Next Round... '+bets[n]+' TZS'; b.style.background='#ff9800'; }
   }
 }
@@ -86,21 +91,18 @@ function updateBtn(n,state){
 function drawCurve(){
   ctx.clearRect(0,0,cv.width,cv.height);
   if(phase!='flying') return;
-  // curve + plane
   ctx.strokeStyle='#e91e63'; ctx.lineWidth=3; ctx.beginPath();
   for(let x=0;x<=mult*18;x++){let y=cv.height-30 - Math.pow(x,1.35)*0.6; if(y<20) y=20; if(x==0) ctx.moveTo(10,cv.height-30); else ctx.lineTo(10+x,y)}
   ctx.stroke();
   let px=10+mult*18, py=cv.height-30 - Math.pow(mult*18,1.35)*0.6; if(py<20) py=20;
   ctx.font='34px Arial'; ctx.fillText('✈️',px,py);
 }
-// GAME LOOP - LIVE AUTOMATIC
 setInterval(()=>{
   if(phase=='waiting'){
     waitLeft-=0.1; document.getElementById('count').textContent=Math.max(0,waitLeft).toFixed(1)+'s'; document.getElementById('mult').textContent='1.00x'; document.getElementById('status').textContent='Place your bet - next round starting...';
     if(waitLeft<=0){
-      phase='flying'; mult=1; crashAt=1+Math.random()*9; // 1x - 10x
+      phase='flying'; mult=1; crashAt=1+Math.random()*9;
       document.getElementById('count').textContent='';
-      // activate pending bets
       [1,2].forEach(n=>{ if(pendingBet[n]>0){ myBets[n]=pendingBet[n]; pendingBet[n]=0; updateBtn(n,'flying'); } });
     }
   } else if(phase=='flying'){
@@ -110,12 +112,11 @@ setInterval(()=>{
     if(mult>=crashAt){
       phase='crashed'; document.getElementById('status').textContent='💥 Flew Away at '+mult.toFixed(2)+'x';
       let h=document.createElement('span'); h.textContent=mult.toFixed(2)+'x'; document.getElementById('hist').prepend(h);
-      [1,2].forEach(n=>{ if(myBets[n]>0){ /* lost */ myBets[n]=0; } updateBtn(n,'waiting'); });
+      [1,2].forEach(n=>{ if(myBets[n]>0){ myBets[n]=0; } updateBtn(n,'waiting'); });
       setTimeout(()=>{phase='waiting'; waitLeft=5;},2500);
     }
   }
   drawCurve();
 },100);
-
 async function doDeposit(){let phone=document.getElementById('phone').value, amount=document.getElementById('depAmt').value, name=document.getElementById('fullName').value||'Aviator Customer', email=document.getElementById('email').value||'customer@aviatorpro.co.tz', msg=document.getElementById('msg'), btn=document.getElementById('payBtn'); if(!phone||!amount) return msg.textContent='Weka namba na amount'; msg.textContent='Inatuma prompt...'; btn.disabled=true; try{let r=await fetch('/api/teepay',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone,amount,name,email})}); let d=await r.json(); if(!r.ok) throw new Error(d.detail?.message||d.message||'TeePay error'); msg.style.color='#00e676'; msg.textContent='✅ Angalia simu, approve prompt ya '+Number(amount).toLocaleString()+' TZS'; setTimeout(()=>{if(confirm('Umesha-approve prompt?')){bal+=Number(amount); renderBal(); localStorage.setItem('av_bal',bal); closeModal('depModal'); alert('Balance imeongezwa!')}},30000)}catch(e){msg.style.color='#ff5252'; msg.textContent='❌ '+e.message} btn.disabled=false}
 </script></body></html>
